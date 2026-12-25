@@ -1,6 +1,6 @@
 {
  "release": "2026-12-16.0",
- "generated_at": "2026-12-25T17:30:40Z",
+ "generated_at": "2026-12-25T17:38:30Z",
  "source": "Overture Maps Places",
  "niches": {
   "tree_service": {
@@ -21,15 +21,20 @@
      "phones": 153,
      "websites": 102
     },
+    "AU": {
+     "count": 227,
+     "phones": 225,
+     "websites": 169
+    },
     "AZ": {
      "count": 210,
      "phones": 208,
      "websites": 169
     },
     "CA": {
-     "count": 1431,
-     "phones": 1416,
-     "websites": 1077
+     "count": 2316,
+     "phones": 2297,
+     "websites": 1769
     },
     "CO": {
      "count": 298,
@@ -56,10 +61,20 @@
      "phones": 1492,
      "websites": 1144
     },
+    "FR": {
+     "count": 19,
+     "phones": 18,
+     "websites": 10
+    },
     "GA": {
      "count": 791,
      "phones": 787,
      "websites": 577
+    },
+    "GB": {
+     "count": 1772,
+     "phones": 1730,
+     "websites": 1350
     },
     "HI": {
      "count": 41,
@@ -76,10 +91,20 @@
      "phones": 108,
      "websites": 90
     },
+    "IE": {
+     "count": 11,
+     "phones": 11,
+     "websites": 10
+    },
     "IL": {
      "count": 587,
      "phones": 583,
      "websites": 436
+    },
+    "IM": {
+     "count": 2,
+     "phones": 1,
+     "websites": 1
     },
     "IN": {
      "count": 453,
@@ -141,6 +166,11 @@
      "phones": 71,
      "websites": 61
     },
+    "MX": {
+     "count": 3,
+     "phones": 2,
+     "websites": 0
+    },
     "NC": {
      "count": 707,
      "phones": 703,
@@ -180,6 +210,11 @@
      "count": 763,
      "phones": 761,
      "websites": 574
+    },
+    "NZ": {
+     "count": 52,
+     "phones": 52,
+     "websites": 21
     },
     "OH": {
      "count": 686,
@@ -262,306 +297,361 @@
      "websites": 26
     }
    },
-   "total": 17607
+   "total": 20578
   },
   "landscaping": {
    "label": "Landscaping",
    "states": {
+    "AE": {
+     "count": 151,
+     "phones": 147,
+     "websites": 131
+    },
     "AK": {
-     "count": 55,
-     "phones": 53,
-     "websites": 39
+     "count": 57,
+     "phones": 55,
+     "websites": 41
     },
     "AL": {
-     "count": 629,
-     "phones": 628,
-     "websites": 435
+     "count": 670,
+     "phones": 668,
+     "websites": 475
     },
     "AR": {
-     "count": 267,
-     "phones": 265,
-     "websites": 174
+     "count": 282,
+     "phones": 280,
+     "websites": 188
+    },
+    "AU": {
+     "count": 656,
+     "phones": 645,
+     "websites": 545
     },
     "AZ": {
-     "count": 907,
-     "phones": 890,
-     "websites": 725
+     "count": 1059,
+     "phones": 1040,
+     "websites": 865
+    },
+    "BS": {
+     "count": 1,
+     "phones": 1,
+     "websites": 0
     },
     "CA": {
-     "count": 3338,
-     "phones": 3310,
-     "websites": 2753
+     "count": 6905,
+     "phones": 6860,
+     "websites": 5842
     },
     "CO": {
-     "count": 949,
-     "phones": 943,
-     "websites": 780
+     "count": 1108,
+     "phones": 1101,
+     "websites": 922
     },
     "CT": {
-     "count": 838,
-     "phones": 831,
-     "websites": 629
+     "count": 918,
+     "phones": 911,
+     "websites": 701
     },
     "DC": {
-     "count": 16,
-     "phones": 14,
-     "websites": 14
+     "count": 31,
+     "phones": 28,
+     "websites": 27
     },
     "DE": {
-     "count": 190,
-     "phones": 190,
-     "websites": 147
+     "count": 200,
+     "phones": 200,
+     "websites": 157
     },
     "FL": {
-     "count": 3196,
-     "phones": 3169,
-     "websites": 2373
+     "count": 3559,
+     "phones": 3529,
+     "websites": 2689
+    },
+    "FR": {
+     "count": 104,
+     "phones": 101,
+     "websites": 48
     },
     "GA": {
-     "count": 1480,
-     "phones": 1472,
-     "websites": 1117
+     "count": 1642,
+     "phones": 1633,
+     "websites": 1248
+    },
+    "GB": {
+     "count": 5215,
+     "phones": 5146,
+     "websites": 4578
     },
     "HI": {
-     "count": 90,
-     "phones": 89,
-     "websites": 70
+     "count": 97,
+     "phones": 96,
+     "websites": 75
     },
     "IA": {
-     "count": 452,
-     "phones": 446,
-     "websites": 343
+     "count": 474,
+     "phones": 468,
+     "websites": 361
     },
     "ID": {
-     "count": 346,
-     "phones": 344,
-     "websites": 274
-    },
-    "IL": {
-     "count": 1616,
-     "phones": 1605,
-     "websites": 1312
-    },
-    "IN": {
-     "count": 979,
-     "phones": 973,
-     "websites": 726
-    },
-    "KS": {
-     "count": 361,
-     "phones": 361,
-     "websites": 279
-    },
-    "KY": {
-     "count": 445,
-     "phones": 442,
-     "websites": 341
-    },
-    "LA": {
-     "count": 424,
-     "phones": 424,
+     "count": 376,
+     "phones": 374,
      "websites": 299
     },
-    "MA": {
-     "count": 1627,
-     "phones": 1615,
-     "websites": 1311
+    "IE": {
+     "count": 66,
+     "phones": 65,
+     "websites": 53
     },
-    "MD": {
-     "count": 839,
-     "phones": 834,
-     "websites": 660
-    },
-    "ME": {
-     "count": 299,
-     "phones": 297,
-     "websites": 221
-    },
-    "MI": {
-     "count": 1645,
-     "phones": 1627,
-     "websites": 1272
-    },
-    "MN": {
-     "count": 944,
-     "phones": 936,
-     "websites": 761
-    },
-    "MO": {
-     "count": 752,
-     "phones": 748,
-     "websites": 556
-    },
-    "MS": {
-     "count": 212,
-     "phones": 212,
-     "websites": 141
-    },
-    "MT": {
-     "count": 191,
-     "phones": 189,
-     "websites": 153
-    },
-    "NC": {
-     "count": 1628,
-     "phones": 1615,
-     "websites": 1211
-    },
-    "ND": {
-     "count": 111,
-     "phones": 110,
-     "websites": 80
-    },
-    "NE": {
-     "count": 318,
-     "phones": 317,
-     "websites": 248
-    },
-    "NH": {
-     "count": 371,
-     "phones": 369,
-     "websites": 300
-    },
-    "NJ": {
-     "count": 1473,
-     "phones": 1466,
-     "websites": 1144
-    },
-    "NM": {
-     "count": 186,
-     "phones": 184,
-     "websites": 137
-    },
-    "NV": {
-     "count": 307,
-     "phones": 304,
-     "websites": 244
-    },
-    "NY": {
-     "count": 2006,
-     "phones": 2002,
+    "IL": {
+     "count": 1803,
+     "phones": 1790,
      "websites": 1486
     },
+    "IM": {
+     "count": 4,
+     "phones": 4,
+     "websites": 2
+    },
+    "IN": {
+     "count": 1058,
+     "phones": 1052,
+     "websites": 799
+    },
+    "KS": {
+     "count": 383,
+     "phones": 383,
+     "websites": 300
+    },
+    "KY": {
+     "count": 498,
+     "phones": 495,
+     "websites": 390
+    },
+    "LA": {
+     "count": 466,
+     "phones": 466,
+     "websites": 333
+    },
+    "MA": {
+     "count": 1814,
+     "phones": 1800,
+     "websites": 1479
+    },
+    "MD": {
+     "count": 915,
+     "phones": 909,
+     "websites": 730
+    },
+    "ME": {
+     "count": 316,
+     "phones": 314,
+     "websites": 236
+    },
+    "MI": {
+     "count": 1780,
+     "phones": 1760,
+     "websites": 1387
+    },
+    "MN": {
+     "count": 1027,
+     "phones": 1019,
+     "websites": 833
+    },
+    "MO": {
+     "count": 801,
+     "phones": 797,
+     "websites": 601
+    },
+    "MS": {
+     "count": 231,
+     "phones": 231,
+     "websites": 158
+    },
+    "MT": {
+     "count": 208,
+     "phones": 205,
+     "websites": 168
+    },
+    "MX": {
+     "count": 71,
+     "phones": 70,
+     "websites": 33
+    },
+    "NC": {
+     "count": 1780,
+     "phones": 1764,
+     "websites": 1338
+    },
+    "ND": {
+     "count": 119,
+     "phones": 118,
+     "websites": 87
+    },
+    "NE": {
+     "count": 344,
+     "phones": 343,
+     "websites": 271
+    },
+    "NH": {
+     "count": 390,
+     "phones": 388,
+     "websites": 316
+    },
+    "NJ": {
+     "count": 1609,
+     "phones": 1601,
+     "websites": 1272
+    },
+    "NM": {
+     "count": 205,
+     "phones": 203,
+     "websites": 152
+    },
+    "NV": {
+     "count": 355,
+     "phones": 352,
+     "websites": 285
+    },
+    "NY": {
+     "count": 2272,
+     "phones": 2260,
+     "websites": 1713
+    },
+    "NZ": {
+     "count": 131,
+     "phones": 129,
+     "websites": 110
+    },
     "OH": {
-     "count": 1843,
-     "phones": 1827,
-     "websites": 1396
+     "count": 2034,
+     "phones": 2015,
+     "websites": 1569
     },
     "OK": {
-     "count": 435,
-     "phones": 428,
-     "websites": 296
+     "count": 473,
+     "phones": 464,
+     "websites": 325
     },
     "OR": {
-     "count": 530,
-     "phones": 527,
-     "websites": 434
+     "count": 597,
+     "phones": 594,
+     "websites": 495
     },
     "PA": {
-     "count": 2082,
-     "phones": 2068,
-     "websites": 1623
+     "count": 2259,
+     "phones": 2240,
+     "websites": 1781
     },
     "RI": {
-     "count": 190,
-     "phones": 189,
-     "websites": 147
+     "count": 208,
+     "phones": 207,
+     "websites": 163
     },
     "SC": {
-     "count": 893,
-     "phones": 882,
-     "websites": 638
+     "count": 963,
+     "phones": 951,
+     "websites": 691
     },
     "SD": {
-     "count": 111,
-     "phones": 109,
-     "websites": 88
+     "count": 125,
+     "phones": 122,
+     "websites": 100
     },
     "TN": {
-     "count": 838,
-     "phones": 832,
-     "websites": 621
+     "count": 913,
+     "phones": 906,
+     "websites": 684
     },
     "TX": {
-     "count": 2918,
-     "phones": 2890,
-     "websites": 2314
+     "count": 3279,
+     "phones": 3251,
+     "websites": 2630
     },
     "UT": {
-     "count": 502,
-     "phones": 498,
-     "websites": 409
+     "count": 551,
+     "phones": 544,
+     "websites": 454
     },
     "VA": {
-     "count": 1096,
-     "phones": 1085,
-     "websites": 851
+     "count": 1204,
+     "phones": 1192,
+     "websites": 952
     },
     "VT": {
-     "count": 90,
-     "phones": 90,
-     "websites": 65
+     "count": 107,
+     "phones": 107,
+     "websites": 81
     },
     "WA": {
-     "count": 933,
-     "phones": 927,
-     "websites": 760
+     "count": 1065,
+     "phones": 1056,
+     "websites": 881
     },
     "WI": {
-     "count": 1014,
-     "phones": 1008,
-     "websites": 818
+     "count": 1086,
+     "phones": 1080,
+     "websites": 882
     },
     "WV": {
-     "count": 125,
-     "phones": 125,
-     "websites": 88
+     "count": 133,
+     "phones": 133,
+     "websites": 96
     },
     "WY": {
-     "count": 90,
-     "phones": 89,
-     "websites": 64
+     "count": 93,
+     "phones": 92,
+     "websites": 67
     }
    },
-   "total": 43177
+   "total": 57241
   },
   "lawn_service": {
    "label": "Lawn Care",
    "states": {
+    "AE": {
+     "count": 1,
+     "phones": 1,
+     "websites": 1
+    },
     "AK": {
      "count": 9,
      "phones": 9,
      "websites": 9
     },
     "AL": {
-     "count": 148,
-     "phones": 148,
-     "websites": 135
+     "count": 166,
+     "phones": 166,
+     "websites": 151
     },
     "AR": {
-     "count": 75,
-     "phones": 75,
-     "websites": 68
+     "count": 93,
+     "phones": 93,
+     "websites": 83
+    },
+    "AU": {
+     "count": 60,
+     "phones": 59,
+     "websites": 59
     },
     "AZ": {
-     "count": 42,
-     "phones": 42,
-     "websites": 38
+     "count": 55,
+     "phones": 55,
+     "websites": 47
     },
     "CA": {
-     "count": 112,
-     "phones": 112,
-     "websites": 97
+     "count": 518,
+     "phones": 515,
+     "websites": 429
     },
     "CO": {
-     "count": 136,
-     "phones": 135,
-     "websites": 127
+     "count": 148,
+     "phones": 147,
+     "websites": 137
     },
     "CT": {
-     "count": 99,
-     "phones": 99,
-     "websites": 84
+     "count": 130,
+     "phones": 130,
+     "websites": 105
     },
     "DC": {
      "count": 2,
@@ -569,222 +659,4867 @@
      "websites": 2
     },
     "DE": {
-     "count": 34,
-     "phones": 34,
-     "websites": 29
+     "count": 37,
+     "phones": 37,
+     "websites": 31
     },
     "FL": {
-     "count": 699,
-     "phones": 691,
-     "websites": 591
+     "count": 828,
+     "phones": 819,
+     "websites": 692
+    },
+    "FR": {
+     "count": 6,
+     "phones": 6,
+     "websites": 1
     },
     "GA": {
-     "count": 343,
-     "phones": 339,
-     "websites": 307
+     "count": 398,
+     "phones": 393,
+     "websites": 354
+    },
+    "GB": {
+     "count": 712,
+     "phones": 612,
+     "websites": 472
     },
     "HI": {
+     "count": 4,
+     "phones": 4,
+     "websites": 4
+    },
+    "IA": {
+     "count": 160,
+     "phones": 159,
+     "websites": 144
+    },
+    "ID": {
+     "count": 78,
+     "phones": 78,
+     "websites": 72
+    },
+    "IE": {
      "count": 3,
      "phones": 3,
      "websites": 3
     },
-    "IA": {
-     "count": 125,
-     "phones": 125,
-     "websites": 114
-    },
-    "ID": {
-     "count": 72,
-     "phones": 72,
-     "websites": 69
-    },
     "IL": {
-     "count": 276,
-     "phones": 276,
-     "websites": 252
+     "count": 349,
+     "phones": 348,
+     "websites": 313
     },
     "IN": {
-     "count": 242,
-     "phones": 240,
-     "websites": 219
+     "count": 308,
+     "phones": 306,
+     "websites": 283
     },
     "KS": {
-     "count": 117,
-     "phones": 116,
-     "websites": 101
+     "count": 142,
+     "phones": 141,
+     "websites": 122
     },
     "KY": {
-     "count": 123,
-     "phones": 123,
-     "websites": 113
+     "count": 156,
+     "phones": 156,
+     "websites": 138
     },
     "LA": {
-     "count": 79,
-     "phones": 78,
-     "websites": 63
+     "count": 113,
+     "phones": 112,
+     "websites": 93
     },
     "MA": {
-     "count": 110,
-     "phones": 110,
-     "websites": 98
+     "count": 134,
+     "phones": 132,
+     "websites": 119
     },
     "MD": {
+     "count": 142,
+     "phones": 141,
+     "websites": 125
+    },
+    "ME": {
+     "count": 37,
+     "phones": 35,
+     "websites": 32
+    },
+    "MI": {
+     "count": 417,
+     "phones": 413,
+     "websites": 362
+    },
+    "MN": {
+     "count": 250,
+     "phones": 248,
+     "websites": 233
+    },
+    "MO": {
+     "count": 227,
+     "phones": 225,
+     "websites": 201
+    },
+    "MS": {
+     "count": 62,
+     "phones": 62,
+     "websites": 51
+    },
+    "MT": {
+     "count": 39,
+     "phones": 39,
+     "websites": 37
+    },
+    "MX": {
+     "count": 1,
+     "phones": 1,
+     "websites": 1
+    },
+    "NC": {
+     "count": 345,
+     "phones": 343,
+     "websites": 306
+    },
+    "ND": {
+     "count": 32,
+     "phones": 32,
+     "websites": 29
+    },
+    "NE": {
+     "count": 98,
+     "phones": 97,
+     "websites": 93
+    },
+    "NH": {
+     "count": 43,
+     "phones": 42,
+     "websites": 38
+    },
+    "NJ": {
+     "count": 151,
+     "phones": 150,
+     "websites": 140
+    },
+    "NM": {
+     "count": 29,
+     "phones": 29,
+     "websites": 26
+    },
+    "NV": {
+     "count": 34,
+     "phones": 34,
+     "websites": 31
+    },
+    "NY": {
+     "count": 282,
+     "phones": 273,
+     "websites": 251
+    },
+    "NZ": {
+     "count": 29,
+     "phones": 29,
+     "websites": 29
+    },
+    "OH": {
+     "count": 445,
+     "phones": 441,
+     "websites": 393
+    },
+    "OK": {
+     "count": 180,
+     "phones": 180,
+     "websites": 156
+    },
+    "OR": {
+     "count": 58,
+     "phones": 58,
+     "websites": 55
+    },
+    "PA": {
+     "count": 335,
+     "phones": 325,
+     "websites": 309
+    },
+    "RI": {
+     "count": 18,
+     "phones": 18,
+     "websites": 18
+    },
+    "SC": {
+     "count": 158,
+     "phones": 158,
+     "websites": 146
+    },
+    "SD": {
+     "count": 35,
+     "phones": 34,
+     "websites": 33
+    },
+    "TN": {
+     "count": 190,
+     "phones": 187,
+     "websites": 165
+    },
+    "TX": {
+     "count": 625,
+     "phones": 618,
+     "websites": 569
+    },
+    "UT": {
+     "count": 91,
+     "phones": 90,
+     "websites": 86
+    },
+    "VA": {
+     "count": 281,
+     "phones": 280,
+     "websites": 251
+    },
+    "VT": {
+     "count": 16,
+     "phones": 15,
+     "websites": 13
+    },
+    "WA": {
+     "count": 116,
+     "phones": 116,
+     "websites": 106
+    },
+    "WI": {
+     "count": 248,
+     "phones": 246,
+     "websites": 225
+    },
+    "WV": {
+     "count": 39,
+     "phones": 39,
+     "websites": 36
+    },
+    "WY": {
+     "count": 17,
+     "phones": 17,
+     "websites": 13
+    }
+   },
+   "total": 9680
+  },
+  "plumbing": {
+   "label": "Plumbing",
+   "states": {
+    "AE": {
+     "count": 26,
+     "phones": 25,
+     "websites": 19
+    },
+    "AK": {
+     "count": 82,
+     "phones": 81,
+     "websites": 61
+    },
+    "AL": {
+     "count": 636,
+     "phones": 614,
+     "websites": 463
+    },
+    "AR": {
+     "count": 434,
+     "phones": 419,
+     "websites": 282
+    },
+    "AU": {
+     "count": 2085,
+     "phones": 2073,
+     "websites": 1646
+    },
+    "AZ": {
+     "count": 1336,
+     "phones": 1305,
+     "websites": 1035
+    },
+    "BS": {
+     "count": 3,
+     "phones": 3,
+     "websites": 1
+    },
+    "CA": {
+     "count": 10516,
+     "phones": 10364,
+     "websites": 8101
+    },
+    "CO": {
+     "count": 1031,
+     "phones": 1007,
+     "websites": 831
+    },
+    "CT": {
+     "count": 591,
+     "phones": 577,
+     "websites": 462
+    },
+    "DC": {
+     "count": 20,
+     "phones": 19,
+     "websites": 17
+    },
+    "DE": {
+     "count": 134,
+     "phones": 132,
+     "websites": 112
+    },
+    "FL": {
+     "count": 3605,
+     "phones": 3532,
+     "websites": 2764
+    },
+    "FR": {
+     "count": 107,
+     "phones": 102,
+     "websites": 57
+    },
+    "GA": {
+     "count": 1482,
+     "phones": 1442,
+     "websites": 1151
+    },
+    "GB": {
+     "count": 15270,
+     "phones": 14928,
+     "websites": 7425
+    },
+    "HI": {
+     "count": 199,
+     "phones": 192,
+     "websites": 148
+    },
+    "IA": {
+     "count": 492,
+     "phones": 481,
+     "websites": 349
+    },
+    "ID": {
+     "count": 356,
+     "phones": 345,
+     "websites": 274
+    },
+    "IE": {
+     "count": 60,
+     "phones": 60,
+     "websites": 50
+    },
+    "IL": {
+     "count": 1920,
+     "phones": 1884,
+     "websites": 1553
+    },
+    "IM": {
+     "count": 1,
+     "phones": 1,
+     "websites": 1
+    },
+    "IN": {
+     "count": 873,
+     "phones": 852,
+     "websites": 694
+    },
+    "KS": {
+     "count": 466,
+     "phones": 453,
+     "websites": 338
+    },
+    "KY": {
+     "count": 543,
+     "phones": 531,
+     "websites": 382
+    },
+    "LA": {
+     "count": 579,
+     "phones": 559,
+     "websites": 422
+    },
+    "MA": {
+     "count": 1034,
+     "phones": 1022,
+     "websites": 803
+    },
+    "MD": {
+     "count": 811,
+     "phones": 794,
+     "websites": 617
+    },
+    "ME": {
+     "count": 162,
+     "phones": 160,
+     "websites": 112
+    },
+    "MI": {
+     "count": 1168,
+     "phones": 1144,
+     "websites": 914
+    },
+    "MN": {
+     "count": 899,
+     "phones": 875,
+     "websites": 705
+    },
+    "MO": {
+     "count": 857,
+     "phones": 827,
+     "websites": 635
+    },
+    "MS": {
+     "count": 297,
+     "phones": 290,
+     "websites": 192
+    },
+    "MT": {
+     "count": 187,
+     "phones": 184,
+     "websites": 144
+    },
+    "MX": {
+     "count": 115,
+     "phones": 108,
+     "websites": 32
+    },
+    "NC": {
+     "count": 1446,
+     "phones": 1416,
+     "websites": 1133
+    },
+    "ND": {
+     "count": 113,
+     "phones": 111,
+     "websites": 68
+    },
+    "NE": {
+     "count": 280,
+     "phones": 271,
+     "websites": 216
+    },
+    "NH": {
+     "count": 231,
+     "phones": 228,
+     "websites": 161
+    },
+    "NJ": {
+     "count": 1179,
+     "phones": 1143,
+     "websites": 944
+    },
+    "NM": {
+     "count": 305,
+     "phones": 295,
+     "websites": 211
+    },
+    "NV": {
+     "count": 411,
+     "phones": 403,
+     "websites": 350
+    },
+    "NY": {
+     "count": 2371,
+     "phones": 2308,
+     "websites": 1716
+    },
+    "NZ": {
+     "count": 178,
+     "phones": 175,
+     "websites": 117
+    },
+    "OH": {
+     "count": 1589,
+     "phones": 1545,
+     "websites": 1252
+    },
+    "OK": {
+     "count": 616,
+     "phones": 597,
+     "websites": 444
+    },
+    "OR": {
+     "count": 584,
+     "phones": 568,
+     "websites": 484
+    },
+    "PA": {
+     "count": 1637,
+     "phones": 1598,
+     "websites": 1262
+    },
+    "RI": {
+     "count": 144,
+     "phones": 140,
+     "websites": 114
+    },
+    "SC": {
+     "count": 673,
+     "phones": 658,
+     "websites": 510
+    },
+    "SD": {
+     "count": 128,
+     "phones": 126,
+     "websites": 92
+    },
+    "TN": {
+     "count": 841,
+     "phones": 820,
+     "websites": 629
+    },
+    "TX": {
+     "count": 5238,
+     "phones": 5140,
+     "websites": 4380
+    },
+    "UT": {
+     "count": 565,
+     "phones": 555,
+     "websites": 456
+    },
+    "VA": {
+     "count": 1009,
+     "phones": 980,
+     "websites": 806
+    },
+    "VT": {
+     "count": 96,
+     "phones": 92,
+     "websites": 74
+    },
+    "WA": {
+     "count": 1057,
+     "phones": 1031,
+     "websites": 891
+    },
+    "WI": {
+     "count": 823,
+     "phones": 814,
+     "websites": 664
+    },
+    "WV": {
+     "count": 124,
+     "phones": 122,
+     "websites": 95
+    },
+    "WY": {
+     "count": 111,
+     "phones": 110,
+     "websites": 85
+    }
+   },
+   "total": 70126
+  },
+  "electrical": {
+   "label": "Electrical",
+   "states": {
+    "AE": {
+     "count": 71,
+     "phones": 68,
+     "websites": 49
+    },
+    "AK": {
+     "count": 159,
+     "phones": 157,
+     "websites": 133
+    },
+    "AL": {
+     "count": 831,
+     "phones": 819,
+     "websites": 653
+    },
+    "AR": {
+     "count": 562,
+     "phones": 555,
+     "websites": 415
+    },
+    "AU": {
+     "count": 2751,
+     "phones": 2718,
+     "websites": 2131
+    },
+    "AZ": {
+     "count": 1024,
+     "phones": 1001,
+     "websites": 849
+    },
+    "BS": {
+     "count": 4,
+     "phones": 4,
+     "websites": 3
+    },
+    "CA": {
+     "count": 11845,
+     "phones": 11618,
+     "websites": 8265
+    },
+    "CO": {
+     "count": 1184,
+     "phones": 1166,
+     "websites": 948
+    },
+    "CT": {
+     "count": 873,
+     "phones": 862,
+     "websites": 665
+    },
+    "DC": {
+     "count": 50,
+     "phones": 47,
+     "websites": 41
+    },
+    "DE": {
+     "count": 195,
+     "phones": 193,
+     "websites": 159
+    },
+    "FL": {
+     "count": 3822,
+     "phones": 3733,
+     "websites": 3022
+    },
+    "FR": {
+     "count": 241,
+     "phones": 237,
+     "websites": 77
+    },
+    "GA": {
+     "count": 1655,
+     "phones": 1631,
+     "websites": 1268
+    },
+    "GB": {
+     "count": 24037,
+     "phones": 23281,
+     "websites": 14090
+    },
+    "HI": {
+     "count": 215,
+     "phones": 211,
+     "websites": 160
+    },
+    "IA": {
+     "count": 751,
+     "phones": 735,
+     "websites": 574
+    },
+    "ID": {
+     "count": 423,
+     "phones": 421,
+     "websites": 329
+    },
+    "IE": {
+     "count": 98,
+     "phones": 95,
+     "websites": 88
+    },
+    "IL": {
+     "count": 2004,
+     "phones": 1980,
+     "websites": 1524
+    },
+    "IM": {
+     "count": 3,
+     "phones": 2,
+     "websites": 2
+    },
+    "IN": {
+     "count": 1086,
+     "phones": 1064,
+     "websites": 854
+    },
+    "KS": {
+     "count": 729,
+     "phones": 649,
+     "websites": 518
+    },
+    "KY": {
+     "count": 809,
+     "phones": 805,
+     "websites": 586
+    },
+    "LA": {
+     "count": 957,
+     "phones": 946,
+     "websites": 656
+    },
+    "MA": {
+     "count": 1532,
+     "phones": 1514,
+     "websites": 1189
+    },
+    "MD": {
+     "count": 979,
+     "phones": 951,
+     "websites": 761
+    },
+    "ME": {
+     "count": 365,
+     "phones": 361,
+     "websites": 266
+    },
+    "MI": {
+     "count": 1614,
+     "phones": 1586,
+     "websites": 1259
+    },
+    "MN": {
+     "count": 1161,
+     "phones": 1141,
+     "websites": 869
+    },
+    "MO": {
+     "count": 1098,
+     "phones": 1055,
+     "websites": 818
+    },
+    "MS": {
+     "count": 454,
+     "phones": 444,
+     "websites": 316
+    },
+    "MT": {
+     "count": 281,
+     "phones": 277,
+     "websites": 214
+    },
+    "MX": {
+     "count": 494,
+     "phones": 447,
+     "websites": 212
+    },
+    "NC": {
+     "count": 1862,
+     "phones": 1820,
+     "websites": 1400
+    },
+    "ND": {
+     "count": 249,
+     "phones": 245,
+     "websites": 197
+    },
+    "NE": {
+     "count": 460,
+     "phones": 451,
+     "websites": 352
+    },
+    "NH": {
+     "count": 387,
+     "phones": 385,
+     "websites": 323
+    },
+    "NJ": {
+     "count": 1448,
+     "phones": 1426,
+     "websites": 1130
+    },
+    "NM": {
+     "count": 434,
+     "phones": 417,
+     "websites": 313
+    },
+    "NV": {
+     "count": 449,
+     "phones": 442,
+     "websites": 345
+    },
+    "NY": {
+     "count": 3118,
+     "phones": 3068,
+     "websites": 2351
+    },
+    "NZ": {
+     "count": 374,
+     "phones": 362,
+     "websites": 261
+    },
+    "OH": {
+     "count": 1685,
+     "phones": 1655,
+     "websites": 1334
+    },
+    "OK": {
+     "count": 782,
+     "phones": 764,
+     "websites": 604
+    },
+    "OR": {
+     "count": 641,
+     "phones": 633,
+     "websites": 524
+    },
+    "PA": {
+     "count": 2276,
+     "phones": 2245,
+     "websites": 1749
+    },
+    "RI": {
+     "count": 156,
+     "phones": 155,
+     "websites": 122
+    },
+    "SC": {
+     "count": 810,
+     "phones": 794,
+     "websites": 592
+    },
+    "SD": {
+     "count": 281,
+     "phones": 277,
+     "websites": 227
+    },
+    "TN": {
+     "count": 1104,
+     "phones": 1093,
+     "websites": 848
+    },
+    "TX": {
+     "count": 4887,
+     "phones": 4764,
+     "websites": 3807
+    },
+    "UT": {
+     "count": 532,
+     "phones": 525,
+     "websites": 428
+    },
+    "VA": {
+     "count": 1241,
+     "phones": 1218,
+     "websites": 992
+    },
+    "VT": {
+     "count": 180,
+     "phones": 180,
+     "websites": 130
+    },
+    "WA": {
+     "count": 1283,
+     "phones": 1262,
+     "websites": 1064
+    },
+    "WI": {
+     "count": 1075,
+     "phones": 1050,
+     "websites": 868
+    },
+    "WV": {
+     "count": 256,
+     "phones": 254,
+     "websites": 182
+    },
+    "WY": {
+     "count": 211,
+     "phones": 208,
+     "websites": 167
+    }
+   },
+   "total": 90538
+  },
+  "roofing": {
+   "label": "Roofing",
+   "states": {
+    "AE": {
+     "count": 12,
+     "phones": 10,
+     "websites": 7
+    },
+    "AK": {
+     "count": 61,
+     "phones": 60,
+     "websites": 50
+    },
+    "AL": {
+     "count": 872,
+     "phones": 858,
+     "websites": 720
+    },
+    "AR": {
+     "count": 540,
+     "phones": 538,
+     "websites": 466
+    },
+    "AS": {
+     "count": 1,
+     "phones": 1,
+     "websites": 1
+    },
+    "AU": {
+     "count": 861,
+     "phones": 856,
+     "websites": 661
+    },
+    "AZ": {
+     "count": 979,
+     "phones": 966,
+     "websites": 824
+    },
+    "BS": {
+     "count": 1,
+     "phones": 1,
+     "websites": 1
+    },
+    "CA": {
+     "count": 6960,
+     "phones": 6906,
+     "websites": 5602
+    },
+    "CO": {
+     "count": 1758,
+     "phones": 1750,
+     "websites": 1470
+    },
+    "CT": {
+     "count": 670,
+     "phones": 665,
+     "websites": 562
+    },
+    "DC": {
+     "count": 29,
+     "phones": 27,
+     "websites": 26
+    },
+    "DE": {
+     "count": 183,
+     "phones": 182,
+     "websites": 165
+    },
+    "FL": {
+     "count": 5200,
+     "phones": 5152,
+     "websites": 4341
+    },
+    "FR": {
+     "count": 164,
+     "phones": 160,
+     "websites": 79
+    },
+    "GA": {
+     "count": 2077,
+     "phones": 2051,
+     "websites": 1704
+    },
+    "GB": {
+     "count": 11590,
+     "phones": 11241,
+     "websites": 6751
+    },
+    "HI": {
+     "count": 143,
+     "phones": 141,
+     "websites": 119
+    },
+    "IA": {
+     "count": 651,
+     "phones": 648,
+     "websites": 567
+    },
+    "ID": {
+     "count": 304,
+     "phones": 302,
+     "websites": 259
+    },
+    "IE": {
+     "count": 69,
+     "phones": 67,
+     "websites": 54
+    },
+    "IL": {
+     "count": 2188,
+     "phones": 2169,
+     "websites": 1858
+    },
+    "IN": {
+     "count": 1338,
+     "phones": 1329,
+     "websites": 1135
+    },
+    "KS": {
+     "count": 612,
+     "phones": 605,
+     "websites": 522
+    },
+    "KY": {
+     "count": 755,
+     "phones": 749,
+     "websites": 613
+    },
+    "LA": {
+     "count": 788,
+     "phones": 784,
+     "websites": 628
+    },
+    "MA": {
+     "count": 1044,
+     "phones": 1039,
+     "websites": 896
+    },
+    "MD": {
+     "count": 925,
+     "phones": 924,
+     "websites": 799
+    },
+    "ME": {
+     "count": 195,
+     "phones": 194,
+     "websites": 158
+    },
+    "MI": {
+     "count": 1394,
+     "phones": 1379,
+     "websites": 1179
+    },
+    "MN": {
+     "count": 1066,
+     "phones": 1059,
+     "websites": 930
+    },
+    "MO": {
+     "count": 1318,
+     "phones": 1307,
+     "websites": 1080
+    },
+    "MS": {
+     "count": 322,
+     "phones": 320,
+     "websites": 259
+    },
+    "MT": {
+     "count": 235,
+     "phones": 235,
+     "websites": 177
+    },
+    "MX": {
+     "count": 53,
+     "phones": 48,
+     "websites": 33
+    },
+    "NC": {
+     "count": 2000,
+     "phones": 1979,
+     "websites": 1626
+    },
+    "ND": {
+     "count": 107,
+     "phones": 106,
+     "websites": 94
+    },
+    "NE": {
+     "count": 563,
+     "phones": 562,
+     "websites": 485
+    },
+    "NH": {
+     "count": 247,
+     "phones": 245,
+     "websites": 218
+    },
+    "NJ": {
+     "count": 1299,
+     "phones": 1289,
+     "websites": 1103
+    },
+    "NM": {
+     "count": 324,
+     "phones": 321,
+     "websites": 261
+    },
+    "NV": {
+     "count": 168,
+     "phones": 166,
+     "websites": 136
+    },
+    "NY": {
+     "count": 1680,
+     "phones": 1665,
+     "websites": 1395
+    },
+    "NZ": {
+     "count": 115,
+     "phones": 113,
+     "websites": 90
+    },
+    "OH": {
+     "count": 2298,
+     "phones": 2273,
+     "websites": 1923
+    },
+    "OK": {
+     "count": 995,
+     "phones": 989,
+     "websites": 789
+    },
+    "OR": {
+     "count": 655,
+     "phones": 653,
+     "websites": 573
+    },
+    "PA": {
+     "count": 2015,
+     "phones": 2003,
+     "websites": 1720
+    },
+    "RI": {
+     "count": 156,
+     "phones": 155,
+     "websites": 131
+    },
+    "SC": {
+     "count": 884,
+     "phones": 876,
+     "websites": 739
+    },
+    "SD": {
+     "count": 179,
+     "phones": 177,
+     "websites": 159
+    },
+    "TN": {
+     "count": 1296,
+     "phones": 1288,
+     "websites": 1045
+    },
+    "TX": {
+     "count": 6939,
+     "phones": 6885,
+     "websites": 5845
+    },
+    "UT": {
+     "count": 454,
+     "phones": 452,
+     "websites": 392
+    },
+    "VA": {
+     "count": 1222,
+     "phones": 1214,
+     "websites": 1040
+    },
+    "VT": {
+     "count": 106,
+     "phones": 103,
+     "websites": 90
+    },
+    "WA": {
+     "count": 1215,
+     "phones": 1208,
+     "websites": 1045
+    },
+    "WI": {
+     "count": 1094,
+     "phones": 1079,
+     "websites": 953
+    },
+    "WV": {
+     "count": 153,
+     "phones": 149,
+     "websites": 129
+    },
+    "WY": {
+     "count": 118,
+     "phones": 117,
+     "websites": 103
+    }
+   },
+   "total": 71640
+  },
+  "hvac": {
+   "label": "HVAC",
+   "states": {
+    "AE": {
+     "count": 275,
+     "phones": 268,
+     "websites": 198
+    },
+    "AK": {
+     "count": 109,
+     "phones": 108,
+     "websites": 89
+    },
+    "AL": {
+     "count": 1208,
+     "phones": 1198,
+     "websites": 997
+    },
+    "AR": {
+     "count": 725,
+     "phones": 719,
+     "websites": 568
+    },
+    "AU": {
+     "count": 1273,
+     "phones": 1260,
+     "websites": 1011
+    },
+    "AZ": {
+     "count": 1804,
+     "phones": 1783,
+     "websites": 1555
+    },
+    "BS": {
+     "count": 12,
+     "phones": 12,
+     "websites": 4
+    },
+    "CA": {
+     "count": 10761,
+     "phones": 10664,
+     "websites": 8862
+    },
+    "CO": {
+     "count": 1314,
+     "phones": 1303,
+     "websites": 1126
+    },
+    "CT": {
+     "count": 792,
+     "phones": 789,
+     "websites": 650
+    },
+    "DC": {
+     "count": 38,
+     "phones": 37,
+     "websites": 32
+    },
+    "DE": {
+     "count": 211,
+     "phones": 211,
+     "websites": 182
+    },
+    "FL": {
+     "count": 6315,
+     "phones": 6269,
+     "websites": 5293
+    },
+    "FR": {
+     "count": 112,
+     "phones": 108,
+     "websites": 56
+    },
+    "GA": {
+     "count": 2230,
+     "phones": 2200,
+     "websites": 1849
+    },
+    "GB": {
+     "count": 10784,
+     "phones": 10672,
+     "websites": 6795
+    },
+    "HI": {
+     "count": 153,
+     "phones": 149,
+     "websites": 125
+    },
+    "IA": {
+     "count": 584,
+     "phones": 581,
+     "websites": 475
+    },
+    "ID": {
+     "count": 405,
+     "phones": 401,
+     "websites": 332
+    },
+    "IE": {
+     "count": 75,
+     "phones": 73,
+     "websites": 64
+    },
+    "IL": {
+     "count": 2852,
+     "phones": 2829,
+     "websites": 2334
+    },
+    "IM": {
+     "count": 1,
+     "phones": 1,
+     "websites": 1
+    },
+    "IN": {
+     "count": 1522,
+     "phones": 1507,
+     "websites": 1256
+    },
+    "KS": {
+     "count": 681,
+     "phones": 678,
+     "websites": 530
+    },
+    "KY": {
+     "count": 961,
+     "phones": 951,
+     "websites": 783
+    },
+    "LA": {
+     "count": 1176,
+     "phones": 1163,
+     "websites": 936
+    },
+    "MA": {
+     "count": 1481,
+     "phones": 1465,
+     "websites": 1248
+    },
+    "MD": {
+     "count": 1244,
+     "phones": 1229,
+     "websites": 1058
+    },
+    "ME": {
+     "count": 323,
+     "phones": 319,
+     "websites": 269
+    },
+    "MI": {
+     "count": 1810,
+     "phones": 1801,
+     "websites": 1483
+    },
+    "MN": {
+     "count": 1158,
+     "phones": 1150,
+     "websites": 983
+    },
+    "MO": {
+     "count": 1453,
+     "phones": 1444,
+     "websites": 1185
+    },
+    "MS": {
+     "count": 520,
+     "phones": 517,
+     "websites": 380
+    },
+    "MT": {
+     "count": 245,
+     "phones": 243,
+     "websites": 200
+    },
+    "MX": {
+     "count": 1259,
+     "phones": 1200,
+     "websites": 505
+    },
+    "NC": {
+     "count": 2378,
+     "phones": 2356,
+     "websites": 2000
+    },
+    "ND": {
+     "count": 161,
+     "phones": 160,
+     "websites": 134
+    },
+    "NE": {
+     "count": 397,
+     "phones": 391,
+     "websites": 328
+    },
+    "NH": {
+     "count": 364,
+     "phones": 362,
+     "websites": 307
+    },
+    "NJ": {
+     "count": 1768,
+     "phones": 1757,
+     "websites": 1516
+    },
+    "NM": {
+     "count": 365,
+     "phones": 361,
+     "websites": 289
+    },
+    "NV": {
+     "count": 619,
+     "phones": 612,
+     "websites": 539
+    },
+    "NY": {
+     "count": 3031,
+     "phones": 3003,
+     "websites": 2440
+    },
+    "NZ": {
+     "count": 211,
+     "phones": 205,
+     "websites": 178
+    },
+    "OH": {
+     "count": 2319,
+     "phones": 2300,
+     "websites": 1942
+    },
+    "OK": {
+     "count": 968,
+     "phones": 961,
+     "websites": 777
+    },
+    "OM": {
+     "count": 3,
+     "phones": 3,
+     "websites": 3
+    },
+    "OR": {
+     "count": 704,
+     "phones": 700,
+     "websites": 604
+    },
+    "PA": {
+     "count": 2588,
+     "phones": 2575,
+     "websites": 2133
+    },
+    "RI": {
+     "count": 195,
+     "phones": 194,
+     "websites": 159
+    },
+    "SC": {
+     "count": 1350,
+     "phones": 1341,
+     "websites": 1147
+    },
+    "SD": {
+     "count": 195,
+     "phones": 193,
+     "websites": 162
+    },
+    "TN": {
+     "count": 1601,
+     "phones": 1591,
+     "websites": 1329
+    },
+    "TX": {
+     "count": 7012,
+     "phones": 6952,
+     "websites": 5911
+    },
+    "UT": {
+     "count": 723,
+     "phones": 719,
+     "websites": 639
+    },
+    "VA": {
+     "count": 1810,
+     "phones": 1795,
+     "websites": 1562
+    },
+    "VT": {
+     "count": 108,
+     "phones": 108,
+     "websites": 91
+    },
+    "WA": {
+     "count": 1029,
+     "phones": 1019,
+     "websites": 890
+    },
+    "WI": {
+     "count": 1218,
+     "phones": 1205,
+     "websites": 1035
+    },
+    "WV": {
+     "count": 301,
+     "phones": 298,
+     "websites": 224
+    },
+    "WY": {
+     "count": 126,
+     "phones": 125,
+     "websites": 107
+    }
+   },
+   "total": 87410
+  },
+  "cleaning": {
+   "label": "Cleaning",
+   "states": {
+    "AE": {
+     "count": 615,
+     "phones": 580,
+     "websites": 403
+    },
+    "AK": {
+     "count": 132,
+     "phones": 129,
+     "websites": 101
+    },
+    "AL": {
+     "count": 1171,
+     "phones": 1156,
+     "websites": 855
+    },
+    "AR": {
+     "count": 620,
+     "phones": 613,
+     "websites": 426
+    },
+    "AS": {
+     "count": 2,
+     "phones": 2,
+     "websites": 2
+    },
+    "AU": {
+     "count": 3308,
+     "phones": 3234,
+     "websites": 2376
+    },
+    "AZ": {
+     "count": 2352,
+     "phones": 2321,
+     "websites": 1790
+    },
+    "BS": {
+     "count": 3,
+     "phones": 3,
+     "websites": 2
+    },
+    "CA": {
+     "count": 18674,
+     "phones": 18372,
+     "websites": 13180
+    },
+    "CO": {
+     "count": 1965,
+     "phones": 1935,
+     "websites": 1538
+    },
+    "CT": {
+     "count": 1088,
+     "phones": 1075,
+     "websites": 818
+    },
+    "DC": {
+     "count": 244,
+     "phones": 235,
+     "websites": 177
+    },
+    "DE": {
+     "count": 304,
+     "phones": 298,
+     "websites": 229
+    },
+    "FL": {
+     "count": 9210,
+     "phones": 9060,
+     "websites": 6631
+    },
+    "FR": {
+     "count": 93,
+     "phones": 89,
+     "websites": 47
+    },
+    "GA": {
+     "count": 3521,
+     "phones": 3455,
+     "websites": 2410
+    },
+    "GB": {
+     "count": 26412,
+     "phones": 25663,
+     "websites": 16121
+    },
+    "HI": {
+     "count": 302,
+     "phones": 292,
+     "websites": 220
+    },
+    "IA": {
+     "count": 659,
+     "phones": 654,
+     "websites": 527
+    },
+    "ID": {
+     "count": 512,
+     "phones": 506,
+     "websites": 417
+    },
+    "IE": {
+     "count": 239,
+     "phones": 232,
+     "websites": 148
+    },
+    "IL": {
+     "count": 3441,
+     "phones": 3383,
+     "websites": 2531
+    },
+    "IM": {
+     "count": 4,
+     "phones": 3,
+     "websites": 2
+    },
+    "IN": {
+     "count": 1491,
+     "phones": 1472,
+     "websites": 1131
+    },
+    "KS": {
+     "count": 744,
+     "phones": 727,
+     "websites": 553
+    },
+    "KY": {
+     "count": 927,
+     "phones": 919,
+     "websites": 686
+    },
+    "LA": {
+     "count": 1089,
+     "phones": 1074,
+     "websites": 737
+    },
+    "MA": {
+     "count": 2521,
+     "phones": 2490,
+     "websites": 1861
+    },
+    "MD": {
+     "count": 1886,
+     "phones": 1857,
+     "websites": 1365
+    },
+    "ME": {
+     "count": 286,
+     "phones": 283,
+     "websites": 211
+    },
+    "MI": {
+     "count": 2380,
+     "phones": 2352,
+     "websites": 1743
+    },
+    "MN": {
+     "count": 1336,
+     "phones": 1315,
+     "websites": 1071
+    },
+    "MO": {
+     "count": 1458,
+     "phones": 1437,
+     "websites": 1095
+    },
+    "MS": {
+     "count": 570,
+     "phones": 560,
+     "websites": 358
+    },
+    "MT": {
+     "count": 254,
+     "phones": 251,
+     "websites": 207
+    },
+    "MX": {
+     "count": 1595,
+     "phones": 1437,
+     "websites": 429
+    },
+    "NC": {
+     "count": 3223,
+     "phones": 3168,
+     "websites": 2352
+    },
+    "ND": {
+     "count": 193,
+     "phones": 191,
+     "websites": 148
+    },
+    "NE": {
+     "count": 470,
+     "phones": 463,
+     "websites": 391
+    },
+    "NH": {
+     "count": 423,
+     "phones": 416,
+     "websites": 324
+    },
+    "NJ": {
+     "count": 2734,
+     "phones": 2695,
+     "websites": 1957
+    },
+    "NM": {
+     "count": 434,
+     "phones": 426,
+     "websites": 323
+    },
+    "NV": {
+     "count": 1126,
+     "phones": 1109,
+     "websites": 839
+    },
+    "NY": {
+     "count": 5389,
+     "phones": 5272,
+     "websites": 3596
+    },
+    "NZ": {
+     "count": 257,
+     "phones": 250,
+     "websites": 180
+    },
+    "OH": {
+     "count": 2848,
+     "phones": 2797,
+     "websites": 2150
+    },
+    "OK": {
+     "count": 877,
+     "phones": 863,
+     "websites": 663
+    },
+    "OM": {
+     "count": 3,
+     "phones": 2,
+     "websites": 0
+    },
+    "OR": {
+     "count": 1043,
+     "phones": 1028,
+     "websites": 801
+    },
+    "PA": {
+     "count": 3078,
+     "phones": 3030,
+     "websites": 2239
+    },
+    "RI": {
+     "count": 314,
+     "phones": 305,
+     "websites": 222
+    },
+    "SC": {
+     "count": 1549,
+     "phones": 1521,
+     "websites": 1122
+    },
+    "SD": {
+     "count": 179,
+     "phones": 174,
+     "websites": 142
+    },
+    "TN": {
+     "count": 1653,
+     "phones": 1618,
+     "websites": 1201
+    },
+    "TX": {
+     "count": 9434,
+     "phones": 9294,
+     "websites": 7180
+    },
+    "UT": {
+     "count": 917,
+     "phones": 903,
+     "websites": 700
+    },
+    "VA": {
+     "count": 2493,
+     "phones": 2459,
+     "websites": 1910
+    },
+    "VT": {
+     "count": 141,
+     "phones": 140,
+     "websites": 102
+    },
+    "WA": {
+     "count": 1805,
+     "phones": 1784,
+     "websites": 1377
+    },
+    "WI": {
+     "count": 1359,
+     "phones": 1340,
+     "websites": 1071
+    },
+    "WV": {
+     "count": 228,
+     "phones": 223,
+     "websites": 162
+    },
+    "WY": {
+     "count": 144,
+     "phones": 142,
+     "websites": 103
+    }
+   },
+   "total": 133722
+  },
+  "pest_control": {
+   "label": "Pest Control",
+   "states": {
+    "AE": {
+     "count": 120,
+     "phones": 117,
+     "websites": 98
+    },
+    "AK": {
+     "count": 14,
+     "phones": 14,
+     "websites": 14
+    },
+    "AL": {
+     "count": 460,
+     "phones": 454,
+     "websites": 390
+    },
+    "AR": {
+     "count": 264,
+     "phones": 264,
+     "websites": 218
+    },
+    "AU": {
+     "count": 677,
+     "phones": 673,
+     "websites": 599
+    },
+    "AZ": {
+     "count": 781,
+     "phones": 770,
+     "websites": 684
+    },
+    "BS": {
+     "count": 3,
+     "phones": 3,
+     "websites": 2
+    },
+    "CA": {
+     "count": 3769,
+     "phones": 3734,
+     "websites": 3079
+    },
+    "CO": {
+     "count": 269,
+     "phones": 268,
+     "websites": 241
+    },
+    "CT": {
+     "count": 201,
+     "phones": 201,
+     "websites": 186
+    },
+    "DC": {
+     "count": 12,
+     "phones": 11,
+     "websites": 11
+    },
+    "DE": {
+     "count": 87,
+     "phones": 85,
+     "websites": 82
+    },
+    "FL": {
+     "count": 2705,
+     "phones": 2660,
+     "websites": 2216
+    },
+    "FR": {
+     "count": 13,
+     "phones": 13,
+     "websites": 3
+    },
+    "GA": {
+     "count": 1085,
+     "phones": 1078,
+     "websites": 903
+    },
+    "GB": {
+     "count": 2666,
+     "phones": 2636,
+     "websites": 1939
+    },
+    "HI": {
+     "count": 86,
+     "phones": 85,
+     "websites": 75
+    },
+    "IA": {
+     "count": 193,
+     "phones": 191,
+     "websites": 162
+    },
+    "ID": {
+     "count": 188,
+     "phones": 187,
+     "websites": 171
+    },
+    "IE": {
+     "count": 25,
+     "phones": 25,
+     "websites": 23
+    },
+    "IL": {
+     "count": 682,
+     "phones": 676,
+     "websites": 550
+    },
+    "IN": {
+     "count": 431,
+     "phones": 429,
+     "websites": 367
+    },
+    "KS": {
+     "count": 298,
+     "phones": 293,
+     "websites": 242
+    },
+    "KY": {
+     "count": 257,
+     "phones": 254,
+     "websites": 218
+    },
+    "LA": {
+     "count": 365,
+     "phones": 362,
+     "websites": 290
+    },
+    "MA": {
+     "count": 414,
+     "phones": 413,
+     "websites": 370
+    },
+    "MD": {
+     "count": 381,
+     "phones": 375,
+     "websites": 330
+    },
+    "ME": {
+     "count": 71,
+     "phones": 69,
+     "websites": 65
+    },
+    "MI": {
+     "count": 502,
+     "phones": 497,
+     "websites": 391
+    },
+    "MN": {
+     "count": 177,
+     "phones": 174,
+     "websites": 160
+    },
+    "MO": {
+     "count": 483,
+     "phones": 480,
+     "websites": 390
+    },
+    "MS": {
+     "count": 216,
+     "phones": 216,
+     "websites": 171
+    },
+    "MT": {
+     "count": 53,
+     "phones": 53,
+     "websites": 40
+    },
+    "MX": {
+     "count": 396,
+     "phones": 390,
+     "websites": 219
+    },
+    "NC": {
+     "count": 831,
+     "phones": 822,
+     "websites": 748
+    },
+    "ND": {
+     "count": 22,
+     "phones": 22,
+     "websites": 19
+    },
+    "NE": {
+     "count": 113,
+     "phones": 112,
+     "websites": 94
+    },
+    "NH": {
+     "count": 98,
+     "phones": 98,
+     "websites": 91
+    },
+    "NJ": {
+     "count": 623,
+     "phones": 618,
+     "websites": 548
+    },
+    "NM": {
+     "count": 118,
+     "phones": 112,
+     "websites": 93
+    },
+    "NV": {
+     "count": 235,
+     "phones": 232,
+     "websites": 195
+    },
+    "NY": {
+     "count": 989,
+     "phones": 983,
+     "websites": 858
+    },
+    "NZ": {
+     "count": 37,
+     "phones": 37,
+     "websites": 28
+    },
+    "OH": {
+     "count": 709,
+     "phones": 699,
+     "websites": 575
+    },
+    "OK": {
+     "count": 418,
+     "phones": 414,
+     "websites": 323
+    },
+    "OR": {
+     "count": 239,
+     "phones": 239,
+     "websites": 218
+    },
+    "PA": {
+     "count": 653,
+     "phones": 646,
+     "websites": 560
+    },
+    "RI": {
+     "count": 72,
+     "phones": 70,
+     "websites": 64
+    },
+    "SC": {
+     "count": 602,
+     "phones": 594,
+     "websites": 515
+    },
+    "SD": {
+     "count": 46,
+     "phones": 46,
+     "websites": 43
+    },
+    "TN": {
+     "count": 643,
+     "phones": 634,
+     "websites": 537
+    },
+    "TX": {
+     "count": 2357,
+     "phones": 2333,
+     "websites": 1955
+    },
+    "UT": {
+     "count": 273,
+     "phones": 270,
+     "websites": 236
+    },
+    "VA": {
+     "count": 702,
+     "phones": 699,
+     "websites": 611
+    },
+    "VT": {
+     "count": 25,
+     "phones": 25,
+     "websites": 22
+    },
+    "WA": {
+     "count": 410,
+     "phones": 406,
+     "websites": 357
+    },
+    "WI": {
+     "count": 314,
+     "phones": 308,
+     "websites": 265
+    },
+    "WV": {
+     "count": 90,
+     "phones": 85,
+     "websites": 74
+    },
+    "WY": {
+     "count": 32,
+     "phones": 30,
+     "websites": 29
+    }
+   },
+   "total": 28995
+  },
+  "pool_service": {
+   "label": "Pool Service",
+   "states": {
+    "AE": {
+     "count": 311,
+     "phones": 135,
+     "websites": 86
+    },
+    "AK": {
+     "count": 45,
+     "phones": 42,
+     "websites": 31
+    },
+    "AL": {
+     "count": 330,
+     "phones": 268,
+     "websites": 208
+    },
+    "AR": {
+     "count": 175,
+     "phones": 155,
+     "websites": 102
+    },
+    "AS": {
+     "count": 1,
+     "phones": 0,
+     "websites": 0
+    },
+    "AU": {
+     "count": 972,
+     "phones": 843,
+     "websites": 675
+    },
+    "AZ": {
+     "count": 897,
+     "phones": 725,
+     "websites": 646
+    },
+    "BS": {
+     "count": 28,
+     "phones": 8,
+     "websites": 4
+    },
+    "CA": {
+     "count": 4844,
+     "phones": 4062,
+     "websites": 3197
+    },
+    "CO": {
+     "count": 498,
+     "phones": 400,
+     "websites": 347
+    },
+    "CT": {
+     "count": 266,
+     "phones": 219,
+     "websites": 184
+    },
+    "DC": {
+     "count": 35,
+     "phones": 28,
+     "websites": 24
+    },
+    "DE": {
+     "count": 129,
+     "phones": 92,
+     "websites": 66
+    },
+    "FL": {
+     "count": 3151,
+     "phones": 2316,
+     "websites": 1919
+    },
+    "FR": {
+     "count": 27,
+     "phones": 24,
+     "websites": 18
+    },
+    "GA": {
+     "count": 1168,
+     "phones": 885,
+     "websites": 682
+    },
+    "GB": {
+     "count": 1961,
+     "phones": 1627,
+     "websites": 1307
+    },
+    "HI": {
+     "count": 196,
+     "phones": 115,
+     "websites": 86
+    },
+    "IA": {
+     "count": 395,
+     "phones": 347,
+     "websites": 238
+    },
+    "ID": {
+     "count": 131,
+     "phones": 118,
+     "websites": 101
+    },
+    "IE": {
+     "count": 104,
+     "phones": 78,
+     "websites": 50
+    },
+    "IL": {
+     "count": 780,
+     "phones": 621,
+     "websites": 520
+    },
+    "IM": {
+     "count": 8,
+     "phones": 7,
+     "websites": 4
+    },
+    "IN": {
+     "count": 449,
+     "phones": 352,
+     "websites": 285
+    },
+    "KS": {
+     "count": 429,
+     "phones": 361,
+     "websites": 241
+    },
+    "KY": {
+     "count": 287,
+     "phones": 239,
+     "websites": 163
+    },
+    "LA": {
+     "count": 291,
+     "phones": 252,
+     "websites": 201
+    },
+    "MA": {
+     "count": 402,
+     "phones": 327,
+     "websites": 271
+    },
+    "MD": {
+     "count": 539,
+     "phones": 412,
+     "websites": 345
+    },
+    "ME": {
+     "count": 85,
+     "phones": 71,
+     "websites": 62
+    },
+    "MI": {
+     "count": 462,
+     "phones": 381,
+     "websites": 317
+    },
+    "MN": {
+     "count": 321,
+     "phones": 267,
+     "websites": 211
+    },
+    "MO": {
+     "count": 563,
+     "phones": 426,
+     "websites": 314
+    },
+    "MS": {
+     "count": 147,
+     "phones": 132,
+     "websites": 82
+    },
+    "MT": {
+     "count": 78,
+     "phones": 73,
+     "websites": 53
+    },
+    "MX": {
+     "count": 815,
+     "phones": 505,
+     "websites": 87
+    },
+    "NC": {
+     "count": 1082,
+     "phones": 832,
+     "websites": 624
+    },
+    "ND": {
+     "count": 99,
+     "phones": 92,
+     "websites": 57
+    },
+    "NE": {
+     "count": 292,
+     "phones": 260,
+     "websites": 175
+    },
+    "NH": {
+     "count": 124,
+     "phones": 106,
+     "websites": 83
+    },
+    "NJ": {
+     "count": 707,
+     "phones": 520,
+     "websites": 467
+    },
+    "NM": {
+     "count": 140,
+     "phones": 125,
+     "websites": 104
+    },
+    "NV": {
+     "count": 391,
+     "phones": 308,
+     "websites": 283
+    },
+    "NY": {
+     "count": 1011,
+     "phones": 811,
+     "websites": 680
+    },
+    "NZ": {
+     "count": 150,
+     "phones": 131,
+     "websites": 109
+    },
+    "OH": {
+     "count": 780,
+     "phones": 630,
+     "websites": 515
+    },
+    "OK": {
+     "count": 316,
+     "phones": 270,
+     "websites": 208
+    },
+    "OR": {
+     "count": 234,
+     "phones": 208,
+     "websites": 172
+    },
+    "PA": {
+     "count": 1004,
+     "phones": 801,
+     "websites": 645
+    },
+    "RI": {
+     "count": 51,
+     "phones": 40,
+     "websites": 39
+    },
+    "SC": {
+     "count": 590,
+     "phones": 409,
+     "websites": 311
+    },
+    "SD": {
+     "count": 106,
+     "phones": 99,
+     "websites": 66
+    },
+    "TN": {
+     "count": 517,
+     "phones": 416,
+     "websites": 316
+    },
+    "TX": {
+     "count": 3179,
+     "phones": 2575,
+     "websites": 2213
+    },
+    "UT": {
+     "count": 215,
+     "phones": 185,
+     "websites": 165
+    },
+    "VA": {
+     "count": 835,
+     "phones": 620,
+     "websites": 535
+    },
+    "VT": {
+     "count": 41,
+     "phones": 35,
+     "websites": 27
+    },
+    "WA": {
+     "count": 364,
+     "phones": 311,
+     "websites": 265
+    },
+    "WI": {
+     "count": 390,
+     "phones": 321,
+     "websites": 280
+    },
+    "WV": {
+     "count": 118,
+     "phones": 96,
+     "websites": 68
+    },
+    "WY": {
+     "count": 41,
+     "phones": 37,
+     "websites": 30
+    }
+   },
+   "total": 34097
+  },
+  "concrete": {
+   "label": "Concrete",
+   "states": {
+    "AE": {
+     "count": 19,
+     "phones": 15,
+     "websites": 10
+    },
+    "AK": {
+     "count": 19,
+     "phones": 19,
+     "websites": 17
+    },
+    "AL": {
+     "count": 193,
+     "phones": 192,
+     "websites": 161
+    },
+    "AR": {
+     "count": 101,
+     "phones": 100,
+     "websites": 79
+    },
+    "AU": {
+     "count": 354,
+     "phones": 348,
+     "websites": 329
+    },
+    "AZ": {
+     "count": 271,
+     "phones": 268,
+     "websites": 231
+    },
+    "CA": {
+     "count": 1936,
+     "phones": 1924,
+     "websites": 1625
+    },
+    "CO": {
+     "count": 408,
+     "phones": 404,
+     "websites": 341
+    },
+    "CT": {
+     "count": 229,
+     "phones": 229,
+     "websites": 173
+    },
+    "DC": {
+     "count": 13,
+     "phones": 13,
+     "websites": 9
+    },
+    "DE": {
+     "count": 47,
+     "phones": 46,
+     "websites": 41
+    },
+    "FL": {
+     "count": 976,
+     "phones": 965,
+     "websites": 748
+    },
+    "FR": {
+     "count": 8,
+     "phones": 8,
+     "websites": 4
+    },
+    "GA": {
+     "count": 378,
+     "phones": 374,
+     "websites": 315
+    },
+    "GB": {
+     "count": 704,
+     "phones": 693,
+     "websites": 598
+    },
+    "HI": {
+     "count": 47,
+     "phones": 47,
+     "websites": 42
+    },
+    "IA": {
+     "count": 292,
+     "phones": 290,
+     "websites": 252
+    },
+    "ID": {
+     "count": 129,
+     "phones": 129,
+     "websites": 103
+    },
+    "IE": {
+     "count": 17,
+     "phones": 17,
+     "websites": 12
+    },
+    "IL": {
+     "count": 652,
+     "phones": 648,
+     "websites": 543
+    },
+    "IN": {
+     "count": 450,
+     "phones": 445,
+     "websites": 385
+    },
+    "KS": {
+     "count": 186,
+     "phones": 185,
+     "websites": 145
+    },
+    "KY": {
+     "count": 203,
+     "phones": 203,
+     "websites": 167
+    },
+    "LA": {
+     "count": 169,
+     "phones": 166,
+     "websites": 139
+    },
+    "MA": {
+     "count": 322,
+     "phones": 320,
+     "websites": 245
+    },
+    "MD": {
+     "count": 224,
+     "phones": 223,
+     "websites": 185
+    },
+    "ME": {
+     "count": 56,
+     "phones": 56,
+     "websites": 42
+    },
+    "MI": {
+     "count": 542,
+     "phones": 537,
+     "websites": 435
+    },
+    "MN": {
+     "count": 342,
+     "phones": 336,
+     "websites": 302
+    },
+    "MO": {
+     "count": 354,
+     "phones": 353,
+     "websites": 280
+    },
+    "MS": {
+     "count": 82,
+     "phones": 81,
+     "websites": 74
+    },
+    "MT": {
+     "count": 75,
+     "phones": 75,
+     "websites": 64
+    },
+    "MX": {
+     "count": 20,
+     "phones": 19,
+     "websites": 10
+    },
+    "NC": {
+     "count": 444,
+     "phones": 442,
+     "websites": 351
+    },
+    "ND": {
+     "count": 67,
+     "phones": 67,
+     "websites": 52
+    },
+    "NE": {
+     "count": 166,
+     "phones": 165,
+     "websites": 143
+    },
+    "NH": {
+     "count": 77,
+     "phones": 77,
+     "websites": 61
+    },
+    "NJ": {
+     "count": 334,
+     "phones": 333,
+     "websites": 271
+    },
+    "NM": {
+     "count": 84,
+     "phones": 82,
+     "websites": 70
+    },
+    "NV": {
+     "count": 129,
+     "phones": 127,
+     "websites": 109
+    },
+    "NY": {
+     "count": 696,
+     "phones": 695,
+     "websites": 547
+    },
+    "NZ": {
+     "count": 14,
+     "phones": 14,
+     "websites": 13
+    },
+    "OH": {
+     "count": 624,
+     "phones": 623,
+     "websites": 533
+    },
+    "OK": {
+     "count": 171,
+     "phones": 169,
+     "websites": 148
+    },
+    "OR": {
+     "count": 198,
+     "phones": 197,
+     "websites": 176
+    },
+    "PA": {
+     "count": 623,
+     "phones": 620,
+     "websites": 509
+    },
+    "RI": {
+     "count": 43,
+     "phones": 43,
+     "websites": 34
+    },
+    "SC": {
+     "count": 216,
+     "phones": 214,
+     "websites": 173
+    },
+    "SD": {
+     "count": 83,
+     "phones": 83,
+     "websites": 69
+    },
+    "TN": {
+     "count": 344,
+     "phones": 342,
+     "websites": 282
+    },
+    "TX": {
+     "count": 1303,
+     "phones": 1290,
+     "websites": 1061
+    },
+    "UT": {
+     "count": 206,
+     "phones": 205,
+     "websites": 174
+    },
+    "VA": {
+     "count": 338,
+     "phones": 334,
+     "websites": 278
+    },
+    "VT": {
+     "count": 35,
+     "phones": 35,
+     "websites": 22
+    },
+    "WA": {
+     "count": 319,
+     "phones": 317,
+     "websites": 286
+    },
+    "WI": {
+     "count": 454,
+     "phones": 453,
+     "websites": 389
+    },
+    "WV": {
+     "count": 35,
+     "phones": 34,
+     "websites": 26
+    },
+    "WY": {
+     "count": 50,
+     "phones": 50,
+     "websites": 45
+    }
+   },
+   "total": 16871
+  },
+  "fencing": {
+   "label": "Fencing",
+   "states": {
+    "AE": {
+     "count": 9,
+     "phones": 9,
+     "websites": 6
+    },
+    "AK": {
+     "count": 16,
+     "phones": 15,
+     "websites": 13
+    },
+    "AL": {
+     "count": 127,
+     "phones": 124,
+     "websites": 108
+    },
+    "AR": {
+     "count": 70,
+     "phones": 70,
+     "websites": 60
+    },
+    "AU": {
+     "count": 357,
+     "phones": 354,
+     "websites": 326
+    },
+    "AZ": {
+     "count": 87,
+     "phones": 87,
+     "websites": 75
+    },
+    "BS": {
+     "count": 1,
+     "phones": 1,
+     "websites": 1
+    },
+    "CA": {
+     "count": 1232,
+     "phones": 1221,
+     "websites": 1102
+    },
+    "CO": {
      "count": 121,
      "phones": 121,
      "websites": 109
     },
-    "ME": {
-     "count": 29,
-     "phones": 27,
-     "websites": 27
+    "CT": {
+     "count": 110,
+     "phones": 108,
+     "websites": 100
     },
-    "MI": {
-     "count": 347,
-     "phones": 346,
-     "websites": 308
+    "DC": {
+     "count": 5,
+     "phones": 5,
+     "websites": 5
     },
-    "MN": {
-     "count": 216,
-     "phones": 215,
-     "websites": 202
-    },
-    "MO": {
-     "count": 200,
-     "phones": 198,
-     "websites": 181
-    },
-    "MS": {
-     "count": 40,
-     "phones": 40,
-     "websites": 32
-    },
-    "MT": {
-     "count": 34,
-     "phones": 34,
-     "websites": 32
-    },
-    "NC": {
-     "count": 295,
-     "phones": 294,
-     "websites": 269
-    },
-    "ND": {
+    "DE": {
      "count": 27,
      "phones": 27,
      "websites": 25
     },
-    "NE": {
-     "count": 81,
-     "phones": 80,
-     "websites": 76
+    "FL": {
+     "count": 605,
+     "phones": 600,
+     "websites": 525
     },
-    "NH": {
-     "count": 35,
-     "phones": 35,
-     "websites": 31
+    "FR": {
+     "count": 4,
+     "phones": 4,
+     "websites": 3
     },
-    "NJ": {
-     "count": 128,
-     "phones": 128,
-     "websites": 122
+    "GA": {
+     "count": 220,
+     "phones": 220,
+     "websites": 196
     },
-    "NM": {
-     "count": 22,
-     "phones": 22,
-     "websites": 21
+    "GB": {
+     "count": 814,
+     "phones": 793,
+     "websites": 702
     },
-    "NV": {
-     "count": 31,
-     "phones": 31,
-     "websites": 29
-    },
-    "NY": {
-     "count": 216,
-     "phones": 213,
-     "websites": 200
-    },
-    "OH": {
-     "count": 362,
-     "phones": 359,
-     "websites": 323
-    },
-    "OK": {
-     "count": 150,
-     "phones": 150,
-     "websites": 129
-    },
-    "OR": {
-     "count": 41,
-     "phones": 41,
-     "websites": 40
-    },
-    "PA": {
-     "count": 256,
-     "phones": 251,
-     "websites": 238
-    },
-    "RI": {
-     "count": 13,
-     "phones": 13,
+    "HI": {
+     "count": 15,
+     "phones": 15,
      "websites": 13
     },
-    "SC": {
+    "IA": {
+     "count": 63,
+     "phones": 63,
+     "websites": 61
+    },
+    "ID": {
+     "count": 58,
+     "phones": 57,
+     "websites": 49
+    },
+    "IE": {
+     "count": 18,
+     "phones": 17,
+     "websites": 16
+    },
+    "IL": {
+     "count": 176,
+     "phones": 176,
+     "websites": 163
+    },
+    "IN": {
+     "count": 129,
+     "phones": 129,
+     "websites": 112
+    },
+    "KS": {
+     "count": 65,
+     "phones": 65,
+     "websites": 55
+    },
+    "KY": {
+     "count": 92,
+     "phones": 92,
+     "websites": 80
+    },
+    "LA": {
+     "count": 119,
+     "phones": 119,
+     "websites": 98
+    },
+    "MA": {
+     "count": 164,
+     "phones": 164,
+     "websites": 150
+    },
+    "MD": {
+     "count": 83,
+     "phones": 83,
+     "websites": 78
+    },
+    "ME": {
+     "count": 18,
+     "phones": 18,
+     "websites": 18
+    },
+    "MI": {
      "count": 126,
-     "phones": 126,
-     "websites": 120
+     "phones": 124,
+     "websites": 110
+    },
+    "MN": {
+     "count": 65,
+     "phones": 65,
+     "websites": 59
+    },
+    "MO": {
+     "count": 113,
+     "phones": 113,
+     "websites": 98
+    },
+    "MS": {
+     "count": 35,
+     "phones": 35,
+     "websites": 27
+    },
+    "MT": {
+     "count": 48,
+     "phones": 48,
+     "websites": 42
+    },
+    "MX": {
+     "count": 71,
+     "phones": 65,
+     "websites": 38
+    },
+    "NC": {
+     "count": 220,
+     "phones": 220,
+     "websites": 193
+    },
+    "ND": {
+     "count": 19,
+     "phones": 19,
+     "websites": 17
+    },
+    "NE": {
+     "count": 48,
+     "phones": 47,
+     "websites": 40
+    },
+    "NH": {
+     "count": 37,
+     "phones": 37,
+     "websites": 32
+    },
+    "NJ": {
+     "count": 220,
+     "phones": 217,
+     "websites": 190
+    },
+    "NM": {
+     "count": 25,
+     "phones": 25,
+     "websites": 23
+    },
+    "NV": {
+     "count": 30,
+     "phones": 30,
+     "websites": 25
+    },
+    "NY": {
+     "count": 255,
+     "phones": 255,
+     "websites": 225
+    },
+    "NZ": {
+     "count": 37,
+     "phones": 36,
+     "websites": 32
+    },
+    "OH": {
+     "count": 204,
+     "phones": 202,
+     "websites": 181
+    },
+    "OK": {
+     "count": 137,
+     "phones": 136,
+     "websites": 104
+    },
+    "OM": {
+     "count": 1,
+     "phones": 0,
+     "websites": 1
+    },
+    "OR": {
+     "count": 98,
+     "phones": 98,
+     "websites": 85
+    },
+    "PA": {
+     "count": 255,
+     "phones": 253,
+     "websites": 230
+    },
+    "RI": {
+     "count": 25,
+     "phones": 25,
+     "websites": 22
+    },
+    "SC": {
+     "count": 123,
+     "phones": 122,
+     "websites": 105
     },
     "SD": {
-     "count": 31,
-     "phones": 30,
-     "websites": 29
+     "count": 21,
+     "phones": 21,
+     "websites": 20
     },
     "TN": {
-     "count": 159,
-     "phones": 157,
-     "websites": 141
+     "count": 137,
+     "phones": 136,
+     "websites": 127
     },
     "TX": {
-     "count": 522,
-     "phones": 518,
-     "websites": 478
+     "count": 844,
+     "phones": 839,
+     "websites": 736
     },
     "UT": {
-     "count": 78,
-     "phones": 78,
-     "websites": 75
+     "count": 49,
+     "phones": 49,
+     "websites": 45
     },
     "VA": {
-     "count": 234,
-     "phones": 234,
-     "websites": 215
+     "count": 134,
+     "phones": 134,
+     "websites": 125
     },
     "VT": {
-     "count": 9,
+     "count": 8,
      "phones": 8,
      "websites": 7
     },
     "WA": {
-     "count": 95,
-     "phones": 95,
-     "websites": 88
+     "count": 180,
+     "phones": 180,
+     "websites": 160
     },
     "WI": {
-     "count": 202,
-     "phones": 200,
-     "websites": 188
+     "count": 73,
+     "phones": 72,
+     "websites": 69
     },
     "WV": {
+     "count": 17,
+     "phones": 17,
+     "websites": 15
+    },
+    "WY": {
+     "count": 27,
+     "phones": 27,
+     "websites": 24
+    }
+   },
+   "total": 8487
+  },
+  "painting": {
+   "label": "Painting",
+   "states": {
+    "AE": {
+     "count": 55,
+     "phones": 50,
+     "websites": 41
+    },
+    "AK": {
+     "count": 48,
+     "phones": 43,
+     "websites": 34
+    },
+    "AL": {
+     "count": 340,
+     "phones": 306,
+     "websites": 240
+    },
+    "AR": {
+     "count": 179,
+     "phones": 160,
+     "websites": 127
+    },
+    "AU": {
+     "count": 860,
+     "phones": 839,
+     "websites": 673
+    },
+    "AZ": {
+     "count": 625,
+     "phones": 590,
+     "websites": 510
+    },
+    "BS": {
+     "count": 3,
+     "phones": 3,
+     "websites": 3
+    },
+    "CA": {
+     "count": 5428,
+     "phones": 5287,
+     "websites": 4107
+    },
+    "CO": {
+     "count": 808,
+     "phones": 777,
+     "websites": 651
+    },
+    "CT": {
+     "count": 494,
+     "phones": 481,
+     "websites": 387
+    },
+    "DC": {
+     "count": 23,
+     "phones": 21,
+     "websites": 21
+    },
+    "DE": {
+     "count": 112,
+     "phones": 108,
+     "websites": 88
+    },
+    "FL": {
+     "count": 2517,
+     "phones": 2405,
+     "websites": 1881
+    },
+    "FR": {
+     "count": 131,
+     "phones": 127,
+     "websites": 37
+    },
+    "GA": {
+     "count": 894,
+     "phones": 832,
+     "websites": 632
+    },
+    "GB": {
+     "count": 8165,
+     "phones": 7822,
+     "websites": 4659
+    },
+    "HI": {
+     "count": 120,
+     "phones": 109,
+     "websites": 88
+    },
+    "IA": {
+     "count": 273,
+     "phones": 253,
+     "websites": 203
+    },
+    "ID": {
+     "count": 219,
+     "phones": 205,
+     "websites": 165
+    },
+    "IE": {
+     "count": 77,
+     "phones": 75,
+     "websites": 66
+    },
+    "IL": {
+     "count": 1036,
+     "phones": 1000,
+     "websites": 800
+    },
+    "IM": {
+     "count": 3,
+     "phones": 3,
+     "websites": 3
+    },
+    "IN": {
+     "count": 567,
+     "phones": 524,
+     "websites": 408
+    },
+    "KS": {
+     "count": 272,
+     "phones": 254,
+     "websites": 201
+    },
+    "KY": {
+     "count": 335,
+     "phones": 288,
+     "websites": 209
+    },
+    "LA": {
+     "count": 300,
+     "phones": 264,
+     "websites": 204
+    },
+    "MA": {
+     "count": 926,
+     "phones": 911,
+     "websites": 753
+    },
+    "MD": {
+     "count": 409,
+     "phones": 384,
+     "websites": 313
+    },
+    "ME": {
+     "count": 154,
+     "phones": 147,
+     "websites": 112
+    },
+    "MI": {
+     "count": 907,
+     "phones": 853,
+     "websites": 666
+    },
+    "MN": {
+     "count": 543,
+     "phones": 522,
+     "websites": 402
+    },
+    "MO": {
+     "count": 518,
+     "phones": 459,
+     "websites": 365
+    },
+    "MS": {
+     "count": 139,
+     "phones": 120,
+     "websites": 77
+    },
+    "MT": {
+     "count": 123,
+     "phones": 118,
+     "websites": 97
+    },
+    "MX": {
+     "count": 1220,
+     "phones": 708,
+     "websites": 389
+    },
+    "NC": {
+     "count": 1092,
+     "phones": 1036,
+     "websites": 821
+    },
+    "ND": {
+     "count": 67,
+     "phones": 61,
+     "websites": 41
+    },
+    "NE": {
+     "count": 172,
+     "phones": 164,
+     "websites": 131
+    },
+    "NH": {
+     "count": 165,
+     "phones": 158,
+     "websites": 122
+    },
+    "NJ": {
+     "count": 724,
+     "phones": 717,
+     "websites": 592
+    },
+    "NM": {
+     "count": 117,
+     "phones": 112,
+     "websites": 84
+    },
+    "NV": {
+     "count": 190,
+     "phones": 181,
+     "websites": 163
+    },
+    "NY": {
+     "count": 1213,
+     "phones": 1149,
+     "websites": 918
+    },
+    "NZ": {
+     "count": 206,
+     "phones": 204,
+     "websites": 141
+    },
+    "OH": {
+     "count": 1017,
+     "phones": 961,
+     "websites": 761
+    },
+    "OK": {
+     "count": 249,
+     "phones": 238,
+     "websites": 190
+    },
+    "OR": {
+     "count": 510,
+     "phones": 480,
+     "websites": 414
+    },
+    "PA": {
+     "count": 1092,
+     "phones": 1041,
+     "websites": 807
+    },
+    "RI": {
+     "count": 111,
+     "phones": 108,
+     "websites": 84
+    },
+    "SC": {
+     "count": 413,
+     "phones": 384,
+     "websites": 290
+    },
+    "SD": {
+     "count": 85,
+     "phones": 80,
+     "websites": 69
+    },
+    "TN": {
+     "count": 552,
+     "phones": 499,
+     "websites": 369
+    },
+    "TX": {
+     "count": 1857,
+     "phones": 1666,
+     "websites": 1342
+    },
+    "UT": {
+     "count": 316,
+     "phones": 296,
+     "websites": 247
+    },
+    "VA": {
+     "count": 721,
+     "phones": 686,
+     "websites": 557
+    },
+    "VT": {
+     "count": 59,
+     "phones": 56,
+     "websites": 46
+    },
+    "WA": {
+     "count": 884,
+     "phones": 844,
+     "websites": 719
+    },
+    "WI": {
+     "count": 538,
+     "phones": 517,
+     "websites": 409
+    },
+    "WV": {
+     "count": 73,
+     "phones": 62,
+     "websites": 51
+    },
+    "WY": {
+     "count": 42,
+     "phones": 37,
+     "websites": 29
+    }
+   },
+   "total": 41288
+  },
+  "moving": {
+   "label": "Moving",
+   "states": {
+    "AE": {
+     "count": 192,
+     "phones": 187,
+     "websites": 145
+    },
+    "AK": {
+     "count": 45,
+     "phones": 45,
+     "websites": 31
+    },
+    "AL": {
+     "count": 176,
+     "phones": 171,
+     "websites": 128
+    },
+    "AR": {
+     "count": 105,
+     "phones": 101,
+     "websites": 65
+    },
+    "AU": {
+     "count": 416,
+     "phones": 413,
+     "websites": 319
+    },
+    "AZ": {
+     "count": 408,
+     "phones": 398,
+     "websites": 318
+    },
+    "CA": {
+     "count": 3304,
+     "phones": 3263,
+     "websites": 2384
+    },
+    "CO": {
+     "count": 369,
+     "phones": 358,
+     "websites": 268
+    },
+    "CT": {
+     "count": 181,
+     "phones": 178,
+     "websites": 124
+    },
+    "DC": {
      "count": 24,
+     "phones": 24,
+     "websites": 20
+    },
+    "DE": {
+     "count": 39,
+     "phones": 38,
+     "websites": 31
+    },
+    "FL": {
+     "count": 1954,
+     "phones": 1914,
+     "websites": 1356
+    },
+    "FR": {
+     "count": 7,
+     "phones": 7,
+     "websites": 7
+    },
+    "GA": {
+     "count": 616,
+     "phones": 597,
+     "websites": 437
+    },
+    "GB": {
+     "count": 1568,
+     "phones": 1554,
+     "websites": 1031
+    },
+    "HI": {
+     "count": 57,
+     "phones": 57,
+     "websites": 40
+    },
+    "IA": {
+     "count": 109,
+     "phones": 107,
+     "websites": 84
+    },
+    "ID": {
+     "count": 69,
+     "phones": 67,
+     "websites": 50
+    },
+    "IE": {
+     "count": 12,
+     "phones": 12,
+     "websites": 10
+    },
+    "IL": {
+     "count": 543,
+     "phones": 530,
+     "websites": 417
+    },
+    "IN": {
+     "count": 213,
+     "phones": 210,
+     "websites": 166
+    },
+    "KS": {
+     "count": 113,
+     "phones": 108,
+     "websites": 83
+    },
+    "KY": {
+     "count": 149,
+     "phones": 145,
+     "websites": 99
+    },
+    "LA": {
+     "count": 147,
+     "phones": 145,
+     "websites": 107
+    },
+    "MA": {
+     "count": 444,
+     "phones": 434,
+     "websites": 351
+    },
+    "MD": {
+     "count": 404,
+     "phones": 398,
+     "websites": 289
+    },
+    "ME": {
+     "count": 65,
+     "phones": 63,
+     "websites": 45
+    },
+    "MI": {
+     "count": 323,
+     "phones": 310,
+     "websites": 259
+    },
+    "MN": {
+     "count": 229,
+     "phones": 220,
+     "websites": 165
+    },
+    "MO": {
+     "count": 243,
+     "phones": 236,
+     "websites": 181
+    },
+    "MS": {
+     "count": 84,
+     "phones": 81,
+     "websites": 53
+    },
+    "MT": {
+     "count": 46,
+     "phones": 45,
+     "websites": 36
+    },
+    "MX": {
+     "count": 81,
+     "phones": 80,
+     "websites": 34
+    },
+    "NC": {
+     "count": 521,
+     "phones": 508,
+     "websites": 380
+    },
+    "ND": {
+     "count": 37,
+     "phones": 36,
+     "websites": 29
+    },
+    "NE": {
+     "count": 72,
+     "phones": 71,
+     "websites": 58
+    },
+    "NH": {
+     "count": 80,
+     "phones": 79,
+     "websites": 66
+    },
+    "NJ": {
+     "count": 533,
+     "phones": 519,
+     "websites": 368
+    },
+    "NM": {
+     "count": 71,
+     "phones": 70,
+     "websites": 55
+    },
+    "NV": {
+     "count": 160,
+     "phones": 155,
+     "websites": 112
+    },
+    "NY": {
+     "count": 999,
+     "phones": 982,
+     "websites": 732
+    },
+    "NZ": {
+     "count": 46,
+     "phones": 45,
+     "websites": 18
+    },
+    "OH": {
+     "count": 431,
+     "phones": 417,
+     "websites": 329
+    },
+    "OK": {
+     "count": 130,
+     "phones": 127,
+     "websites": 82
+    },
+    "OR": {
+     "count": 189,
+     "phones": 187,
+     "websites": 147
+    },
+    "PA": {
+     "count": 365,
+     "phones": 357,
+     "websites": 280
+    },
+    "RI": {
+     "count": 55,
+     "phones": 54,
+     "websites": 43
+    },
+    "SC": {
+     "count": 221,
+     "phones": 214,
+     "websites": 171
+    },
+    "SD": {
+     "count": 29,
+     "phones": 28,
+     "websites": 23
+    },
+    "TN": {
+     "count": 277,
+     "phones": 270,
+     "websites": 204
+    },
+    "TX": {
+     "count": 1509,
+     "phones": 1481,
+     "websites": 1138
+    },
+    "UT": {
+     "count": 110,
+     "phones": 108,
+     "websites": 83
+    },
+    "VA": {
+     "count": 532,
+     "phones": 521,
+     "websites": 405
+    },
+    "VT": {
+     "count": 25,
      "phones": 24,
      "websites": 23
     },
+    "WA": {
+     "count": 385,
+     "phones": 378,
+     "websites": 306
+    },
+    "WI": {
+     "count": 217,
+     "phones": 212,
+     "websites": 179
+    },
+    "WV": {
+     "count": 31,
+     "phones": 31,
+     "websites": 24
+    },
     "WY": {
-     "count": 15,
-     "phones": 15,
-     "websites": 11
+     "count": 27,
+     "phones": 27,
+     "websites": 18
     }
    },
-   "total": 6985
+   "total": 19787
+  },
+  "locksmith": {
+   "label": "Locksmith",
+   "states": {
+    "AE": {
+     "count": 33,
+     "phones": 33,
+     "websites": 23
+    },
+    "AK": {
+     "count": 56,
+     "phones": 55,
+     "websites": 48
+    },
+    "AL": {
+     "count": 453,
+     "phones": 449,
+     "websites": 422
+    },
+    "AR": {
+     "count": 345,
+     "phones": 345,
+     "websites": 313
+    },
+    "AU": {
+     "count": 743,
+     "phones": 725,
+     "websites": 554
+    },
+    "AZ": {
+     "count": 1104,
+     "phones": 1093,
+     "websites": 967
+    },
+    "BS": {
+     "count": 2,
+     "phones": 2,
+     "websites": 1
+    },
+    "CA": {
+     "count": 6259,
+     "phones": 6229,
+     "websites": 5442
+    },
+    "CO": {
+     "count": 983,
+     "phones": 983,
+     "websites": 893
+    },
+    "CT": {
+     "count": 318,
+     "phones": 316,
+     "websites": 300
+    },
+    "DC": {
+     "count": 94,
+     "phones": 94,
+     "websites": 89
+    },
+    "DE": {
+     "count": 100,
+     "phones": 100,
+     "websites": 93
+    },
+    "FL": {
+     "count": 3115,
+     "phones": 3107,
+     "websites": 2464
+    },
+    "FR": {
+     "count": 28,
+     "phones": 25,
+     "websites": 16
+    },
+    "GA": {
+     "count": 1514,
+     "phones": 1509,
+     "websites": 1341
+    },
+    "GB": {
+     "count": 7407,
+     "phones": 6922,
+     "websites": 5450
+    },
+    "HI": {
+     "count": 63,
+     "phones": 62,
+     "websites": 55
+    },
+    "IA": {
+     "count": 259,
+     "phones": 257,
+     "websites": 241
+    },
+    "ID": {
+     "count": 147,
+     "phones": 147,
+     "websites": 135
+    },
+    "IE": {
+     "count": 63,
+     "phones": 63,
+     "websites": 52
+    },
+    "IL": {
+     "count": 1750,
+     "phones": 1746,
+     "websites": 1183
+    },
+    "IM": {
+     "count": 1,
+     "phones": 1,
+     "websites": 1
+    },
+    "IN": {
+     "count": 933,
+     "phones": 931,
+     "websites": 883
+    },
+    "KS": {
+     "count": 302,
+     "phones": 299,
+     "websites": 286
+    },
+    "KY": {
+     "count": 474,
+     "phones": 473,
+     "websites": 439
+    },
+    "LA": {
+     "count": 409,
+     "phones": 407,
+     "websites": 387
+    },
+    "MA": {
+     "count": 768,
+     "phones": 765,
+     "websites": 639
+    },
+    "MD": {
+     "count": 1036,
+     "phones": 1035,
+     "websites": 886
+    },
+    "ME": {
+     "count": 93,
+     "phones": 93,
+     "websites": 84
+    },
+    "MI": {
+     "count": 1310,
+     "phones": 1310,
+     "websites": 884
+    },
+    "MN": {
+     "count": 514,
+     "phones": 513,
+     "websites": 464
+    },
+    "MO": {
+     "count": 649,
+     "phones": 649,
+     "websites": 580
+    },
+    "MS": {
+     "count": 249,
+     "phones": 246,
+     "websites": 226
+    },
+    "MT": {
+     "count": 78,
+     "phones": 76,
+     "websites": 71
+    },
+    "MX": {
+     "count": 944,
+     "phones": 920,
+     "websites": 206
+    },
+    "NC": {
+     "count": 889,
+     "phones": 882,
+     "websites": 777
+    },
+    "ND": {
+     "count": 62,
+     "phones": 62,
+     "websites": 61
+    },
+    "NE": {
+     "count": 188,
+     "phones": 186,
+     "websites": 176
+    },
+    "NH": {
+     "count": 162,
+     "phones": 162,
+     "websites": 127
+    },
+    "NJ": {
+     "count": 1105,
+     "phones": 1100,
+     "websites": 850
+    },
+    "NM": {
+     "count": 197,
+     "phones": 197,
+     "websites": 181
+    },
+    "NV": {
+     "count": 358,
+     "phones": 356,
+     "websites": 324
+    },
+    "NY": {
+     "count": 1775,
+     "phones": 1767,
+     "websites": 1484
+    },
+    "NZ": {
+     "count": 47,
+     "phones": 44,
+     "websites": 37
+    },
+    "OH": {
+     "count": 1424,
+     "phones": 1424,
+     "websites": 1160
+    },
+    "OK": {
+     "count": 422,
+     "phones": 421,
+     "websites": 398
+    },
+    "OM": {
+     "count": 1,
+     "phones": 1,
+     "websites": 1
+    },
+    "OR": {
+     "count": 417,
+     "phones": 415,
+     "websites": 384
+    },
+    "PA": {
+     "count": 1152,
+     "phones": 1150,
+     "websites": 998
+    },
+    "PR": {
+     "count": 3,
+     "phones": 3,
+     "websites": 3
+    },
+    "RI": {
+     "count": 141,
+     "phones": 141,
+     "websites": 134
+    },
+    "SC": {
+     "count": 458,
+     "phones": 457,
+     "websites": 404
+    },
+    "SD": {
+     "count": 65,
+     "phones": 65,
+     "websites": 64
+    },
+    "TN": {
+     "count": 764,
+     "phones": 760,
+     "websites": 679
+    },
+    "TX": {
+     "count": 4063,
+     "phones": 4056,
+     "websites": 3380
+    },
+    "UT": {
+     "count": 279,
+     "phones": 277,
+     "websites": 246
+    },
+    "VA": {
+     "count": 987,
+     "phones": 985,
+     "websites": 802
+    },
+    "VT": {
+     "count": 28,
+     "phones": 28,
+     "websites": 27
+    },
+    "WA": {
+     "count": 1092,
+     "phones": 1089,
+     "websites": 899
+    },
+    "WI": {
+     "count": 542,
+     "phones": 542,
+     "websites": 505
+    },
+    "WV": {
+     "count": 154,
+     "phones": 153,
+     "websites": 145
+    },
+    "WY": {
+     "count": 61,
+     "phones": 61,
+     "websites": 52
+    }
+   },
+   "total": 49432
+  },
+  "auto_repair": {
+   "label": "Auto Repair",
+   "states": {
+    "AE": {
+     "count": 2200,
+     "phones": 2068,
+     "websites": 1132
+    },
+    "AK": {
+     "count": 642,
+     "phones": 589,
+     "websites": 363
+    },
+    "AL": {
+     "count": 3844,
+     "phones": 3617,
+     "websites": 1762
+    },
+    "AR": {
+     "count": 2741,
+     "phones": 2602,
+     "websites": 1173
+    },
+    "AU": {
+     "count": 13007,
+     "phones": 12565,
+     "websites": 7631
+    },
+    "AZ": {
+     "count": 5973,
+     "phones": 5523,
+     "websites": 3813
+    },
+    "BS": {
+     "count": 59,
+     "phones": 54,
+     "websites": 16
+    },
+    "CA": {
+     "count": 58387,
+     "phones": 55881,
+     "websites": 32086
+    },
+    "CO": {
+     "count": 4932,
+     "phones": 4459,
+     "websites": 3195
+    },
+    "CT": {
+     "count": 2350,
+     "phones": 2229,
+     "websites": 1422
+    },
+    "DC": {
+     "count": 91,
+     "phones": 88,
+     "websites": 50
+    },
+    "DE": {
+     "count": 721,
+     "phones": 663,
+     "websites": 417
+    },
+    "FL": {
+     "count": 17245,
+     "phones": 16219,
+     "websites": 9752
+    },
+    "FR": {
+     "count": 583,
+     "phones": 479,
+     "websites": 345
+    },
+    "GA": {
+     "count": 8915,
+     "phones": 8348,
+     "websites": 4739
+    },
+    "GB": {
+     "count": 47771,
+     "phones": 46018,
+     "websites": 25781
+    },
+    "HI": {
+     "count": 792,
+     "phones": 717,
+     "websites": 459
+    },
+    "IA": {
+     "count": 3009,
+     "phones": 2838,
+     "websites": 1693
+    },
+    "ID": {
+     "count": 1611,
+     "phones": 1453,
+     "websites": 951
+    },
+    "IE": {
+     "count": 1113,
+     "phones": 1034,
+     "websites": 663
+    },
+    "IL": {
+     "count": 9823,
+     "phones": 9215,
+     "websites": 5664
+    },
+    "IM": {
+     "count": 47,
+     "phones": 41,
+     "websites": 22
+    },
+    "IN": {
+     "count": 5734,
+     "phones": 5325,
+     "websites": 3050
+    },
+    "KS": {
+     "count": 2763,
+     "phones": 2474,
+     "websites": 1387
+    },
+    "KY": {
+     "count": 3918,
+     "phones": 3679,
+     "websites": 1721
+    },
+    "LA": {
+     "count": 3440,
+     "phones": 3249,
+     "websites": 1670
+    },
+    "MA": {
+     "count": 5502,
+     "phones": 5237,
+     "websites": 3199
+    },
+    "MD": {
+     "count": 4581,
+     "phones": 4265,
+     "websites": 2740
+    },
+    "ME": {
+     "count": 1742,
+     "phones": 1653,
+     "websites": 819
+    },
+    "MI": {
+     "count": 7814,
+     "phones": 7470,
+     "websites": 4500
+    },
+    "MN": {
+     "count": 4423,
+     "phones": 4106,
+     "websites": 2716
+    },
+    "MO": {
+     "count": 5696,
+     "phones": 5331,
+     "websites": 2909
+    },
+    "MS": {
+     "count": 2333,
+     "phones": 2176,
+     "websites": 938
+    },
+    "MT": {
+     "count": 1219,
+     "phones": 1112,
+     "websites": 665
+    },
+    "MX": {
+     "count": 12597,
+     "phones": 11356,
+     "websites": 1787
+    },
+    "NC": {
+     "count": 8914,
+     "phones": 8260,
+     "websites": 4537
+    },
+    "ND": {
+     "count": 736,
+     "phones": 681,
+     "websites": 400
+    },
+    "NE": {
+     "count": 1789,
+     "phones": 1636,
+     "websites": 984
+    },
+    "NH": {
+     "count": 1749,
+     "phones": 1664,
+     "websites": 999
+    },
+    "NJ": {
+     "count": 6495,
+     "phones": 6105,
+     "websites": 3543
+    },
+    "NM": {
+     "count": 1744,
+     "phones": 1589,
+     "websites": 872
+    },
+    "NV": {
+     "count": 2366,
+     "phones": 2203,
+     "websites": 1511
+    },
+    "NY": {
+     "count": 12625,
+     "phones": 11828,
+     "websites": 6250
+    },
+    "NZ": {
+     "count": 2083,
+     "phones": 2034,
+     "websites": 1174
+    },
+    "OH": {
+     "count": 9317,
+     "phones": 8842,
+     "websites": 5111
+    },
+    "OK": {
+     "count": 3840,
+     "phones": 3537,
+     "websites": 1714
+    },
+    "OM": {
+     "count": 16,
+     "phones": 11,
+     "websites": 6
+    },
+    "OR": {
+     "count": 3409,
+     "phones": 3109,
+     "websites": 2013
+    },
+    "PA": {
+     "count": 12824,
+     "phones": 12156,
+     "websites": 6435
+    },
+    "RI": {
+     "count": 893,
+     "phones": 843,
+     "websites": 483
+    },
+    "SC": {
+     "count": 3956,
+     "phones": 3684,
+     "websites": 1980
+    },
+    "SD": {
+     "count": 854,
+     "phones": 781,
+     "websites": 474
+    },
+    "TN": {
+     "count": 5759,
+     "phones": 5364,
+     "websites": 2811
+    },
+    "TX": {
+     "count": 26509,
+     "phones": 24623,
+     "websites": 13948
+    },
+    "UT": {
+     "count": 2491,
+     "phones": 2234,
+     "websites": 1540
+    },
+    "VA": {
+     "count": 6294,
+     "phones": 5800,
+     "websites": 3533
+    },
+    "VT": {
+     "count": 745,
+     "phones": 720,
+     "websites": 363
+    },
+    "WA": {
+     "count": 4929,
+     "phones": 4474,
+     "websites": 3157
+    },
+    "WI": {
+     "count": 4981,
+     "phones": 4653,
+     "websites": 2901
+    },
+    "WV": {
+     "count": 1497,
+     "phones": 1408,
+     "websites": 561
+    },
+    "WY": {
+     "count": 620,
+     "phones": 574,
+     "websites": 323
+    }
+   },
+   "total": 375053
+  },
+  "dentist": {
+   "label": "Dentists",
+   "states": {
+    "AE": {
+     "count": 1009,
+     "phones": 951,
+     "websites": 579
+    },
+    "AK": {
+     "count": 360,
+     "phones": 358,
+     "websites": 306
+    },
+    "AL": {
+     "count": 2157,
+     "phones": 2118,
+     "websites": 1738
+    },
+    "AR": {
+     "count": 1300,
+     "phones": 1288,
+     "websites": 1070
+    },
+    "AU": {
+     "count": 5851,
+     "phones": 5747,
+     "websites": 4710
+    },
+    "AZ": {
+     "count": 4258,
+     "phones": 4197,
+     "websites": 3569
+    },
+    "BS": {
+     "count": 34,
+     "phones": 28,
+     "websites": 15
+    },
+    "CA": {
+     "count": 44050,
+     "phones": 43429,
+     "websites": 33991
+    },
+    "CO": {
+     "count": 3820,
+     "phones": 3789,
+     "websites": 3294
+    },
+    "CT": {
+     "count": 2277,
+     "phones": 2239,
+     "websites": 1871
+    },
+    "DC": {
+     "count": 382,
+     "phones": 378,
+     "websites": 321
+    },
+    "DE": {
+     "count": 363,
+     "phones": 360,
+     "websites": 327
+    },
+    "FL": {
+     "count": 13628,
+     "phones": 13428,
+     "websites": 11302
+    },
+    "FR": {
+     "count": 207,
+     "phones": 198,
+     "websites": 26
+    },
+    "GA": {
+     "count": 5386,
+     "phones": 5309,
+     "websites": 4428
+    },
+    "GB": {
+     "count": 19582,
+     "phones": 17288,
+     "websites": 13683
+    },
+    "HI": {
+     "count": 737,
+     "phones": 721,
+     "websites": 533
+    },
+    "IA": {
+     "count": 1350,
+     "phones": 1334,
+     "websites": 1140
+    },
+    "ID": {
+     "count": 1119,
+     "phones": 1104,
+     "websites": 981
+    },
+    "IE": {
+     "count": 582,
+     "phones": 562,
+     "websites": 452
+    },
+    "IL": {
+     "count": 7763,
+     "phones": 7651,
+     "websites": 6381
+    },
+    "IM": {
+     "count": 30,
+     "phones": 30,
+     "websites": 21
+    },
+    "IN": {
+     "count": 3362,
+     "phones": 3320,
+     "websites": 2765
+    },
+    "IR": {
+     "count": 1,
+     "phones": 1,
+     "websites": 0
+    },
+    "KS": {
+     "count": 1399,
+     "phones": 1381,
+     "websites": 1169
+    },
+    "KY": {
+     "count": 2239,
+     "phones": 2214,
+     "websites": 1688
+    },
+    "LA": {
+     "count": 2120,
+     "phones": 2100,
+     "websites": 1662
+    },
+    "MA": {
+     "count": 4217,
+     "phones": 4164,
+     "websites": 3571
+    },
+    "MD": {
+     "count": 3453,
+     "phones": 3403,
+     "websites": 2863
+    },
+    "ME": {
+     "count": 693,
+     "phones": 678,
+     "websites": 574
+    },
+    "MI": {
+     "count": 5569,
+     "phones": 5464,
+     "websites": 4543
+    },
+    "MN": {
+     "count": 2843,
+     "phones": 2814,
+     "websites": 2495
+    },
+    "MO": {
+     "count": 2718,
+     "phones": 2688,
+     "websites": 2229
+    },
+    "MS": {
+     "count": 1259,
+     "phones": 1235,
+     "websites": 959
+    },
+    "MT": {
+     "count": 558,
+     "phones": 548,
+     "websites": 465
+    },
+    "MX": {
+     "count": 14741,
+     "phones": 13753,
+     "websites": 3378
+    },
+    "NC": {
+     "count": 5067,
+     "phones": 4996,
+     "websites": 4335
+    },
+    "ND": {
+     "count": 344,
+     "phones": 335,
+     "websites": 285
+    },
+    "NE": {
+     "count": 911,
+     "phones": 899,
+     "websites": 761
+    },
+    "NH": {
+     "count": 804,
+     "phones": 795,
+     "websites": 688
+    },
+    "NJ": {
+     "count": 6094,
+     "phones": 5998,
+     "websites": 4963
+    },
+    "NM": {
+     "count": 914,
+     "phones": 908,
+     "websites": 772
+    },
+    "NV": {
+     "count": 1811,
+     "phones": 1784,
+     "websites": 1544
+    },
+    "NY": {
+     "count": 11086,
+     "phones": 10783,
+     "websites": 8565
+    },
+    "NZ": {
+     "count": 603,
+     "phones": 598,
+     "websites": 496
+    },
+    "OH": {
+     "count": 5475,
+     "phones": 5394,
+     "websites": 4636
+    },
+    "OK": {
+     "count": 1925,
+     "phones": 1897,
+     "websites": 1575
+    },
+    "OM": {
+     "count": 8,
+     "phones": 6,
+     "websites": 1
+    },
+    "OR": {
+     "count": 2627,
+     "phones": 2600,
+     "websites": 2266
+    },
+    "PA": {
+     "count": 6366,
+     "phones": 6256,
+     "websites": 5024
+    },
+    "RI": {
+     "count": 440,
+     "phones": 429,
+     "websites": 355
+    },
+    "SC": {
+     "count": 2571,
+     "phones": 2521,
+     "websites": 2154
+    },
+    "SD": {
+     "count": 388,
+     "phones": 381,
+     "websites": 345
+    },
+    "TN": {
+     "count": 3480,
+     "phones": 3437,
+     "websites": 2843
+    },
+    "TX": {
+     "count": 16028,
+     "phones": 15820,
+     "websites": 13566
+    },
+    "UT": {
+     "count": 2119,
+     "phones": 2096,
+     "websites": 1776
+    },
+    "VA": {
+     "count": 4931,
+     "phones": 4862,
+     "websites": 4154
+    },
+    "VT": {
+     "count": 322,
+     "phones": 318,
+     "websites": 266
+    },
+    "WA": {
+     "count": 4868,
+     "phones": 4813,
+     "websites": 4209
+    },
+    "WI": {
+     "count": 2840,
+     "phones": 2802,
+     "websites": 2500
+    },
+    "WV": {
+     "count": 721,
+     "phones": 713,
+     "websites": 520
+    },
+    "WY": {
+     "count": 290,
+     "phones": 290,
+     "websites": 240
+    }
+   },
+   "total": 244450
+  },
+  "real_estate": {
+   "label": "Real Estate",
+   "states": {
+    "AE": {
+     "count": 4925,
+     "phones": 4177,
+     "websites": 3244
+    },
+    "AK": {
+     "count": 1425,
+     "phones": 1043,
+     "websites": 1070
+    },
+    "AL": {
+     "count": 8937,
+     "phones": 7621,
+     "websites": 6868
+    },
+    "AR": {
+     "count": 4892,
+     "phones": 4192,
+     "websites": 3672
+    },
+    "AU": {
+     "count": 11407,
+     "phones": 10695,
+     "websites": 9818
+    },
+    "AZ": {
+     "count": 18046,
+     "phones": 14418,
+     "websites": 13680
+    },
+    "BS": {
+     "count": 114,
+     "phones": 90,
+     "websites": 76
+    },
+    "CA": {
+     "count": 127835,
+     "phones": 107873,
+     "websites": 97978
+    },
+    "CO": {
+     "count": 18376,
+     "phones": 14368,
+     "websites": 14555
+    },
+    "CT": {
+     "count": 6901,
+     "phones": 5990,
+     "websites": 5526
+    },
+    "DC": {
+     "count": 1707,
+     "phones": 1124,
+     "websites": 1289
+    },
+    "DE": {
+     "count": 2201,
+     "phones": 1950,
+     "websites": 1810
+    },
+    "FL": {
+     "count": 78629,
+     "phones": 65275,
+     "websites": 58672
+    },
+    "FR": {
+     "count": 431,
+     "phones": 396,
+     "websites": 298
+    },
+    "GA": {
+     "count": 21872,
+     "phones": 17830,
+     "websites": 16677
+    },
+    "GB": {
+     "count": 35081,
+     "phones": 32864,
+     "websites": 26377
+    },
+    "HI": {
+     "count": 3070,
+     "phones": 2488,
+     "websites": 2371
+    },
+    "IA": {
+     "count": 4696,
+     "phones": 3921,
+     "websites": 3818
+    },
+    "ID": {
+     "count": 4463,
+     "phones": 3723,
+     "websites": 3545
+    },
+    "IE": {
+     "count": 841,
+     "phones": 689,
+     "websites": 616
+    },
+    "IL": {
+     "count": 22027,
+     "phones": 17940,
+     "websites": 17318
+    },
+    "IM": {
+     "count": 30,
+     "phones": 26,
+     "websites": 21
+    },
+    "IN": {
+     "count": 10190,
+     "phones": 8492,
+     "websites": 7911
+    },
+    "IR": {
+     "count": 4,
+     "phones": 1,
+     "websites": 1
+    },
+    "KS": {
+     "count": 4970,
+     "phones": 4209,
+     "websites": 3898
+    },
+    "KY": {
+     "count": 6548,
+     "phones": 5599,
+     "websites": 5074
+    },
+    "LA": {
+     "count": 7225,
+     "phones": 6082,
+     "websites": 5364
+    },
+    "MA": {
+     "count": 14626,
+     "phones": 11964,
+     "websites": 11497
+    },
+    "MD": {
+     "count": 13171,
+     "phones": 10952,
+     "websites": 10575
+    },
+    "ME": {
+     "count": 2231,
+     "phones": 1842,
+     "websites": 1723
+    },
+    "MI": {
+     "count": 16777,
+     "phones": 14317,
+     "websites": 13078
+    },
+    "MN": {
+     "count": 11377,
+     "phones": 9248,
+     "websites": 9152
+    },
+    "MO": {
+     "count": 11043,
+     "phones": 9181,
+     "websites": 8591
+    },
+    "MS": {
+     "count": 3401,
+     "phones": 3040,
+     "websites": 2500
+    },
+    "MT": {
+     "count": 2677,
+     "phones": 2301,
+     "websites": 2183
+    },
+    "MX": {
+     "count": 7897,
+     "phones": 6869,
+     "websites": 3506
+    },
+    "NC": {
+     "count": 21450,
+     "phones": 17851,
+     "websites": 16831
+    },
+    "ND": {
+     "count": 1160,
+     "phones": 991,
+     "websites": 915
+    },
+    "NE": {
+     "count": 2932,
+     "phones": 2349,
+     "websites": 2309
+    },
+    "NH": {
+     "count": 3186,
+     "phones": 2752,
+     "websites": 2608
+    },
+    "NJ": {
+     "count": 18604,
+     "phones": 15421,
+     "websites": 14433
+    },
+    "NM": {
+     "count": 3199,
+     "phones": 2638,
+     "websites": 2469
+    },
+    "NV": {
+     "count": 9541,
+     "phones": 7667,
+     "websites": 6959
+    },
+    "NY": {
+     "count": 32913,
+     "phones": 25064,
+     "websites": 23136
+    },
+    "NZ": {
+     "count": 2774,
+     "phones": 2592,
+     "websites": 2376
+    },
+    "OH": {
+     "count": 16872,
+     "phones": 13850,
+     "websites": 13021
+    },
+    "OK": {
+     "count": 6639,
+     "phones": 5496,
+     "websites": 4818
+    },
+    "OM": {
+     "count": 15,
+     "phones": 9,
+     "websites": 3
+    },
+    "OR": {
+     "count": 8800,
+     "phones": 7154,
+     "websites": 6867
+    },
+    "PA": {
+     "count": 19342,
+     "phones": 16377,
+     "websites": 15247
+    },
+    "RI": {
+     "count": 2107,
+     "phones": 1714,
+     "websites": 1625
+    },
+    "SC": {
+     "count": 11799,
+     "phones": 9854,
+     "websites": 9206
+    },
+    "SD": {
+     "count": 1519,
+     "phones": 1265,
+     "websites": 1221
+    },
+    "TN": {
+     "count": 14763,
+     "phones": 12675,
+     "websites": 11665
+    },
+    "TX": {
+     "count": 57731,
+     "phones": 47121,
+     "websites": 44432
+    },
+    "UT": {
+     "count": 6482,
+     "phones": 5090,
+     "websites": 4852
+    },
+    "VA": {
+     "count": 18939,
+     "phones": 15990,
+     "websites": 15192
+    },
+    "VT": {
+     "count": 889,
+     "phones": 743,
+     "websites": 735
+    },
+    "WA": {
+     "count": 16121,
+     "phones": 13187,
+     "websites": 12782
+    },
+    "WI": {
+     "count": 8580,
+     "phones": 7230,
+     "websites": 6849
+    },
+    "WV": {
+     "count": 1653,
+     "phones": 1368,
+     "websites": 1244
+    },
+    "WY": {
+     "count": 1373,
+     "phones": 1136,
+     "websites": 1049
+    }
+   },
+   "total": 779426
   }
  }
 }
