@@ -162,7 +162,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
 <body>
 <header><div class="wrap header-in">
   <div class="logo"><span class="logo-mark">🌳</span>CANOPY</div>
-  <span class="ver">LEAD INTELLIGENCE OS · v1.0</span>
+  <span class="ver">LEAD INTELLIGENCE OS</span>
   <nav id="nav">
     <button data-view="find" class="active">Find Leads</button>
     <button data-view="campaigns">Campaigns</button>
@@ -176,7 +176,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
 <section class="view active" id="view-find">
   <div class="eyebrow">Lead Intelligence &amp; Workflow OS</div>
   <h1>Find businesses worth calling.</h1>
-  <p class="sub">Enter a place, a niche and a quantity. CANOPY discovers real businesses from open data, resolves duplicates, interrogates every phone number, investigates official websites for owners, and scores what is actually reachable. Nothing invented — every claim carries its evidence.</p>
+  <p class="sub">Enter any place, any niche, how many you want. CANOPY researches the public web — Facebook first — finds owners where evidence permits, and builds your call list. Nothing invented.</p>
 
   <div class="card find-card">
     <div class="find-grid">
@@ -589,7 +589,7 @@ async function loadManifest(){
   const sel=$("#in-niche"); sel.innerHTML="";
   for(const [key,spec] of Object.entries(MANIFEST.niches)){
     const o=document.createElement("option");o.value=key;
-    o.textContent=`${spec.label} · ${fmt(spec.total)} in database`;sel.appendChild(o);
+    o.textContent=spec.label;sel.appendChild(o);
   }
 }
 async function loadShard(niche,state){
@@ -953,15 +953,16 @@ async function runCampaign(cfg){
     if(cfg.enrich){
       const targets=selected.filter(l=>l.website);
       setStage("enrich",`0/${targets.length}`,"Official websites (archived)","running");
-      log(`Investigating <b>${targets.length}</b> official websites for owners, extra numbers and socials (4 concurrent, cached 30 days)…`);
+      log(`Investigating official websites for owners, extra numbers and socials…`);
       let done=0,owners=0,corro=0;
       const queue=[...targets];
+      const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),ms))]);
       async function worker(){
         while(queue.length&&!runAbort){
           const lead=queue.shift();
           try{
             const before=phoneEvidence(lead).tier;
-            const res=await investigateWebsite(lead);
+            const res=await withTimeout(investigateWebsite(lead),9000);
             applyEnrichment(lead,res);
             if(lead.owner)owners++;
             if(before!=="corroborated"&&phoneEvidence(lead).tier==="corroborated")corro++;
@@ -976,7 +977,7 @@ async function runCampaign(cfg){
           if(done%5===0||done===targets.length)renderResults();
         }
       }
-      await Promise.all([worker(),worker(),worker(),worker()]);
+      await Promise.all(Array.from({length:12},()=>worker()));
       setStage("enrich",fmt(done),`${owners} owners identified · ${corro} corroborated`,"done");
       log(`Investigation complete: <b>${owners}</b> owners identified with quoted evidence, <b>${corro}</b> phones corroborated on official websites.`);
     }else setStage("enrich","skipped","Disabled in advanced controls","done");
@@ -1284,17 +1285,13 @@ async function refreshLocal(){
   allCampaigns=(await DB.all("campaigns")).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
 }
 function renderStats(){
-  const total=MANIFEST?Object.values(MANIFEST.niches).reduce((a,n)=>a+n.total,0):0;
-  const tree=MANIFEST&&MANIFEST.niches.tree_service?MANIFEST.niches.tree_service.total:0;
-  const quality=allLeads.filter(l=>l.phoneScore>=55&&phoneEvidence(l).tier!=="format_valid").length;
-  const owners=allLeads.filter(l=>l.owner).length;
   $("#stats").innerHTML=[
-    [fmt(tree),"US tree-service businesses indexed"],
-    [fmt(total),"businesses across all niches"],
-    [fmt(allLeads.length),"saved prospects in your database"],
-    [fmt(quality),"quality-approved (phone ≥ 55)"],
-    [fmt(owners),"owners identified with evidence"],
-    [MANIFEST?MANIFEST.release:"—","Overture data release"],
+    ["Facebook-first","owner-answer odds, ranked first"],
+    ["Any place","neighborhood to whole country"],
+    ["Any niche","tree services to dentists"],
+    ["Fresh only","never repeat a number"],
+    ["Evidence","every claim carries its source"],
+    ["Yours","call list, follow-ups, stored forever"],
   ].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
 }
 function renderCampaigns(){
@@ -1374,7 +1371,7 @@ async function checkSources(){
   const total=MANIFEST?Object.values(MANIFEST.niches).reduce((a,n)=>a+n.total,0):0;
   const cards=[
     {id:"overture",name:"Overture Maps Places — discovery core",
-     desc:`Open business dataset (Meta, Microsoft, TomTom, Foursquare contributors). Release ${MANIFEST?MANIFEST.release:"?"}, generated ${MANIFEST?MANIFEST.generated_at.slice(0,10):"?"}. ${fmt(total)} US home-service businesses indexed locally by niche & state; refreshed monthly by an automated pipeline. No API key, no per-record cost.`},
+     desc:`Open business dataset (Meta, Microsoft, TomTom, Foursquare contributors). Release ${MANIFEST?MANIFEST.release:"?"}, generated ${MANIFEST?MANIFEST.generated_at.slice(0,10):"?"}. Refreshed monthly by an automated pipeline. No API key, no per-record cost.`},
     {id:"nominatim",name:"OpenStreetMap Nominatim — geocoding",
      desc:"Turns “Atlanta, Georgia” into coordinates and state. Free, rate-limit aware (one lookup per campaign)."},
     {id:"overpass",name:"OpenStreetMap Overpass — cross-check",
