@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CANOPY — Lead Intelligence OS</title>
+<meta name="description" content="Discover, verify and organize US tree-service businesses into a callable prospecting database.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='38' r='30' fill='%231d5c3f'/%3E%3Crect x='46' y='58' width='8' height='34' rx='3' fill='%231d5c3f'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f7f7f4; --surface:#ffffff; --ink:#14201a; --muted:#6b7a71; --line:#e4e7e1;
+  --green:#1d5c3f; --green-soft:#e8f1ec; --amber:#9a6a12; --amber-soft:#faf1dd;
+  --red:#a33b2e; --red-soft:#fae9e6; --radius:16px;
+  --shadow:0 1px 2px rgba(20,32,26,.05),0 8px 28px rgba(20,32,26,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:50;background:rgba(247,247,244,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;gap:28px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:.14em;font-size:15px}
+.logo-mark{width:26px;height:26px;border-radius:8px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:14px}
+nav{display:flex;gap:4px;margin-left:auto}
+nav button{padding:8px 14px;border-radius:999px;font-size:14px;color:var(--muted);font-weight:550;transition:.15s}
+nav button:hover{color:var(--ink)}
+nav button.active{background:var(--ink);color:#fff}
+.ver{font-size:11px;color:var(--muted);letter-spacing:.06em}
+main{padding:44px 0 90px}
+.view{display:none}
+.view.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--green);text-transform:uppercase}
+h1{font-size:clamp(34px,5vw,54px);font-weight:760;letter-spacing:-.02em;line-height:1.05;margin:12px 0 14px}
+h2{font-size:24px;font-weight:720;letter-spacing:-.01em;margin-bottom:6px}
+.sub{color:var(--muted);font-size:16.5px;line-height:1.55;max-width:640px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.find-card{margin-top:34px;padding:26px}
+.find-grid{display:grid;grid-template-columns:2.2fr 1.3fr .8fr .9fr auto;gap:12px;align-items:end}
+label.f{display:block}
+label.f span{display:block;font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.field{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#fbfbfa;font-size:15.5px;outline:none;transition:.15s}
+.field:focus{border-color:var(--green);background:#fff;box-shadow:0 0 0 3px var(--green-soft)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:680;font-size:15px;transition:.15s;white-space:nowrap}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:#174c34}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed}
+.btn-ghost{border:1px solid var(--line);background:#fff}
+.btn-ghost:hover{border-color:#c9d2ca}
+.btn-sm{padding:8px 14px;font-size:13.5px;border-radius:10px}
+.advanced{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;display:none}
+.advanced.open{display:block}
+.adv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;cursor:pointer}
+.check input{margin-top:2px;accent-color:var(--green);width:16px;height:16px}
+.check small{display:block;color:var(--muted);font-size:12.5px}
+.adv-toggle{margin-top:14px;font-size:13.5px;color:var(--muted);font-weight:600}
+.adv-toggle:hover{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:26px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.stat b{font-size:27px;font-weight:760;letter-spacing:-.02em;display:block}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.section-head{display:flex;align-items:baseline;gap:14px;margin:44px 0 16px;flex-wrap:wrap}
+.section-head .spacer{flex:1}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+/* workflow */
+.run-card{padding:24px;margin-top:26px;display:none}
+.run-card.open{display:block}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.stage{border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:#fbfbfa;transition:.2s}
+.stage .st-name{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.stage .st-val{font-size:20px;font-weight:740;margin-top:3px}
+.stage .st-note{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.35}
+.stage.running{border-color:var(--green);background:var(--green-soft)}
+.stage.done{border-color:#cfe0d5}
+.stage.failed{border-color:#ecc9c3;background:var(--red-soft)}
+.progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--green);border-radius:99px;width:0;transition:width .4s ease}
+.log{margin-top:16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.7;color:var(--muted);max-height:150px;overflow:auto}
+.log b{color:var(--ink);font-weight:600}
+/* table */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.toolbar .field{width:auto;padding:10px 13px;font-size:14px}
+.toolbar input.field{min-width:220px}
+.table-card{overflow:hidden}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:860px}
+th{text-align:left;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:14px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:14px 16px;border-bottom:1px solid #eef0ea;vertical-align:middle}
+tr.lead-row{cursor:pointer;transition:background .12s}
+tr.lead-row:hover{background:#fafcfa}
+.biz-name{font-weight:680}
+.biz-meta{font-size:12.5px;color:var(--muted);margin-top:2px}
+.score{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;font-weight:760;font-size:14px;border:2px solid}
+.score.hi{color:var(--green);border-color:var(--green);background:var(--green-soft)}
+.score.mid{color:var(--amber);border-color:#d9b96a;background:var(--amber-soft)}
+.score.lo{color:var(--red);border-color:#dfa79e;background:var(--red-soft)}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:680;letter-spacing:.02em;white-space:nowrap}
+.pill.green{background:var(--green-soft);color:var(--green)}
+.pill.amber{background:var(--amber-soft);color:var(--amber)}
+.pill.grey{background:#eef0ea;color:var(--muted)}
+.pill.red{background:var(--red-soft);color:var(--red)}
+.phone{font-variant-numeric:tabular-nums;font-weight:620;white-space:nowrap}
+.status-sel{padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:13px;font-weight:600}
+.icon-links{display:flex;gap:6px}
+.icon-links a{width:30px;height:30px;border:1px solid var(--line);border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:750;color:var(--muted);background:#fff}
+.icon-links a:hover{color:var(--green);border-color:var(--green);text-decoration:none}
+tr.detail-row td{background:#fbfcfa;padding:0}
+.detail{padding:22px 26px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px}
+.detail h4{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.kv{font-size:14px;line-height:1.65}
+.kv b{font-weight:650}
+.evidence{font-size:13px;line-height:1.6;color:#33443a}
+.evidence li{margin-left:16px;margin-bottom:5px}
+.score-bar{display:flex;align-items:center;gap:10px;font-size:13px;margin-bottom:7px}
+.score-bar span{width:128px;color:var(--muted)}
+.score-bar .bar{flex:1;height:5px;background:var(--line);border-radius:99px;overflow:hidden}
+.score-bar .bar i{display:block;height:100%;background:var(--green)}
+.notes{width:100%;min-height:64px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13.5px;resize:vertical}
+.empty{padding:56px 24px;text-align:center;color:var(--muted)}
+.empty b{color:var(--ink);font-size:17px;display:block;margin-bottom:6px}
+/* campaigns */
+.camp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.camp{padding:20px}
+.camp h3{font-size:16.5px;font-weight:720;margin-bottom:4px}
+.camp .meta{font-size:13px;color:var(--muted);line-height:1.6}
+.camp .row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.pipeline{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.pipe-chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:620;cursor:pointer}
+.pipe-chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pipe-chip b{opacity:.65;font-weight:700;margin-left:5px}
+.src-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.src{padding:20px}
+.src h3{font-size:15.5px;font-weight:720;display:flex;align-items:center;gap:9px}
+.dot{width:9px;height:9px;border-radius:50%;background:#c3ccc5;flex:none}
+.dot.ok{background:#2e9e63}.dot.bad{background:#c2543f}.dot.wait{background:#d9b96a}
+.src p{font-size:13.5px;color:var(--muted);line-height:1.6;margin-top:8px}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:13px 20px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:var(--shadow);max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:13px;line-height:1.7}
+@media(max-width:900px){
+  .find-grid{grid-template-columns:1fr 1fr}
+  .detail{grid-template-columns:1fr}
+  nav button{padding:8px 10px;font-size:13px}
+  .ver{display:none}
+}
+.call-actions{display:flex;gap:5px}
+.act{width:32px;height:32px;border-radius:9px;border:1px solid var(--line,#e3e3e8);background:var(--card,#fff);font-size:15px;cursor:pointer;color:#555}
+.act:hover{border-color:#bbb}
+.act.on-green{background:#e7f6ec;border-color:#34c759;color:#177245}
+.act.on-red{background:#fdecec;border-color:#ff3b30;color:#b3261e}
+.act.on-amber{background:#fff4e0;border-color:#ff9500;color:#9a5b00}
+.act.on-up{background:#e8f0fe;border-color:#0a84ff;color:#0a5cff;font-weight:700}
+.fb-badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.04em;background:#e8f0fe;color:#1877f2;border-radius:5px;padding:1px 5px;margin-left:6px;vertical-align:2px}
+</style>
+</head>
+<body>
+<header><div class="wrap header-in">
+  <div class="logo"><span class="logo-mark">🌳</span>CANOPY</div>
+  <span class="ver">LEAD INTELLIGENCE OS · v1.0</span>
+  <nav id="nav">
+    <button data-view="find" class="active">Find Leads</button>
+    <button data-view="campaigns">Campaigns</button>
+    <button data-view="database">Database</button>
+    <button data-view="sources">Sources</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+<!-- FIND -->
+<section class="view active" id="view-find">
+  <div class="eyebrow">Lead Intelligence &amp; Workflow OS</div>
+  <h1>Find businesses worth calling.</h1>
+  <p class="sub">Enter a place, a niche and a quantity. CANOPY discovers real businesses from open data, resolves duplicates, interrogates every phone number, investigates official websites for owners, and scores what is actually reachable. Nothing invented — every claim carries its evidence.</p>
+
+  <div class="card find-card">
+    <div class="find-grid">
+      <label class="f"><span>Location</span>
+        <input class="field" id="in-location" placeholder="Atlanta, Georgia" value="Atlanta, Georgia" autocomplete="off">
+      </label>
+      <label class="f"><span>Niche</span>
+        <select class="field" id="in-niche"></select>
+      </label>
+      <label class="f"><span>Leads</span>
+        <input class="field" id="in-qty" type="number" value="100" min="1" max="2000">
+      </label>
+      <label class="f"><span>Radius</span>
+        <select class="field" id="in-radius">
+          <option value="15">15 mi</option><option value="25">25 mi</option>
+          <option value="40" selected>40 mi</option><option value="60">60 mi</option>
+          <option value="100">100 mi</option>
+        </select>
+      </label>
+      <button class="btn btn-primary" id="btn-find">FIND LEADS</button>
+    </div>
+    <button class="adv-toggle" id="adv-toggle">Advanced workflow controls ↓</button>
+    <div class="advanced" id="advanced">
+      <div class="adv-grid">
+        <label class="check"><input type="checkbox" id="opt-phone" checked><span>Phone required<small>Only return leads with a usable business number</small></span></label>
+        <label class="check"><input type="checkbox" id="opt-enrich" checked><span>Investigate official websites<small>Owner, extra phones, email &amp; socials from the business's own site (archived copy)</small></span></label>
+        <label class="check"><input type="checkbox" id="opt-osm" checked><span>Cross-check OpenStreetMap<small>Independent second source; agreement upgrades phone evidence</small></span></label>
+        <label class="check"><input type="checkbox" id="opt-fresh" checked><span>Fresh leads only<small>Never repeat a number already in your database — every batch is new</small></span></label>
+        <label class="check"><input type="checkbox" id="opt-quality"><span>Quality-approved only<small>Phone score ≥ 55 and at least directory-listed</small></span></label>
+        <label class="f"><span>Minimum lead score</span>
+          <select class="field" id="opt-minscore"><option value="0">Any</option><option value="40">40+</option><option value="55">55+</option><option value="70">70+</option></select>
+        </label>
+        <label class="f"><span>Save as template</span>
+          <div style="display:flex;gap:8px"><input class="field" id="tpl-name" placeholder="Template name"><button class="btn btn-ghost btn-sm" id="tpl-save">Save</button></div>
+        </label>
+      </div>
+      <div id="tpl-list" style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"></div>
+    </div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="card run-card" id="run-card">
+    <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
+      <h2 id="run-title">Campaign</h2><span class="muted small" id="run-sub"></span>
+      <span style="flex:1"></span>
+      <button class="btn btn-ghost btn-sm" id="run-export-csv">Export CSV</button>
+      <button class="btn btn-ghost btn-sm" id="run-export-xlsx">Export XLSX</button>
+      <button class="btn btn-ghost btn-sm" id="run-stop" style="display:none">Stop</button>
+    </div>
+    <div class="stages" id="stages"></div>
+    <div class="progress"><i id="run-progress"></i></div>
+    <div class="log" id="run-log"></div>
+  </div>
+
+  <div id="results-zone" style="display:none">
+    <div class="section-head"><h2>Results</h2><span class="muted small" id="results-meta"></span><span class="spacer"></span>
+      <span class="small muted">Click a row for evidence &amp; profile</span></div>
+    <div class="toolbar">
+      <input class="field" id="res-search" placeholder="Search name, city, phone, owner…">
+      <select class="field" id="res-sort">
+        <option value="score">Sort: Lead score</option><option value="phone">Sort: Phone score</option>
+        <option value="distance">Sort: Distance</option><option value="name">Sort: Name</option>
+      </select>
+      <select class="field" id="res-filter">
+        <option value="all">All leads</option><option value="quality">Quality-approved</option>
+        <option value="owner">Owner identified</option><option value="website">Has website</option>
+        <option value="corroborated">Phone corroborated</option>
+      </select>
+    </div>
+    <div class="card table-card"><div class="table-scroll"><table>
+      <thead><tr><th>Score</th><th>Business</th><th>Phone</th><th>Owner</th><th>Links</th><th>Pipeline</th></tr></thead>
+      <tbody id="results-body"></tbody>
+    </table></div></div>
+  </div>
+</section>
+
+<!-- CAMPAIGNS -->
+<section class="view" id="view-campaigns">
+  <div class="eyebrow">Workflow OS</div>
+  <h1 style="font-size:38px">Campaigns</h1>
+  <p class="sub">Every research operation, preserved with its evidence. Re-run to refresh stale records, schedule recurring discovery, or open a campaign's leads in the database.</p>
+  <div class="section-head"><h2>History</h2><span class="spacer"></span><span class="muted small" id="camp-meta"></span></div>
+  <div class="camp-grid" id="camp-grid"></div>
+</section>
+
+<!-- DATABASE -->
+<section class="view" id="view-database">
+  <div class="eyebrow">Persistent lead database</div>
+  <h1 style="font-size:38px">Database</h1>
+  <p class="sub">All saved prospects across campaigns, deduplicated. Move leads through the pipeline as you call.</p>
+  <div class="section-head"><h2>Pipeline</h2><span class="spacer"></span>
+    <button class="btn btn-ghost btn-sm" id="db-export-csv">Export CSV</button>
+    <button class="btn btn-ghost btn-sm" id="db-export-xlsx">Export XLSX</button></div>
+  <div class="pipeline" id="db-pipeline"></div>
+  <div class="toolbar">
+    <input class="field" id="db-search" placeholder="Search name, city, phone, owner…">
+    <select class="field" id="db-sort">
+      <option value="score">Sort: Lead score</option><option value="phone">Sort: Phone score</option>
+      <option value="name">Sort: Name</option><option value="recent">Sort: Recently researched</option>
+    </select>
+  </div>
+  <div class="card table-card"><div class="table-scroll"><table>
+    <thead><tr><th>Score</th><th>Business</th><th>Phone</th><th>Owner</th><th>Links</th><th>Pipeline</th></tr></thead>
+    <tbody id="db-body"></tbody>
+  </table></div></div>
+</section>
+
+<!-- SOURCES -->
+<section class="view" id="view-sources">
+  <div class="eyebrow">Transparency</div>
+  <h1 style="font-size:38px">Sources &amp; honest limits</h1>
+  <p class="sub">CANOPY runs on open data and public business information only. No paid APIs, no invented records, no private phone numbers. Source availability is checked live.</p>
+  <div class="section-head"><h2>Live source status</h2><span class="spacer"></span>
+    <button class="btn btn-ghost btn-sm" id="src-recheck">Re-check</button></div>
+  <div class="src-grid" id="src-grid"></div>
+  <div class="section-head"><h2>What the scores mean</h2></div>
+  <div class="card" style="padding:24px">
+    <div class="kv" style="line-height:1.8">
+      <b>Phone evidence tiers.</b> <span class="pill grey">Format-valid</span> passes NANP rules only.
+      <span class="pill amber">Directory-listed</span> published in a business directory.
+      <span class="pill green">Corroborated</span> the same number appears on an independent source (official website or OpenStreetMap).
+      <span class="pill green">Confirmed reachable</span> only after you mark a call as answered — CANOPY never claims a line is live, mobile, or landline without a real lookup, and no free authoritative line-type lookup exists.<br>
+      <b>Owner tiers.</b> Confirmed = explicit statement on the business's own website, quoted as evidence. Founder is kept separate from owner. A surname in the business name is a hint, never a name.<br>
+      <b>Lead score</b> blends phone evidence, contact completeness, source confidence, identity uniqueness and distance. Every point is itemized in the lead profile.
+    </div>
+  </div>
+  <div class="section-head"><h2>Audit log</h2></div>
+  <div class="card" style="padding:20px 24px"><div class="log" id="audit-log" style="max-height:220px;margin:0"></div></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  CANOPY v1.0 · Discovery data: Overture Maps Places (CDLA-Permissive-2.0 / Apache-2.0 by source), refreshed monthly · Geocoding &amp; cross-check: OpenStreetMap contributors (ODbL) · Website investigation: Common Crawl archive of public pages.<br>
+  Public business contact information only. Respect calling laws (TCPA), Do Not Call rules and local time before dialing.
+</div></footer>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+/* ============ utilities ============ */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Number(n||0).toLocaleString("en-US");
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),3400)}
+function haversineMi(lat1,lon1,lat2,lon2){const R=3958.8,dLa=(lat2-lat1)*Math.PI/180,dLo=(lon2-lon1)*Math.PI/180;
+  const a=Math.sin(dLa/2)**2+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLo/2)**2;
+  return 2*R*Math.asin(Math.sqrt(a))}
+const normName=s=>String(s||"").toLowerCase().replace(/&/g," and ").replace(/\b(llc|inc|corp|co|company|ltd|the)\b/g,"").replace(/[^a-z0-9]+/g," ").trim();
+function domainOf(url){try{return new URL(url.startsWith("http")?url:"https://"+url).hostname.replace(/^www\./,"").toLowerCase()}catch{return""}}
+
+/* US state bounding boxes [minLon,minLat,maxLon,maxLat] — used only to decide
+   which neighbouring state shards a radius search must load. */
+const STATE_BBOX={AL:[-88.47,30.22,-85.61,35.01],AK:[-179.15,51.21,-129.98,71.35],AZ:[-114.82,31.33,-109.05,37.0],AR:[-94.62,33.0,-90.07,36.5],CA:[-124.41,32.53,-114.13,42.01],CO:[-109.06,36.99,-102.04,41.0],CT:[-73.73,40.95,-71.79,42.05],DE:[-75.79,38.45,-75.05,39.84],DC:[-77.12,38.79,-76.91,38.99],FL:[-87.63,24.52,-80.03,31.0],GA:[-85.61,30.36,-80.84,35.0],HI:[-160.25,18.91,-154.81,22.24],ID:[-117.24,41.99,-111.04,49.0],IL:[-91.51,36.97,-87.02,42.51],IN:[-88.1,37.77,-84.78,41.76],IA:[-96.64,40.38,-90.14,43.5],KS:[-102.05,36.99,-94.59,40.0],KY:[-89.57,36.5,-82.64,39.15],LA:[-94.04,28.93,-89.0,33.02],ME:[-71.08,43.06,-66.95,47.46],MD:[-79.49,37.91,-75.05,39.72],MA:[-73.51,41.24,-69.93,42.73],MI:[-90.42,41.7,-82.12,48.31],MN:[-97.24,43.5,-89.49,49.38],MS:[-91.66,30.17,-88.1,35.01],MO:[-95.77,36.0,-89.1,40.58],MT:[-116.05,44.36,-104.04,49.0],NE:[-104.05,39.99,-95.31,43.0],NV:[-120.0,35.0,-114.04,42.0],NH:[-72.56,42.7,-70.7,45.31],NJ:[-75.56,38.93,-73.89,41.36],NM:[-109.05,31.33,-103.0,37.0],NY:[-79.76,40.5,-71.86,45.02],NC:[-84.32,33.84,-75.4,36.59],ND:[-104.05,45.93,-97.09,49.0],OH:[-84.82,38.4,-80.52,41.98],OK:[-103.0,33.62,-94.43,37.0],OR:[-124.57,41.99,-116.46,46.29],PA:[-80.52,39.72,-74.69,42.27],RI:[-71.86,41.32,-71.12,42.02],SC:[-83.35,32.03,-78.54,35.21],SD:[-104.06,42.48,-96.45,45.94],TN:[-90.31,34.98,-81.65,36.68],TX:[-106.65,25.84,-93.51,36.5],UT:[-114.05,36.99,-109.05,42.0],VT:[-73.44,42.73,-71.46,45.02],VA:[-83.68,36.54,-75.24,39.47],WA:[-124.73,45.54,-116.92,49.0],WV:[-82.64,37.2,-77.72,39.72],WI:[-92.89,42.49,-86.81,47.08],WY:[-111.05,40.99,-104.05,45.0]};
+const STATE_NAMES={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"District of Columbia",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
+
+/* ============ phone intelligence ============ */
+const TOLL_FREE=new Set(["800","888","877","866","855","844","833"]);
+let NPA_INDEX=null; // empirical area-code -> {state:share}, built from the dataset itself
+function parsePhone(raw){
+  if(!raw) return null;
+  let d=String(raw).replace(/[^\d]/g,"");
+  if(d.length===11&&d[0]==="1") d=d.slice(1);
+  if(d.length!==10) return {raw,valid:false,reason:"Not a 10-digit NANP number"};
+  const npa=d.slice(0,3),nxx=d.slice(3,6),line=d.slice(6);
+  const flags=[];
+  if(!/^[2-9]/.test(npa)) return {raw,valid:false,reason:"Area code cannot start with 0/1"};
+  if(!/^[2-9]/.test(nxx)) return {raw,valid:false,reason:"Exchange cannot start with 0/1"};
+  if(/^[2-9]11$/.test(npa)||/^[2-9]11$/.test(nxx)) return {raw,valid:false,reason:"N11 service code, not a business line"};
+  if(nxx==="555"&&line>="0100"&&line<="0199") return {raw,valid:false,reason:"555-01xx fictional range"};
+  if(npa==="900") flags.push("Premium-rate (900)");
+  if(npa==="976") flags.push("Premium-rate (976)");
+  const tollFree=TOLL_FREE.has(npa);
+  if(tollFree) flags.push("Toll-free");
+  if(["500","533","544","566","577","588","710","720"].includes(npa)) flags.push("Non-geographic / personal numbering");
+  return {raw,e164:"+1"+d,digits:d,npa,nxx,valid:true,tollFree,flags,
+          display:`(${npa}) ${nxx}-${line}`};
+}
+function phoneEvidence(lead){
+  // tiers: invalid < format_valid < directory_listed < corroborated < confirmed_reachable
+  const p=lead.phoneInfo;
+  if(!p||!p.valid) return {tier:"invalid",label:"No usable number",cls:"red"};
+  if(lead.callOutcome==="answered") return {tier:"confirmed_reachable",label:"Confirmed reachable",cls:"green"};
+  const corro=(lead.evidence||[]).some(e=>e.kind==="phone_corroboration");
+  if(corro) return {tier:"corroborated",label:"Corroborated",cls:"green"};
+  if(lead.sources&&lead.sources.length) return {tier:"directory_listed",label:"Directory-listed",cls:"amber"};
+  return {tier:"format_valid",label:"Format-valid only",cls:"grey"};
+}
+function scorePhone(lead,phoneCounts){
+  const p=lead.phoneInfo; const parts=[];
+  if(!p||!p.valid) return {score:0,parts:[["No valid NANP number",0]]};
+  let s=30; parts.push(["Valid NANP structure",30]);
+  const tier=phoneEvidence(lead).tier;
+  if(tier==="directory_listed"){s+=25;parts.push(["Published in business directory",25])}
+  if(tier==="corroborated"){s+=45;parts.push(["Corroborated by independent source",45])}
+  if(tier==="confirmed_reachable"){s+=60;parts.push(["Call answered (your log)",60])}
+  if(p.tollFree){s-=8;parts.push(["Toll-free (often routed/call-center)",-8])}
+  const shared=phoneCounts?phoneCounts.get(p.digits)||1:1;
+  if(shared>=5){s-=22;parts.push([`Shared by ${shared} businesses (likely call center / aggregator)`,-22])}
+  else if(shared>=3){s-=14;parts.push([`Shared by ${shared} businesses`,-14])}
+  else if(shared===2){s-=6;parts.push(["Shared by 2 businesses (may be 2 locations)",-6])}
+  if(NPA_INDEX&&NPA_INDEX[p.npa]&&lead.state&&!p.tollFree){
+    const share=NPA_INDEX[p.npa][lead.state]||0;
+    if(share>=0.5){s+=10;parts.push([`Area code ${p.npa} is local to ${lead.state} (${Math.round(share*100)}% of dataset)`,10])}
+    else if(share>=0.1){s+=4;parts.push([`Area code ${p.npa} appears in ${lead.state}`,4])}
+    else{s-=6;parts.push([`Area code ${p.npa} rarely seen in ${lead.state} (ported/relocated?)`,-6])}
+  }
+  if(lead.operatingStatus==="open"){s+=5;parts.push(["Listed as operating",5])}
+  return {score:clamp(Math.round(s),0,100),parts};
+}
+const CHAINS=/\b(savatree|davey|bartlett|asplundh|the tree care|monster tree|big frog|green drop|arbor masters|tree pros usa|u\.s\. tree|us tree|yellow ribbon|fairfax tree|mike's tree|treemasters)\b/i;
+function isFacebookLead(lead){
+  return (lead.sources||[]).some(x=>String(x).toLowerCase()==="meta")||!!(lead.socials&&lead.socials.facebook);
+}
+function scoreLead(lead,phoneCounts){
+  const parts=[];let s=0;
+  const ps=lead.phoneScore||0;
+  s+=ps*0.35; parts.push(["Phone evidence",Math.round(ps*0.35),35]);
+  // Facebook-first: Meta-sourced businesses are Facebook-active, usually owner-operated,
+  // and far less over-called than map-directory listings.
+  let fb=0;
+  if((lead.sources||[]).some(x=>String(x).toLowerCase()==="meta"))fb+=18;
+  if(lead.socials&&lead.socials.facebook)fb+=12;
+  s+=fb; parts.push(["Facebook-first (owner-answer odds)",fb,30]);
+  let contact=0;
+  if(lead.website)contact+=5; if(lead.email)contact+=4;
+  if(lead.address)contact+=2; if(lead.city&&lead.zip)contact+=2;
+  s+=contact; parts.push(["Contact completeness",contact,13]);
+  const conf=Math.round((lead.sourceConfidence||0)*10);
+  s+=conf; parts.push(["Source confidence",conf,10]);
+  let ident=0;
+  if(lead.owner&&lead.owner.tier==="confirmed")ident+=6;
+  else if(lead.owner)ident+=4;
+  if(lead.evidence&&lead.evidence.some(e=>e.kind==="website_investigated"))ident+=1;
+  ident=Math.min(ident,7); s+=ident; parts.push(["Identity & owner evidence",ident,7]);
+  if(CHAINS.test(lead.name)){s-=30;parts.push(["Chain/franchise — gatekeepers, deprioritized",-30,0])}
+  let dist=5;
+  if(lead.distanceMi!=null) dist=lead.distanceMi<=10?5:lead.distanceMi<=25?4:lead.distanceMi<=50?3:2;
+  s+=dist; parts.push(["Distance fit",dist,5]);
+  return {score:clamp(Math.round(s),0,100),parts};
+}
+
+/* ============ social classification ============ */
+function classifySocial(url){
+  let u; try{u=new URL(url.startsWith("http")?url:"https://"+url)}catch{return null}
+  const host=u.hostname.replace(/^www\./,"").toLowerCase(), path=u.pathname;
+  if(/(^|\.)facebook\.com$/.test(host)){
+    if(/\/(sharer|share|dialog|groups|events|watch|reel|posts|photo)/.test(path))return null;
+    return {network:"facebook",label:"FB",url:u.href,kind:path.startsWith("/profile.php")?"profile":"page"};
+  }
+  if(/(^|\.)instagram\.com$/.test(host)){
+    if(/^\/(p|reel|explore|stories)\//.test(path))return null;
+    return {network:"instagram",label:"IG",url:u.href,kind:"profile"};
+  }
+  if(/(^|\.)linkedin\.com$/.test(host)){
+    if(path.startsWith("/company/"))return{network:"linkedin",label:"IN",url:u.href,kind:"company"};
+    if(path.startsWith("/in/"))return{network:"linkedin_person",label:"IN",url:u.href,kind:"person"};
+    return null;
+  }
+  if(/(^|\.)(youtube\.com|youtu\.be)$/.test(host))return{network:"youtube",label:"YT",url:u.href,kind:"channel"};
+  if(/(^|\.)tiktok\.com$/.test(host))return{network:"tiktok",label:"TT",url:u.href,kind:"profile"};
+  if(/(^|\.)(twitter\.com|x\.com)$/.test(host)){
+    if(/\/(intent|share|status)\//.test(path))return null;
+    return{network:"x",label:"X",url:u.href,kind:"profile"};
+  }
+  return null;
+}
+
+/* ============ owner extraction (evidence-only) ============ */
+const NAME_TOK=String.raw`(?:[A-Z][a-z]+(?:['-][A-Z]?[a-z]+)*|[A-Z]\.)`;
+const NAME_RE=String.raw`(${NAME_TOK}(?:\s+${NAME_TOK}){1,2}(?:\s+(?:Jr|Sr|II|III|IV)\.?)?)`;
+const OWNER_PATTERNS=[
+  {id:"owned-operated-by",tier:"confirmed",role:"Owner",re:new RegExp(String.raw`[Oo]wned (?:and|&) operated by\s+${NAME_RE}`)},
+  {id:"owner-label-after",tier:"confirmed",role:"Owner",re:new RegExp(String.raw`\b[Oo]wner(?:\s*(?:and|&)\s*[Oo]perator)?\s*[:\-–—]\s*${NAME_RE}`)},
+  {id:"owner-label-before",tier:"confirmed",role:"Owner",re:new RegExp(String.raw`${NAME_RE}\s*[,–—-]\s*(?:[Oo]wner|[Pp]resident|[Cc][Ee][Oo])\b`)},
+  {id:"meet-owner",tier:"confirmed",role:"Owner",re:new RegExp(String.raw`[Mm]eet (?:the|our) owner[,:]?\s+${NAME_RE}`)},
+  {id:"owner-operator-name",tier:"confirmed",role:"Owner",re:new RegExp(String.raw`[Oo]wner (?:and|&) operator[,\s]+${NAME_RE}`)},
+  {id:"owner-name-comma",tier:"confirmed",role:"Owner",re:new RegExp(String.raw`\b[Oo]wner,\s+${NAME_RE}`)},
+  {id:"intro-owner",tier:"confirmed",role:"Owner",re:new RegExp(String.raw`(?:I'?m|I am|my name is)\s+${NAME_RE}[^.]{0,60}\bowner\b`)},
+  {id:"name-owns",tier:"confirmed",role:"Owner",re:new RegExp(String.raw`${NAME_RE}\s+(?:owns|is the owner of)\b`)},
+  {id:"founded-by",tier:"confirmed-founder",role:"Founder",re:new RegExp(String.raw`(?:[Ff]ounded|[Ss]tarted|[Ee]stablished) by\s+${NAME_RE}`)},
+  {id:"name-founded",tier:"confirmed-founder",role:"Founder",re:new RegExp(String.raw`${NAME_RE}\s+(?:founded|started)\b`)},
+  {id:"operated-by",tier:"probable",role:"Operator",re:new RegExp(String.raw`[Oo]perated by\s+${NAME_RE}`)},
+];
+const NAME_STOP=new Set(["Tree","Trees","Service","Services","Care","Removal","Company","Owner","Founder","President","Manager","Team","Family","The","Our","Your","Atlanta","Georgia","Certified","Licensed","Insured","Free","Call","Home","Garden","Lawn","Landscape","Landscaping","Arborist","Stump","Grinding","Trimming","Pruning","Emergency","Quality","Professional","Best","Top","Crane","Operator","Certified","Arborist","Specialist","Expert","Experts","Doctor","Surgery","Removal","Stump","Grinding","Trimming","Pruning","Climbing","Bucket","Truck","Crew","Leader","Foreman","Technician","Consultant","Estimator","Sales","Operations","General","Master","Senior","Lead","North","South","East","West","New","United","American","National","General","Office","Customer","Contact","About","Welcome","Copyright","Privacy","Terms"]);
+function validOwnerName(name,bizName,city){
+  const toks=name.replace(/\.$/,"").split(/\s+/);
+  if(toks.length<2||toks.length>4)return false;
+  const biz=new Set(normName(bizName).split(" "));
+  for(const t of toks){
+    if(t.length<2||NAME_STOP.has(t))return false;
+    if(city&&t.toLowerCase()===city.toLowerCase())return false;
+    if(/^\d/.test(t))return false;
+  }
+  // reject pure business-name echoes (all tokens inside the business name)
+  if(toks.every(t=>biz.has(t.toLowerCase())))return false;
+  return true;
+}
+function extractOwner(html,text,lead,pageUrl){
+  // 1) JSON-LD founder / employee with owner title
+  try{
+    const blocks=[...html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)];
+    for(const b of blocks){
+      let data; try{data=JSON.parse(b[1].trim())}catch{continue}
+      const nodes=[];(function walk(n){if(!n||typeof n!=="object")return;if(Array.isArray(n))return n.forEach(walk);nodes.push(n);Object.values(n).forEach(walk)})(data);
+      for(const n of nodes){
+        const people=[];
+        for(const k of ["founder","founders","employee","employees"]){
+          const v=n[k]; if(!v)continue;
+          (Array.isArray(v)?v:[v]).forEach(p=>{if(p&&p.name)people.push({p,k})});
+        }
+        for(const {p,k} of people){
+          const title=String(p.jobTitle||"");
+          const isFounder=k.startsWith("founder");
+          if(!isFounder&&!/owner|founder|president|ceo/i.test(title))continue;
+          if(validOwnerName(p.name,lead.name,lead.city)){
+            const inText=text.includes(p.name);
+            return {name:p.name,role:isFounder?"Founder":(title||"Owner"),
+              tier:isFounder?"confirmed-founder":(inText?"confirmed":"probable"),
+              method:"schema.org JSON-LD on official website",sourceUrl:pageUrl,
+              snippet:`${isFounder?"Founder":title}: ${p.name} (declared in site structured data${inText?"":"; not found in visible text, downgraded"})`};
+          }
+        }
+      }
+    }
+  }catch(e){/* fall through to text patterns */}
+  // 2) visible-text patterns
+  for(const pat of OWNER_PATTERNS){
+    const m=text.match(pat.re);
+    if(m&&validOwnerName(m[1],lead.name,lead.city)){
+      const idx=m.index, snippet=text.slice(Math.max(0,idx-40),idx+m[0].length+40).trim();
+      return {name:m[1],role:pat.role,tier:pat.tier,method:"Official website statement ("+pat.id+")",
+              sourceUrl:pageUrl,snippet:"“"+snippet+"”"};
+    }
+  }
+  return null;
+}
+function extractContactsFromText(text){
+  const phones=new Set(),emails=new Set();
+  for(const m of text.matchAll(/(?:\+?1[\s.\-]?)?\(?([2-9]\d{2})\)?[\s.\-]([2-9]\d{2})[\s.\-](\d{4})\b/g)){
+    const p=parsePhone(m[1]+m[2]+m[3]); if(p&&p.valid)phones.add(p.digits);
+  }
+  for(const m of text.matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g)){
+    const e=m[0].toLowerCase();
+    if(!/\.(png|jpg|jpeg|gif|svg|webp)$/.test(e)&&!/example|sentry|wixpress/.test(e))emails.add(e);
+  }
+  return {phones:[...phones],emails:[...emails]};
+}
+
+/* ============ persistence (IndexedDB) ============ */
+const DB={db:null,memory:null,
+  open(){return new Promise((res)=>{
+    // Sandboxed previews block IndexedDB ("invalid security context").
+    // Fall back to localStorage-backed memory so the app always starts;
+    // on the real deployed page IndexedDB is used and data persists.
+    const fallback=()=>{DB.memory={leads:new Map(),campaigns:new Map(),audit:[],enrichCache:new Map()};
+      try{const raw=localStorage.getItem("canopy-db");
+        if(raw){const p=JSON.parse(raw);
+          DB.memory.leads=new Map(p.leads||[]);DB.memory.campaigns=new Map(p.campaigns||[]);
+          DB.memory.audit=p.audit||[];}}catch(e){}
+      DB.persist=()=>{try{localStorage.setItem("canopy-db",JSON.stringify({
+        leads:[...DB.memory.leads],campaigns:[...DB.memory.campaigns],audit:DB.memory.audit.slice(-300)}))}catch(e){}};
+      res()};
+    let r;
+    try{r=indexedDB.open("canopy",1)}catch(e){return fallback()}
+    r.onupgradeneeded=()=>{const d=r.result;
+      d.createObjectStore("leads",{keyPath:"id"});
+      d.createObjectStore("campaigns",{keyPath:"id"});
+      d.createObjectStore("audit",{keyPath:"id",autoIncrement:true});
+      d.createObjectStore("enrichCache",{keyPath:"domain"});};
+    r.onsuccess=()=>{DB.db=r.result;res()}; r.onerror=()=>fallback();})},
+  tx(store,mode,fn){return new Promise((res,rej)=>{
+    const t=DB.db.transaction(store,mode),s=t.objectStore(store),out=fn(s);
+    t.oncomplete=()=>res(out&&out._v); t.onerror=()=>rej(t.error);})},
+  keyOf(store,val){return store==="enrichCache"?val.domain:val.id},
+  async put(store,val){if(DB.memory){if(store==="audit")DB.memory.audit.push(val);
+      else DB.memory[store].set(DB.keyOf(store,val),val);DB.persist();return}
+    return DB.tx(store,"readwrite",s=>s.put(val))},
+  async putMany(store,vals){if(DB.memory){vals.forEach(v=>DB.memory[store].set(DB.keyOf(store,v),v));DB.persist();return}
+    return DB.tx(store,"readwrite",s=>vals.forEach(v=>s.put(v)))},
+  async get(store,key){if(DB.memory)return DB.memory[store].get(key);
+    return new Promise((res,rej)=>{const r=DB.db.transaction(store).objectStore(store).get(key);
+    r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
+  async all(store){if(DB.memory)return store==="audit"?DB.memory.audit:[...DB.memory[store].values()];
+    return new Promise((res,rej)=>{const r=DB.db.transaction(store).objectStore(store).getAll();
+    r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error)})},
+  async del(store,key){if(DB.memory){DB.memory[store].delete(key);DB.persist();return}
+    return DB.tx(store,"readwrite",s=>s.delete(key))},
+};
+async function audit(action,detail){
+  try{await DB.put("audit",{at:new Date().toISOString(),action,detail})}catch(e){}
+}
+const PIPELINE=["discovered","researched","verified","qualified","contacted","interested","follow-up","disqualified"];
+
+/* ============ app state ============ */
+let MANIFEST=null, currentCampaign=null, currentLeads=[], allLeads=[], allCampaigns=[];
+let runAbort=false;
+const shardCache=new Map();
+
+async function loadManifest(){
+  const r=await fetch("data/index.json",{cache:"no-cache"});
+  if(!r.ok)throw new Error("Data index unavailable ("+r.status+")");
+  MANIFEST=await r.json();
+  try{const n=await fetch("data/npa.json"); if(n.ok)NPA_INDEX=await n.json()}catch(e){}
+  const sel=$("#in-niche"); sel.innerHTML="";
+  for(const [key,spec] of Object.entries(MANIFEST.niches)){
+    const o=document.createElement("option");o.value=key;
+    o.textContent=`${spec.label} · ${fmt(spec.total)} in database`;sel.appendChild(o);
+  }
+}
+async function loadShard(niche,state){
+  const key=niche+"/"+state;
+  if(shardCache.has(key))return shardCache.get(key);
+  const spec=MANIFEST.niches[niche];
+  if(!spec||!spec.states[state]){shardCache.set(key,[]);return[]}
+  const r=await fetch(`data/${niche}/${state}.json`);
+  if(!r.ok)throw new Error(`Shard ${key} failed (${r.status})`);
+  const data=await r.json(); shardCache.set(key,data); return data;
+}
+async function geocode(query){
+  const url="https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&countrycodes=us&q="+encodeURIComponent(query);
+  const r=await fetch(url,{headers:{"Accept":"application/json"}});
+  if(!r.ok)throw new Error("Geocoding failed ("+r.status+")");
+  const hits=await r.json();
+  if(!hits.length)throw new Error(`Could not locate “${query}”. Try “City, State”.`);
+  const h=hits[0], addr=h.address||{};
+  let state=null;
+  const iso=addr["ISO3166-2-lvl4"]||"";
+  if(iso.startsWith("US-"))state=iso.slice(3);
+  if(!state&&addr.state)state=Object.keys(STATE_NAMES).find(k=>STATE_NAMES[k]===addr.state)||null;
+  return {lat:+h.lat,lon:+h.lon,label:h.display_name.split(",").slice(0,3).join(","),
+          city:addr.city||addr.town||addr.village||addr.county||"",state};
+}
+function statesInRadius(lat,lon,radiusMi){
+  const dLat=radiusMi/69, dLon=radiusMi/(69*Math.max(.2,Math.cos(lat*Math.PI/180)));
+  return Object.entries(STATE_BBOX)
+    .filter(([,b])=>lon+dLon>=b[0]&&lon-dLon<=b[2]&&lat+dLat>=b[1]&&lat-dLat<=b[3])
+    .map(([k])=>k);
+}
+
+/* ============ identity resolution ============ */
+function recordToLead(rec,niche,center){
+  const phones=(rec.ph||[]).map(parsePhone).filter(Boolean);
+  const validPhones=phones.filter(p=>p.valid);
+  const socials={};
+  for(const s of rec.soc||[]){const c=classifySocial(s);if(c&&!socials[c.network])socials[c.network]=c}
+  return {
+    id:rec.id, niche, name:rec.n, category:rec.cat, altCategories:rec.alt||[],
+    phones:validPhones.map(p=>p.digits), phoneInfo:validPhones[0]||phones[0]||null,
+    website:(rec.web||[])[0]||null, websites:rec.web||[],
+    email:(rec.em||[])[0]||null, emails:rec.em||[], socials,
+    address:rec.addr||null, city:rec.city||null, state:rec.st, zip:rec.zip||null,
+    lat:rec.lat, lon:rec.lon,
+    distanceMi:center?Math.round(haversineMi(center.lat,center.lon,rec.lat,rec.lon)*10)/10:null,
+    sourceConfidence:rec.conf, operatingStatus:rec.status||null,
+    sources:rec.src||[], sourceUpdated:rec.upd||null,
+    owner:null, evidence:[{kind:"discovery",text:`Discovered in Overture Maps Places (${(rec.src||[]).join(", ")||"open data"}), category ${rec.cat}, confidence ${Math.round((rec.conf||0)*100)}%${rec.upd?", source updated "+rec.upd:""}.`}],
+    mergedFrom:1, status:"discovered", notes:"", callOutcome:null, priority:false,
+    researchedAt:new Date().toISOString(),
+  };
+}
+function resolveIdentities(leads){
+  // merge duplicates: same phone + similar name, or same domain + similar name, or same name+zip
+  const byKey=new Map(); const out=[];
+  const sim=(a,b)=>{const A=new Set(normName(a).split(" ")),B=new Set(normName(b).split(" "));
+    const inter=[...A].filter(x=>B.has(x)).length; return inter/Math.max(1,Math.min(A.size,B.size))};
+  for(const lead of leads){
+    const keys=[];
+    if(lead.phoneInfo&&lead.phoneInfo.valid)keys.push("ph:"+lead.phoneInfo.digits);
+    const dom=lead.website?domainOf(lead.website):"";
+    if(dom)keys.push("dom:"+dom);
+    if(lead.zip)keys.push("nz:"+normName(lead.name)+"|"+lead.zip);
+    let target=null;
+    for(const k of keys){
+      const cand=byKey.get(k);
+      if(cand&&(k.startsWith("nz:")||sim(cand.name,lead.name)>=0.5)){target=cand;break}
+    }
+    if(!target){out.push(lead);keys.forEach(k=>byKey.set(k,lead));continue}
+    // merge lead into target, keep richer record as base
+    target.mergedFrom++;
+    target.phones=[...new Set([...target.phones,...lead.phones])];
+    target.emails=[...new Set([...target.emails,...lead.emails])];
+    if(!target.email&&lead.email)target.email=lead.email;
+    if(!target.website&&lead.website){target.website=lead.website;target.websites=lead.websites}
+    for(const [k,v] of Object.entries(lead.socials))if(!target.socials[k])target.socials[k]=v;
+    target.sourceConfidence=Math.max(target.sourceConfidence||0,lead.sourceConfidence||0);
+    target.sources=[...new Set([...target.sources,...lead.sources])];
+    target.evidence.push({kind:"identity_merge",text:`Merged duplicate record “${lead.name}” (${lead.city||""} ${lead.state||""}) — same ${target.phoneInfo&&lead.phoneInfo&&target.phoneInfo.digits===lead.phoneInfo.digits?"phone":dom?"website domain":"name + ZIP"}.`});
+    keys.forEach(k=>byKey.set(k,target));
+  }
+  return out;
+}
+
+/* ============ website investigation (Common Crawl archive) ============ */
+let CC_INDEXES=null;
+async function ccIndexes(){
+  if(CC_INDEXES)return CC_INDEXES;
+  try{
+    const r=await fetch("https://index.commoncrawl.org/collinfo.json");
+    const list=await r.json();
+    CC_INDEXES=list.slice(0,3).map(c=>c.id);
+  }catch(e){ CC_INDEXES=["CC-MAIN-2026-47","CC-MAIN-2026-43","CC-MAIN-2026-38"]; }
+  return CC_INDEXES;
+}
+async function investigateWebsite(lead){
+  const dom=domainOf(lead.website||"");
+  if(!dom)return {status:"no-website"};
+  const cached=await DB.get("enrichCache",dom).catch(()=>null);
+  if(cached&&Date.now()-cached.at<30*864e5)return {...cached.result,cached:true};
+  let lines=null,lastErr=null;
+  for(const idx of await ccIndexes()){
+    try{
+      const q=`https://index.commoncrawl.org/${idx}-index?url=${encodeURIComponent(dom)}&output=json&filter=status:200&filter=mime:text/html&limit=8`;
+      const r=await fetch(q);
+      if(r.status===404){lines=[];break}
+      if(!r.ok)throw new Error("archive index "+r.status);
+      lines=(await r.text()).trim().split("\n").filter(Boolean).map(l=>{try{return JSON.parse(l)}catch{return null}}).filter(Boolean);
+      break;
+    }catch(e){lastErr=e}
+  }
+  if(lines===null)throw lastErr||new Error("archive unavailable");
+  if(!lines.length)return {status:"not-archived",domain:dom};
+  // prefer homepage + about/team/owner/contact pages
+  const rank=u=>{const p=u.toLowerCase();
+    if(/about|team|owner|our-story|meet/.test(p))return 0;
+    if(/contact/.test(p))return 1;
+    if(/\/$/.test(p)||p.split("/").length<=3)return 2; return 3};
+  lines.sort((a,b)=>rank(a.url)-rank(b.url));
+  const pages=lines.slice(0,3);
+  const found={status:"investigated",domain:dom,phones:new Set(),emails:new Set(),socials:{},owner:null,pages:[]};
+  for(const page of pages){
+    try{
+      const warc=await fetch(`https://data.commoncrawl.org/${page.filename}`,
+        {headers:{"Range":`bytes=${page.offset}-${+page.offset+ +page.length-1}`}});
+      if(!warc.ok&&warc.status!==206)continue;
+      const buf=await warc.arrayBuffer();
+      let html;
+      try{html=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).text()}
+      catch(e){html=new TextDecoder().decode(buf)}
+      const bodyAt=html.indexOf("\r\n\r\n"); if(bodyAt>0)html=html.slice(bodyAt+4);
+      const doc=new DOMParser().parseFromString(html,"text/html");
+      doc.querySelectorAll("script,style,noscript,svg").forEach(n=>{if(!/ld\+json/.test(n.type||""))n.remove()});
+      const text=(doc.body?doc.body.textContent:"").replace(/\s+/g," ").trim();
+      const contacts=extractContactsFromText(text+" "+html.slice(0,200000));
+      contacts.phones.forEach(p=>found.phones.add(p));
+      contacts.emails.forEach(e=>found.emails.add(e));
+      for(const a of doc.querySelectorAll("a[href]")){
+        const c=classifySocial(a.getAttribute("href"));
+        if(c&&!found.socials[c.network])found.socials[c.network]=c;
+      }
+      if(!found.owner)found.owner=extractOwner(html,text,lead,page.url);
+      found.pages.push({url:page.url,archivedAt:page.timestamp});
+      if(found.owner&&found.phones.size)break;
+    }catch(e){/* page failed; try next */}
+  }
+  const result={status:found.pages.length?"investigated":"not-archived",domain:dom,
+    phones:[...found.phones],emails:[...found.emails],socials:found.socials,
+    owner:found.owner,pages:found.pages};
+  DB.put("enrichCache",{domain:dom,at:Date.now(),result}).catch(()=>{});
+  return result;
+}
+function applyEnrichment(lead,res){
+  if(!res||res.status!=="investigated"){
+    lead.evidence.push({kind:"website_unavailable",text:res&&res.status==="not-archived"
+      ?`Official website (${res.domain}) has no archived copy yet — not investigated.`
+      :"Website investigation unavailable for this lead."});
+    return;
+  }
+  lead.evidence.push({kind:"website_investigated",
+    text:`Investigated official website ${res.domain} (${res.pages.map(p=>p.url).join(", ")}) via Common Crawl archive${res.cached?" (cached)":""}.`});
+  if(lead.phoneInfo&&res.phones.includes(lead.phoneInfo.digits)){
+    lead.evidence.push({kind:"phone_corroboration",
+      text:`Primary phone ${lead.phoneInfo.display} is published on the business's own website — independent corroboration.`});
+  }
+  for(const p of res.phones)if(!lead.phones.includes(p)){
+    lead.phones.push(p);
+    lead.evidence.push({kind:"extra_phone",text:`Additional number published on official website: ${parsePhone(p).display}.`});
+  }
+  for(const e of res.emails)if(!lead.emails.includes(e))lead.emails.push(e);
+  if(!lead.email&&lead.emails.length)lead.email=lead.emails[0];
+  for(const [k,v] of Object.entries(res.socials||{}))
+    if(!lead.socials[k]){lead.socials[k]=v;
+      lead.evidence.push({kind:"social_found",text:`${k} profile linked from official website.`})}
+  if(res.owner&&!lead.owner){
+    lead.owner=res.owner;
+    lead.evidence.push({kind:"owner",text:`${res.owner.role}: ${res.owner.name} (${res.owner.tier}). ${res.owner.snippet} Source: ${res.owner.sourceUrl}`});
+  }
+  if(lead.status==="discovered")lead.status="researched";
+}
+
+/* ============ OpenStreetMap cross-check ============ */
+async function osmCrossCheck(center,radiusMi,niche,leads,log){
+  const radiusM=Math.round(Math.min(radiusMi,60)*1609);
+  const nameRe=niche==="tree_service"?"tree|arborist":niche==="landscaping"?"landscap":niche==="lawn_service"?"lawn":"tree";
+  const q=`[out:json][timeout:25];(nwr["craft"~"arborist|gardener"] (around:${radiusM},${center.lat},${center.lon});nwr["name"~"${nameRe}","i"]["phone"](around:${radiusM},${center.lat},${center.lon});nwr["name"~"${nameRe}","i"]["contact:phone"](around:${radiusM},${center.lat},${center.lon}););out center tags 400;`;
+  const r=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",
+    headers:{"Content-Type":"application/x-www-form-urlencoded"},
+    body:"data="+encodeURIComponent(q)});
+  if(!r.ok)throw new Error("Overpass "+r.status);
+  const data=await r.json();
+  const byPhone=new Map(),byName=new Map();
+  for(const el of data.elements||[]){
+    const t=el.tags||{}; if(!t.name)continue;
+    const p=parsePhone(t.phone||t["contact:phone"]||"");
+    if(p&&p.valid)byPhone.set(p.digits,t.name);
+    byName.set(normName(t.name),t);
+  }
+  let matched=0;
+  for(const lead of leads){
+    if(lead.phoneInfo&&byPhone.has(lead.phoneInfo.digits)){
+      matched++;
+      if(!lead.evidence.some(e=>e.kind==="phone_corroboration"&&/OpenStreetMap/.test(e.text)))
+        lead.evidence.push({kind:"phone_corroboration",
+          text:`Primary phone ${lead.phoneInfo.display} also listed on OpenStreetMap (“${byPhone.get(lead.phoneInfo.digits)}”) — independent corroboration.`});
+    }
+  }
+  log(`OpenStreetMap cross-check: ${fmt((data.elements||[]).length)} nearby records, ${matched} phone corroborations.`);
+  return matched;
+}
+
+/* ============ campaign engine ============ */
+const STAGES=[
+  ["discover","Discovery","Open-data business records"],
+  ["resolve","Identity","Dedupe & merge duplicates"],
+  ["phone","Phone intelligence","NANP, sharing, locality"],
+  ["enrich","Investigation","Official websites & owners"],
+  ["score","Scoring","Evidence-weighted ranking"],
+];
+function renderStages(state){
+  $("#stages").innerHTML=STAGES.map(([id,name,note])=>{
+    const s=state[id]||{};
+    return `<div class="stage ${s.cls||""}"><div class="st-name">${name}</div>
+      <div class="st-val">${s.val??"—"}</div><div class="st-note">${esc(s.note||note)}</div></div>`;
+  }).join("");
+}
+async function runCampaign(cfg){
+  runAbort=false;
+  const card=$("#run-card"); card.classList.add("open");
+  $("#results-zone").style.display="none";
+  $("#run-stop").style.display=""; $("#btn-find").disabled=true;
+  const logEl=$("#run-log"); logEl.innerHTML="";
+  const log=(m)=>{logEl.innerHTML+=`<div>${m}</div>`;logEl.scrollTop=logEl.scrollHeight};
+  const stageState={}; const setStage=(id,val,note,cls)=>{stageState[id]={val,note,cls};renderStages(stageState)};
+  const prog=p=>{$("#run-progress").style.width=p+"%"};
+  STAGES.forEach(([id])=>stageState[id]={}); renderStages(stageState); prog(2);
+  const t0=Date.now();
+  try{
+    log(`Planning research operation: <b>${esc(cfg.nicheLabel)}</b> near <b>${esc(cfg.location)}</b>, ${cfg.qty} leads, ${cfg.radiusMi} mi radius.`);
+    const center=await geocode(cfg.location);
+    log(`Located <b>${esc(center.label)}</b> (${center.lat.toFixed(3)}, ${center.lon.toFixed(3)}).`);
+    $("#run-title").textContent=`${cfg.nicheLabel} — ${center.city||cfg.location}${center.state?", "+center.state:""}`;
+    $("#run-sub").textContent=`${cfg.qty} leads · ${cfg.radiusMi} mi · started ${new Date().toLocaleTimeString()}`;
+
+    /* --- discovery: geographic division across state shards --- */
+    setStage("discover","…","Loading regional shards","running"); prog(8);
+    const states=statesInRadius(center.lat,center.lon,cfg.radiusMi);
+    log(`Geographic plan: ${states.length} state shard(s) — ${states.join(", ")}.`);
+    let records=[];
+    for(const st of states){
+      const shard=await loadShard(cfg.niche,st);
+      const inRadius=shard.filter(r=>haversineMi(center.lat,center.lon,r.lat,r.lon)<=cfg.radiusMi);
+      records.push(...inRadius);
+      log(`&nbsp;&nbsp;${st}: ${fmt(shard.length)} in shard → <b>${fmt(inRadius.length)}</b> inside radius.`);
+    }
+    setStage("discover",fmt(records.length),`businesses inside ${cfg.radiusMi} mi`,"done"); prog(22);
+    if(!records.length)throw new Error("No businesses found in that radius. Widen the radius or check the location.");
+
+    /* --- identity resolution --- */
+    setStage("resolve","…","Merging duplicates","running");
+    let leads=resolveIdentities(records.map(r=>recordToLead(r,cfg.niche,center)));
+    const merged=records.length-leads.length;
+    setStage("resolve",fmt(leads.length),`${merged} duplicates merged`,"done"); prog(34);
+    log(`Identity resolution: ${fmt(records.length)} records → <b>${fmt(leads.length)}</b> unique businesses (${merged} duplicates merged).`);
+
+    /* --- phone intelligence --- */
+    setStage("phone","…","Interrogating numbers","running");
+    const phoneCounts=new Map();
+    for(const l of leads)if(l.phoneInfo&&l.phoneInfo.valid)
+      phoneCounts.set(l.phoneInfo.digits,(phoneCounts.get(l.phoneInfo.digits)||0)+1);
+    for(const l of leads){
+      const sp=scorePhone(l,phoneCounts); l.phoneScore=sp.score; l.phoneScoreParts=sp.parts;
+      const sl=scoreLead(l,phoneCounts); l.score=sl.score; l.scoreParts=sl.parts;
+    }
+    const withPhone=leads.filter(l=>l.phoneInfo&&l.phoneInfo.valid).length;
+    const shared=[...phoneCounts.values()].filter(c=>c>=3).length;
+    setStage("phone",fmt(withPhone),`usable numbers · ${shared} shared/call-center`,"done"); prog(46);
+    log(`Phone intelligence: <b>${fmt(withPhone)}</b> usable numbers, ${fmt(leads.length-withPhone)} without, ${shared} numbers shared by 3+ businesses flagged.`);
+
+    /* --- selection --- */
+    let pool=leads.filter(l=>(!cfg.phoneRequired||(l.phoneInfo&&l.phoneInfo.valid))&&l.score>=cfg.minScore);
+    if(cfg.freshOnly!==false){
+      const seenPhones=new Set(); const seenIds=new Set();
+      for(const old of allLeads){seenIds.add(old.id);(old.phones||[]).forEach(p=>seenPhones.add(p))}
+      const before=pool.length;
+      pool=pool.filter(l=>!seenIds.has(l.id)&&!(l.phones||[]).some(p=>seenPhones.has(p)));
+      if(before-pool.length)log(`Fresh-only: removed <b>${fmt(before-pool.length)}</b> numbers already in your database — this batch is all new.`);
+    }
+    pool.sort((a,b)=>b.score-a.score||a.distanceMi-b.distanceMi);
+    if(cfg.qualityOnly)pool=pool.filter(l=>l.phoneScore>=55&&phoneEvidence(l).tier!=="format_valid");
+    let selected=pool.slice(0,cfg.qty);
+    if(selected.length<cfg.qty)
+      log(`Honest count: only <b>${fmt(selected.length)}</b> leads meet your criteria inside ${cfg.radiusMi} mi — returning all of them, none fabricated. Widen the radius for more.`);
+    currentLeads=selected;
+    showResults(selected,`${fmt(selected.length)} leads · ranked by evidence-weighted score`);
+    prog(54);
+
+    /* --- investigation (concurrent, incremental) --- */
+    if(cfg.enrich){
+      const targets=selected.filter(l=>l.website);
+      setStage("enrich",`0/${targets.length}`,"Official websites (archived)","running");
+      log(`Investigating <b>${targets.length}</b> official websites for owners, extra numbers and socials (4 concurrent, cached 30 days)…`);
+      let done=0,owners=0,corro=0;
+      const queue=[...targets];
+      async function worker(){
+        while(queue.length&&!runAbort){
+          const lead=queue.shift();
+          try{
+            const before=phoneEvidence(lead).tier;
+            const res=await investigateWebsite(lead);
+            applyEnrichment(lead,res);
+            if(lead.owner)owners++;
+            if(before!=="corroborated"&&phoneEvidence(lead).tier==="corroborated")corro++;
+          }catch(e){
+            lead.evidence.push({kind:"website_unavailable",text:"Website investigation failed: "+e.message});
+          }
+          const sp=scorePhone(lead,phoneCounts);lead.phoneScore=sp.score;lead.phoneScoreParts=sp.parts;
+          const sl=scoreLead(lead,phoneCounts);lead.score=sl.score;lead.scoreParts=sl.parts;
+          done++;
+          setStage("enrich",`${done}/${targets.length}`,`${owners} owners · ${corro} phones corroborated`,"running");
+          prog(54+Math.round(30*done/Math.max(1,targets.length)));
+          if(done%5===0||done===targets.length)renderResults();
+        }
+      }
+      await Promise.all([worker(),worker(),worker(),worker()]);
+      setStage("enrich",fmt(done),`${owners} owners identified · ${corro} corroborated`,"done");
+      log(`Investigation complete: <b>${owners}</b> owners identified with quoted evidence, <b>${corro}</b> phones corroborated on official websites.`);
+    }else setStage("enrich","skipped","Disabled in advanced controls","done");
+    prog(86);
+
+    /* --- OSM cross-check --- */
+    if(cfg.osm&&!runAbort){
+      try{
+        await osmCrossCheck(center,cfg.radiusMi,cfg.niche,selected,log);
+        for(const l of selected){
+          const sp=scorePhone(l,phoneCounts);l.phoneScore=sp.score;l.phoneScoreParts=sp.parts;
+          const sl=scoreLead(l,phoneCounts);l.score=sl.score;l.scoreParts=sl.parts;
+        }
+      }catch(e){log(`OpenStreetMap cross-check unavailable (${esc(e.message)}) — results stand on directory + website evidence.`)}
+    }
+    prog(93);
+
+    /* --- final scoring, status, persistence --- */
+    setStage("score","…","Final ranking","running");
+    selected.sort((a,b)=>b.score-a.score||a.distanceMi-b.distanceMi);
+    for(const l of selected){
+      if(phoneEvidence(l).tier==="corroborated"&&l.status==="researched")l.status="verified";
+      if(l.phoneScore>=55&&l.score>=55&&["researched","verified"].includes(l.status))l.status="qualified";
+      l.campaignId=cfg.id;
+    }
+    const quality=selected.filter(l=>l.phoneScore>=55&&phoneEvidence(l).tier!=="format_valid").length;
+    const owners=selected.filter(l=>l.owner).length;
+    setStage("score",fmt(quality),`quality-approved · ${owners} owners`,"done"); prog(100);
+
+    const campaign={id:cfg.id,name:$("#run-title").textContent,config:cfg,center,
+      createdAt:new Date().toISOString(),leadIds:selected.map(l=>l.id),
+      stats:{discovered:records.length,unique:leads.length,returned:selected.length,
+             withPhone:selected.filter(l=>l.phoneInfo&&l.phoneInfo.valid).length,
+             quality,owners,seconds:Math.round((Date.now()-t0)/1000)}};
+    currentCampaign=campaign;
+    // preserve pipeline status/notes for leads already in database
+    const existing=new Map(allLeads.map(l=>[l.id,l]));
+    for(const l of selected){const old=existing.get(l.id);
+      if(old){l.status=old.status;l.notes=old.notes;l.callOutcome=old.callOutcome;l.priority=!!old.priority;
+        if(old.owner&&!l.owner)l.owner=old.owner;}}
+    await DB.put("campaigns",campaign);
+    await DB.putMany("leads",selected);
+    await audit("campaign_run",`${campaign.name}: ${selected.length} leads, ${quality} quality-approved, ${owners} owners (${campaign.stats.seconds}s)`);
+    await refreshLocal();
+    renderResults(); renderStats();
+    log(`<b>Done in ${campaign.stats.seconds}s.</b> ${fmt(selected.length)} leads saved to your database · ${fmt(quality)} quality-approved · ${owners} owners identified.`);
+    toast(`${selected.length} leads ready — ${quality} quality-approved`);
+  }catch(err){
+    log(`<b>Stopped:</b> ${esc(err.message)}`);
+    toast(err.message);
+    await audit("campaign_failed",err.message);
+  }finally{
+    $("#run-stop").style.display="none"; $("#btn-find").disabled=false;
+  }
+}
+
+/* ============ lead rendering ============ */
+function scoreCls(s){return s>=70?"hi":s>=45?"mid":"lo"}
+function leadRowHTML(lead){
+  const ev=phoneEvidence(lead);
+  const links=[];
+  if(lead.website)links.push(`<a href="${esc(lead.website)}" target="_blank" rel="noopener" title="Official website">WEB</a>`);
+  for(const s of Object.values(lead.socials||{}))
+    links.push(`<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.network)} (${esc(s.kind)})">${s.label}</a>`);
+  const gmaps="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent([lead.name,lead.address,lead.city,lead.state].filter(Boolean).join(", "));
+  links.push(`<a href="${gmaps}" target="_blank" rel="noopener" title="Google Maps / Business Profile search">MAP</a>`);
+  return `<tr class="lead-row" data-id="${lead.id}">
+    <td><span class="score ${scoreCls(lead.score)}" title="Lead score">${lead.score}</span></td>
+    <td><div class="biz-name">${esc(lead.name)}${isFacebookLead(lead)?'<span class="fb-badge">FACEBOOK</span>':""}</div>
+        <div class="biz-meta">${esc([lead.city,lead.state].filter(Boolean).join(", "))}${lead.distanceMi!=null?" · "+lead.distanceMi+" mi":""}${lead.mergedFrom>1?" · "+lead.mergedFrom+" records merged":""}</div></td>
+    <td>${lead.phoneInfo&&lead.phoneInfo.valid
+        ?`<div class="phone">${esc(lead.phoneInfo.display)}</div><span class="pill ${ev.cls}" title="Phone score ${lead.phoneScore}/100">${ev.label} · ${lead.phoneScore}</span>`
+        :`<span class="pill red">No usable number</span>`}</td>
+    <td>${lead.owner?`<div style="font-weight:620">${esc(lead.owner.name)}</div><div class="biz-meta">${esc(lead.owner.role)} · ${esc(lead.owner.tier)}</div>`:`<span class="muted">—</span>`}</td>
+    <td><div class="icon-links">${links.join("")}</div></td>
+    <td><div class="call-actions">
+      <button class="act ${lead.callOutcome==="answered"?"on-green":""}" data-act="answered" data-id="${lead.id}" title="Answered">✓</button>
+      <button class="act ${lead.callOutcome==="dead"?"on-red":""}" data-act="dead" data-id="${lead.id}" title="Dead / offline">✗</button>
+      <button class="act ${lead.callOutcome==="later"?"on-amber":""}" data-act="later" data-id="${lead.id}" title="Call back later">↩</button>
+      <button class="act ${lead.priority?"on-up":""}" data-act="priority" data-id="${lead.id}" title="Priority follow-up">↑</button>
+      <button class="act ${lead.callOutcome==="booked"?"on-green":""}" data-act="booked" data-id="${lead.id}" title="Booked a meeting">★</button>
+    </div><div class="biz-meta" style="margin-top:4px">${esc(lead.status)}${lead.priority?" · ↑ follow up":""}</div></td></tr>`;
+}
+function leadDetailHTML(lead){
+  const ev=phoneEvidence(lead);
+  const addr=[lead.address,lead.city,lead.state,lead.zip].filter(Boolean).join(", ");
+  const extraPhones=(lead.phones||[]).slice(1).map(p=>parsePhone(p).display).join(", ");
+  return `<tr class="detail-row" data-detail-for="${lead.id}"><td colspan="6"><div class="detail">
+    <div><h4>Company profile</h4><div class="kv">
+      <b>${esc(lead.name)}</b><br>${esc(addr||"Address not listed")}<br>
+      Category: ${esc(lead.category)}${lead.altCategories&&lead.altCategories.length?" (also: "+esc(lead.altCategories.join(", "))+")":""}<br>
+      ${lead.website?`Website: <a href="${esc(lead.website)}" target="_blank" rel="noopener">${esc(domainOf(lead.website))}</a><br>`:""}
+      ${lead.email?`Email: <a href="mailto:${esc(lead.email)}">${esc(lead.email)}</a><br>`:""}
+      ${lead.owner?`Owner/decision-maker: <b>${esc(lead.owner.name)}</b> (${esc(lead.owner.role)}, ${esc(lead.owner.tier)})<br>`:"Owner: not identified — no public evidence found.<br>"}
+      ${extraPhones?`Additional numbers: ${esc(extraPhones)}<br>`:""}
+      Operating status: ${esc(lead.operatingStatus||"unknown")} · Source confidence ${Math.round((lead.sourceConfidence||0)*100)}%<br>
+      Last researched: ${new Date(lead.researchedAt).toLocaleString()}
+    </div>
+    <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-ghost btn-sm" data-call="answered" data-id="${lead.id}">✓ Call answered</button>
+      <button class="btn btn-ghost btn-sm" data-call="no-answer" data-id="${lead.id}">No answer</button>
+      <button class="btn btn-ghost btn-sm" data-call="bad-number" data-id="${lead.id}">Bad number</button>
+    </div></div>
+    <div><h4>Score breakdown</h4>
+      ${(lead.scoreParts||[]).map(([n,v,max])=>`<div class="score-bar"><span>${esc(n)}</span><div class="bar"><i style="width:${max?Math.round(100*v/max):0}%"></i></div><b>${v}</b></div>`).join("")}
+      <h4 style="margin-top:16px">Phone: ${ev.label} (${lead.phoneScore}/100)</h4>
+      <ul class="evidence">${(lead.phoneScoreParts||[]).map(([n,v])=>`<li>${esc(n)} <b>(${v>0?"+":""}${v})</b></li>`).join("")}</ul>
+    </div>
+    <div><h4>Evidence</h4>
+      <ul class="evidence">${(lead.evidence||[]).map(e=>`<li>${esc(e.text)}</li>`).join("")}</ul>
+      <h4 style="margin-top:16px">Notes</h4>
+      <textarea class="notes" data-notes-for="${lead.id}" placeholder="Call notes, gatekeeper name, best time…">${esc(lead.notes||"")}</textarea>
+    </div>
+  </div></td></tr>`;
+}
+function bindLeadTable(tbody,leads){
+  tbody.querySelectorAll("tr.lead-row").forEach(row=>{
+    row.addEventListener("click",e=>{
+      if(e.target.closest("a,select,button,textarea"))return;
+      const id=row.dataset.id;
+      const existing=tbody.querySelector(`tr[data-detail-for="${id}"]`);
+      tbody.querySelectorAll("tr.detail-row").forEach(r=>r.remove());
+      if(!existing){
+        const lead=leads.find(l=>l.id===id);
+        row.insertAdjacentHTML("afterend",leadDetailHTML(lead));
+        bindDetail(tbody,leads);
+      }
+    });
+  });
+  tbody.querySelectorAll("[data-act]").forEach(b=>{
+    b.addEventListener("click",async e=>{
+      e.stopPropagation();
+      const lead=leads.find(l=>l.id===b.dataset.id); if(!lead)return;
+      const act=b.dataset.act;
+      if(act==="priority"){lead.priority=!lead.priority;toast(lead.priority?"↑ Priority follow-up":"Priority removed")}
+      else{
+        lead.callOutcome=act;
+        if(act==="answered"){lead.status="contacted";
+          lead.evidence.push({kind:"call_confirmed",text:`Call answered ${new Date().toLocaleDateString()} — confirmed reachable.`});}
+        if(act==="dead"){lead.status="disqualified";lead.phoneScore=Math.max(0,lead.phoneScore-40);
+          lead.evidence.push({kind:"call_bad",text:`Number dead/offline ${new Date().toLocaleDateString()}.`});}
+        if(act==="later")lead.status="follow-up";
+        if(act==="booked"){lead.status="interested";lead.priority=true;}
+        toast(`${lead.name}: ${act}`);
+      }
+      const sl=scoreLead(lead,null);lead.score=sl.score;lead.scoreParts=sl.parts;
+      await DB.put("leads",lead);
+      await audit("call_outcome",`${lead.name}: ${act}`);
+      const inAll=allLeads.find(l=>l.id===lead.id);
+      if(inAll){inAll.status=lead.status;inAll.callOutcome=lead.callOutcome;inAll.priority=lead.priority}
+      renderResults(); renderDatabase(); renderPipeline();
+    });
+  });
+  tbody.querySelectorAll("[data-status-for]").forEach(sel=>{
+    sel.addEventListener("change",async()=>{
+      const lead=leads.find(l=>l.id===sel.dataset.statusFor);
+      lead.status=sel.value; await DB.put("leads",lead);
+      await audit("status_change",`${lead.name} → ${sel.value}`);
+      const inAll=allLeads.find(l=>l.id===lead.id); if(inAll)inAll.status=sel.value;
+      renderPipeline(); toast(`${lead.name} → ${sel.value}`);
+    });
+  });
+}
+function bindDetail(tbody,leads){
+  tbody.querySelectorAll("[data-notes-for]").forEach(t=>{
+    t.addEventListener("change",async()=>{
+      const lead=leads.find(l=>l.id===t.dataset.notesFor);
+      lead.notes=t.value; await DB.put("leads",lead); toast("Note saved");
+    });
+  });
+  tbody.querySelectorAll("[data-call]").forEach(b=>{
+    b.addEventListener("click",async()=>{
+      const lead=leads.find(l=>l.id===b.dataset.id);
+      lead.callOutcome=b.dataset.call;
+      if(b.dataset.call==="answered"){
+        lead.evidence.push({kind:"call_confirmed",text:`You marked a call as answered on ${new Date().toLocaleDateString()} — phone is confirmed reachable.`});
+        if(["discovered","researched","verified","qualified"].includes(lead.status))lead.status="contacted";
+      }
+      if(b.dataset.call==="bad-number"){
+        lead.evidence.push({kind:"call_bad",text:`You marked this number bad on ${new Date().toLocaleDateString()}.`});
+        lead.phoneScore=Math.max(0,lead.phoneScore-40);
+      }
+      const sl=scoreLead(lead,null);lead.score=sl.score;lead.scoreParts=sl.parts;
+      await DB.put("leads",lead);
+      await audit("call_outcome",`${lead.name}: ${b.dataset.call}`);
+      renderResults(); renderDatabase();
+      toast(b.dataset.call==="answered"?"Confirmed reachable — nice.":"Logged.");
+    });
+  });
+}
+function filterSortLeads(leads,search,sort,filter){
+  let out=[...leads];
+  if(filter==="quality")out=out.filter(l=>l.phoneScore>=55&&phoneEvidence(l).tier!=="format_valid");
+  if(filter==="owner")out=out.filter(l=>l.owner);
+  if(filter==="website")out=out.filter(l=>l.website);
+  if(filter==="corroborated")out=out.filter(l=>["corroborated","confirmed_reachable"].includes(phoneEvidence(l).tier));
+  if(search){const q=search.toLowerCase();
+    out=out.filter(l=>[l.name,l.city,l.state,l.owner&&l.owner.name,l.phoneInfo&&l.phoneInfo.display,l.email]
+      .filter(Boolean).join(" ").toLowerCase().includes(q));}
+  if(sort==="score")out.sort((a,b)=>b.score-a.score);
+  if(sort==="phone")out.sort((a,b)=>b.phoneScore-a.phoneScore);
+  if(sort==="distance")out.sort((a,b)=>(a.distanceMi??1e9)-(b.distanceMi??1e9));
+  if(sort==="name")out.sort((a,b)=>a.name.localeCompare(b.name));
+  if(sort==="recent")out.sort((a,b)=>String(b.researchedAt).localeCompare(String(a.researchedAt)));
+  return out;
+}
+function showResults(leads,meta){
+  $("#results-zone").style.display="";
+  $("#results-meta").textContent=meta;
+  renderResults();
+}
+function renderResults(){
+  const leads=filterSortLeads(currentLeads,$("#res-search").value,$("#res-sort").value,$("#res-filter").value);
+  const tbody=$("#results-body");
+  tbody.innerHTML=leads.length?leads.map(leadRowHTML).join("")
+    :`<tr><td colspan="6"><div class="empty"><b>No leads match</b>Adjust search or filters.</div></td></tr>`;
+  bindLeadTable(tbody,currentLeads);
+}
+
+/* ============ export ============ */
+function leadExportRow(l){
+  const ev=phoneEvidence(l);
+  return {
+    "Business":l.name,"Lead Score":l.score,"Phone Score":l.phoneScore,
+    "Phone":l.phoneInfo&&l.phoneInfo.valid?l.phoneInfo.display:"",
+    "Phone E.164":l.phoneInfo&&l.phoneInfo.valid?l.phoneInfo.e164:"",
+    "Phone Evidence":ev.label,
+    "Additional Phones":(l.phones||[]).slice(1).map(p=>parsePhone(p).display).join("; "),
+    "Owner":l.owner?l.owner.name:"","Owner Role":l.owner?l.owner.role:"",
+    "Owner Confidence":l.owner?l.owner.tier:"",
+    "Owner Evidence":l.owner?l.owner.snippet+" ("+l.owner.sourceUrl+")":"",
+    "Website":l.website||"","Email":l.email||"",
+    "Address":l.address||"","City":l.city||"","State":l.state||"","ZIP":l.zip||"",
+    "Facebook":l.socials&&l.socials.facebook?l.socials.facebook.url:"",
+    "Instagram":l.socials&&l.socials.instagram?l.socials.instagram.url:"",
+    "LinkedIn Company":l.socials&&l.socials.linkedin?l.socials.linkedin.url:"",
+    "LinkedIn Person":l.socials&&l.socials.linkedin_person?l.socials.linkedin_person.url:"",
+    "Google Maps":"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent([l.name,l.address,l.city,l.state].filter(Boolean).join(", ")),
+    "Category":l.category,"Distance (mi)":l.distanceMi??"",
+    "Pipeline Status":l.status,"Notes":l.notes||"",
+    "Sources":(l.sources||[]).join("; "),
+    "Evidence":(l.evidence||[]).map(e=>e.text).join(" | "),
+    "Last Researched":l.researchedAt,
+  };
+}
+function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function exportCSV(leads,name){
+  if(!leads.length)return toast("Nothing to export");
+  const rows=leads.map(leadExportRow),cols=Object.keys(rows[0]);
+  const cell=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+  const csv=[cols.map(cell).join(","),...rows.map(r=>cols.map(c=>cell(r[c])).join(","))].join("\r\n");
+  download(new Blob(["\ufeff"+csv],{type:"text/csv"}),name+".csv");
+  audit("export",`CSV ${name}: ${leads.length} leads`); toast(`Exported ${leads.length} leads (CSV)`);
+}
+/* minimal real XLSX writer (stored zip + inline strings) */
+const CRC_TABLE=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(bytes){let c=0xFFFFFFFF;for(const b of bytes)c=CRC_TABLE[(c^b)&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zipStore(files){
+  const enc=new TextEncoder();let offset=0;const chunks=[],central=[];
+  for(const [name,content] of files){
+    const data=enc.encode(content),nameB=enc.encode(name),crc=crc32(data);
+    const head=new DataView(new ArrayBuffer(30));
+    head.setUint32(0,0x04034b50,true);head.setUint16(4,20,true);head.setUint16(6,0x0800,true);
+    head.setUint32(14,crc,true);head.setUint32(18,data.length,true);head.setUint32(22,data.length,true);
+    head.setUint16(26,nameB.length,true);
+    chunks.push(new Uint8Array(head.buffer),nameB,data);
+    const cen=new DataView(new ArrayBuffer(46));
+    cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);cen.setUint16(8,0x0800,true);
+    cen.setUint32(16,crc,true);cen.setUint32(20,data.length,true);cen.setUint32(24,data.length,true);
+    cen.setUint16(28,nameB.length,true);cen.setUint32(42,offset,true);
+    central.push(new Uint8Array(cen.buffer),nameB);
+    offset+=30+nameB.length+data.length;
+  }
+  const cenSize=central.reduce((a,c)=>a+c.length,0);
+  const end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);
+  end.setUint32(12,cenSize,true);end.setUint32(16,offset,true);
+  return new Blob([...chunks,...central,new Uint8Array(end.buffer)],
+    {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+}
+function exportXLSX(leads,name){
+  if(!leads.length)return toast("Nothing to export");
+  const rows=leads.map(leadExportRow),cols=Object.keys(rows[0]);
+  const colName=i=>{let s="";i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+  const cell=(v,r,c)=>typeof v==="number"
+    ?`<c r="${colName(c)}${r}"><v>${v}</v></c>`
+    :`<c r="${colName(c)}${r}" t="inlineStr"><is><t xml:space="preserve">${esc(v??"")}</t></is></c>`;
+  const sheetRows=[`<row r="1">${cols.map((c,i)=>cell(c,1,i)).join("")}</row>`,
+    ...rows.map((row,ri)=>`<row r="${ri+2}">${cols.map((c,ci)=>cell(row[c],ri+2,ci)).join("")}</row>`)].join("");
+  const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetData>${sheetRows}</sheetData></worksheet>`;
+  const files=[
+    ["[Content_Types].xml",`<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`],
+    ["_rels/.rels",`<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ["xl/workbook.xml",`<?xml version="1.0"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Leads" r:id="rId1" sheetId="1"/></sheets></workbook>`],
+    ["xl/_rels/workbook.xml.rels",`<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>`],
+    ["xl/worksheets/sheet1.xml",sheet],
+  ];
+  download(zipStore(files),name+".xlsx");
+  audit("export",`XLSX ${name}: ${leads.length} leads`); toast(`Exported ${leads.length} leads (XLSX)`);
+}
+
+/* ============ views ============ */
+async function refreshLocal(){
+  allLeads=await DB.all("leads");
+  allCampaigns=(await DB.all("campaigns")).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+}
+function renderStats(){
+  const total=MANIFEST?Object.values(MANIFEST.niches).reduce((a,n)=>a+n.total,0):0;
+  const tree=MANIFEST&&MANIFEST.niches.tree_service?MANIFEST.niches.tree_service.total:0;
+  const quality=allLeads.filter(l=>l.phoneScore>=55&&phoneEvidence(l).tier!=="format_valid").length;
+  const owners=allLeads.filter(l=>l.owner).length;
+  $("#stats").innerHTML=[
+    [fmt(tree),"US tree-service businesses indexed"],
+    [fmt(total),"businesses across all niches"],
+    [fmt(allLeads.length),"saved prospects in your database"],
+    [fmt(quality),"quality-approved (phone ≥ 55)"],
+    [fmt(owners),"owners identified with evidence"],
+    [MANIFEST?MANIFEST.release:"—","Overture data release"],
+  ].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
+}
+function renderCampaigns(){
+  const grid=$("#camp-grid");
+  $("#camp-meta").textContent=allCampaigns.length?`${allCampaigns.length} campaign(s)`:"";
+  if(!allCampaigns.length){
+    grid.innerHTML=`<div class="card empty" style="grid-column:1/-1"><b>No campaigns yet</b>Run your first FIND LEADS search — it will be preserved here with full evidence.</div>`;
+    return;
+  }
+  const schedules=JSON.parse(localStorage.getItem("canopy-schedules")||"{}");
+  grid.innerHTML=allCampaigns.map(c=>`<div class="card camp">
+    <h3>${esc(c.name)}</h3>
+    <div class="meta">${new Date(c.createdAt).toLocaleString()} · ${c.config.radiusMi} mi · ${c.stats.seconds}s<br>
+    Discovered ${fmt(c.stats.discovered)} → ${fmt(c.stats.unique)} unique → <b>${fmt(c.stats.returned)} returned</b><br>
+    ${fmt(c.stats.quality)} quality-approved · ${fmt(c.stats.owners)} owners · ${fmt(c.stats.withPhone)} with phone
+    ${schedules[c.id]?`<br><span class="pill green">Recurring: every ${schedules[c.id]} day(s)</span>`:""}</div>
+    <div class="row">
+      <button class="btn btn-ghost btn-sm" data-camp-open="${c.id}">Open leads</button>
+      <button class="btn btn-ghost btn-sm" data-camp-rerun="${c.id}">Re-run / refresh</button>
+      <button class="btn btn-ghost btn-sm" data-camp-schedule="${c.id}">${schedules[c.id]?"Change schedule":"Schedule recurring"}</button>
+      <button class="btn btn-ghost btn-sm" data-camp-export="${c.id}">Export CSV</button>
+      <button class="btn btn-ghost btn-sm" data-camp-delete="${c.id}">Delete</button>
+    </div></div>`).join("");
+  grid.querySelectorAll("[data-camp-open]").forEach(b=>b.onclick=()=>{
+    const c=allCampaigns.find(x=>x.id===b.dataset.campOpen);
+    currentCampaign=c; currentLeads=allLeads.filter(l=>c.leadIds.includes(l.id));
+    switchView("find"); $("#run-card").classList.add("open");
+    $("#run-title").textContent=c.name;
+    $("#run-sub").textContent="Opened from campaign history · "+new Date(c.createdAt).toLocaleString();
+    showResults(currentLeads,`${currentLeads.length} leads from campaign`);
+    $("#results-zone").scrollIntoView({behavior:"smooth"});
+  });
+  grid.querySelectorAll("[data-camp-rerun]").forEach(b=>b.onclick=()=>{
+    const c=allCampaigns.find(x=>x.id===b.dataset.campRerun);
+    switchView("find"); applyConfig(c.config); startRun({...c.config,id:"camp-"+Date.now()});
+  });
+  grid.querySelectorAll("[data-camp-export]").forEach(b=>b.onclick=()=>{
+    const c=allCampaigns.find(x=>x.id===b.dataset.campExport);
+    exportCSV(allLeads.filter(l=>c.leadIds.includes(l.id)),"canopy-"+c.name.replace(/[^\w]+/g,"-").toLowerCase());
+  });
+  grid.querySelectorAll("[data-camp-schedule]").forEach(b=>b.onclick=()=>{
+    const schedules=JSON.parse(localStorage.getItem("canopy-schedules")||"{}");
+    const cur=schedules[b.dataset.campSchedule]||"";
+    const days=prompt("Re-run this campaign automatically every how many days? (blank = off, runs when you open CANOPY)",cur);
+    if(days===null)return;
+    if(!days||+days<1)delete schedules[b.dataset.campSchedule];
+    else schedules[b.dataset.campSchedule]=Math.min(90,Math.max(1,+days));
+    localStorage.setItem("canopy-schedules",JSON.stringify(schedules));
+    audit("schedule",`Campaign ${b.dataset.campSchedule}: ${schedules[b.dataset.campSchedule]?"every "+schedules[b.dataset.campSchedule]+"d":"off"}`);
+    renderCampaigns(); toast("Schedule saved — runs on open when due");
+  });
+  grid.querySelectorAll("[data-camp-delete]").forEach(b=>b.onclick=async()=>{
+    if(!confirm("Delete this campaign record? Leads stay in your database."))return;
+    await DB.del("campaigns",b.dataset.campDelete);
+    await audit("campaign_delete",b.dataset.campDelete);
+    await refreshLocal(); renderCampaigns();
+  });
+}
+let dbStatusFilter="all";
+function renderPipeline(){
+  const counts={}; PIPELINE.forEach(p=>counts[p]=allLeads.filter(l=>l.status===p).length);
+  $("#db-pipeline").innerHTML=
+    `<button class="pipe-chip ${dbStatusFilter==="all"?"active":""}" data-pipe="all">All<b>${allLeads.length}</b></button>`+
+    PIPELINE.map(p=>`<button class="pipe-chip ${dbStatusFilter===p?"active":""}" data-pipe="${p}">${p}<b>${counts[p]}</b></button>`).join("");
+  $$("#db-pipeline [data-pipe]").forEach(b=>b.onclick=()=>{dbStatusFilter=b.dataset.pipe;renderPipeline();renderDatabase()});
+}
+function renderDatabase(){
+  let leads=dbStatusFilter==="all"?allLeads:allLeads.filter(l=>l.status===dbStatusFilter);
+  leads=filterSortLeads(leads,$("#db-search").value,$("#db-sort").value,"all");
+  const tbody=$("#db-body");
+  tbody.innerHTML=leads.length?leads.map(leadRowHTML).join("")
+    :`<tr><td colspan="6"><div class="empty"><b>Database is empty</b>Run a campaign and leads land here permanently.</div></td></tr>`;
+  bindLeadTable(tbody,allLeads);
+}
+async function checkSources(){
+  const grid=$("#src-grid");
+  const total=MANIFEST?Object.values(MANIFEST.niches).reduce((a,n)=>a+n.total,0):0;
+  const cards=[
+    {id:"overture",name:"Overture Maps Places — discovery core",
+     desc:`Open business dataset (Meta, Microsoft, TomTom, Foursquare contributors). Release ${MANIFEST?MANIFEST.release:"?"}, generated ${MANIFEST?MANIFEST.generated_at.slice(0,10):"?"}. ${fmt(total)} US home-service businesses indexed locally by niche & state; refreshed monthly by an automated pipeline. No API key, no per-record cost.`},
+    {id:"nominatim",name:"OpenStreetMap Nominatim — geocoding",
+     desc:"Turns “Atlanta, Georgia” into coordinates and state. Free, rate-limit aware (one lookup per campaign)."},
+    {id:"overpass",name:"OpenStreetMap Overpass — cross-check",
+     desc:"Independent second directory. When OSM lists the same phone as the directory, evidence upgrades to corroborated."},
+    {id:"cc",name:"Common Crawl — website investigation",
+     desc:"Archived copies of public business websites. Owner statements, extra phones, emails and social links are extracted with quoted evidence. Cached 30 days per domain."},
+    {id:"gmaps",name:"Google Maps — link-out only",
+     desc:"CANOPY does not scrape Google. Each lead links to a Google Maps / Business Profile search so you can verify visually in one click. Official Places API is paid; it can be added later as a replaceable source."},
+    {id:"social",name:"Facebook / Instagram / LinkedIn — link-out only",
+     desc:"Profiles are collected when published in directories or linked from the official website, and classified company vs person. No social scraping, no login walls bypassed."},
+  ];
+  grid.innerHTML=cards.map(c=>`<div class="card src"><h3><span class="dot wait" id="dot-${c.id}"></span>${c.name}</h3><p>${c.desc}</p></div>`).join("");
+  const setDot=(id,ok)=>{const d=$("#dot-"+id);if(d)d.className="dot "+(ok?"ok":"bad")};
+  setDot("overture",!!MANIFEST); setDot("gmaps",true); setDot("social",true);
+  const ping=async(id,url,opts)=>{try{const r=await fetch(url,opts);setDot(id,r.ok)}catch(e){setDot(id,false)}};
+  ping("nominatim","https://nominatim.openstreetmap.org/status?format=json");
+  ping("cc","https://index.commoncrawl.org/collinfo.json");
+  ping("overpass","https://overpass-api.de/api/status");
+  const auditRows=(await DB.all("audit")).slice(-40).reverse();
+  $("#audit-log").innerHTML=auditRows.length
+    ?auditRows.map(a=>`<div>${esc(a.at.slice(0,19).replace("T"," "))} · <b>${esc(a.action)}</b> · ${esc(a.detail)}</div>`).join("")
+    :"<div>No actions logged yet.</div>";
+}
+
+/* ============ templates & config ============ */
+function readConfig(){
+  const niche=$("#in-niche").value;
+  return {id:"camp-"+Date.now(),location:$("#in-location").value.trim(),niche,
+    nicheLabel:MANIFEST.niches[niche].label,
+    qty:clamp(+$("#in-qty").value||100,1,2000),radiusMi:+$("#in-radius").value,
+    phoneRequired:$("#opt-phone").checked,enrich:$("#opt-enrich").checked,
+    osm:$("#opt-osm").checked,qualityOnly:$("#opt-quality").checked,freshOnly:$("#opt-fresh").checked,
+    minScore:+$("#opt-minscore").value};
+}
+function applyConfig(c){
+  $("#in-location").value=c.location; $("#in-niche").value=c.niche;
+  $("#in-qty").value=c.qty; $("#in-radius").value=String(c.radiusMi);
+  $("#opt-phone").checked=c.phoneRequired; $("#opt-enrich").checked=c.enrich;
+  $("#opt-osm").checked=c.osm; $("#opt-quality").checked=c.qualityOnly;
+  $("#opt-minscore").value=String(c.minScore||0);
+}
+function renderTemplates(){
+  const tpls=JSON.parse(localStorage.getItem("canopy-templates")||"[]");
+  $("#tpl-list").innerHTML=tpls.map((t,i)=>
+    `<button class="pipe-chip" data-tpl="${i}">${esc(t.name)} <span data-tpl-del="${i}" title="Delete">×</span></button>`).join("");
+  $$("#tpl-list [data-tpl]").forEach(b=>b.onclick=e=>{
+    if(e.target.dataset.tplDel!==undefined&&e.target.hasAttribute("data-tpl-del")){
+      const t=JSON.parse(localStorage.getItem("canopy-templates")||"[]");
+      t.splice(+e.target.dataset.tplDel,1);
+      localStorage.setItem("canopy-templates",JSON.stringify(t));renderTemplates();return;
+    }
+    applyConfig(tpls[+b.dataset.tpl].config); toast("Template loaded");
+  });
+}
+function startRun(cfg){
+  if(!cfg.location)return toast("Enter a location first");
+  runCampaign(cfg);
+  $("#run-card").scrollIntoView({behavior:"smooth"});
+}
+function switchView(name){
+  $$("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
+  $$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));
+  if(name==="campaigns")renderCampaigns();
+  if(name==="database"){renderPipeline();renderDatabase()}
+  if(name==="sources")checkSources();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ============ init ============ */
+(async function init(){
+  try{
+    await DB.open();
+    await loadManifest();
+    await refreshLocal();
+    renderStats(); renderTemplates();
+    $("#nav").addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(b)switchView(b.dataset.view)});
+    $("#adv-toggle").onclick=()=>{const a=$("#advanced");a.classList.toggle("open");
+      $("#adv-toggle").textContent=a.classList.contains("open")?"Advanced workflow controls ↑":"Advanced workflow controls ↓"};
+    $("#btn-find").onclick=()=>startRun(readConfig());
+    $("#in-location").addEventListener("keydown",e=>{if(e.key==="Enter")startRun(readConfig())});
+    $("#run-stop").onclick=()=>{runAbort=true;toast("Stopping after current investigations…")};
+    $("#tpl-save").onclick=()=>{
+      const name=$("#tpl-name").value.trim(); if(!name)return toast("Name the template first");
+      const tpls=JSON.parse(localStorage.getItem("canopy-templates")||"[]");
+      tpls.push({name,config:readConfig()});
+      localStorage.setItem("canopy-templates",JSON.stringify(tpls));
+      $("#tpl-name").value=""; renderTemplates(); toast("Template saved");
+    };
+    for(const id of ["res-search","res-sort","res-filter"])
+      $("#"+id).addEventListener("input",renderResults);
+    for(const id of ["db-search","db-sort"])
+      $("#"+id).addEventListener("input",renderDatabase);
+    $("#run-export-csv").onclick=()=>exportCSV(currentLeads,"canopy-leads");
+    $("#run-export-xlsx").onclick=()=>exportXLSX(currentLeads,"canopy-leads");
+    $("#db-export-csv").onclick=()=>exportCSV(allLeads,"canopy-database");
+    $("#db-export-xlsx").onclick=()=>exportXLSX(allLeads,"canopy-database");
+    $("#src-recheck").onclick=checkSources;
+    // recurring campaigns due?
+    const schedules=JSON.parse(localStorage.getItem("canopy-schedules")||"{}");
+    for(const [cid,days] of Object.entries(schedules)){
+      const c=allCampaigns.find(x=>x.id===cid);
+      if(c&&Date.now()-new Date(c.createdAt).getTime()>days*864e5){
+        toast(`Recurring campaign due: ${c.name} — refreshing now`);
+        applyConfig(c.config); startRun({...c.config,id:"camp-"+Date.now()});
+        break;
+      }
+    }
+  }catch(err){
+    document.querySelector("main").insertAdjacentHTML("afterbegin",
+      `<div class="card" style="padding:22px;margin-bottom:20px;border-color:#ecc9c3;background:var(--red-soft)">
+       <b>CANOPY could not start:</b> ${esc(err.message)}<br><span class="small">If you opened this file directly, serve it over HTTP — the lead database shards load relative to this page.</span></div>`);
+  }
+})();
+</script>
+</body>
+</html>
