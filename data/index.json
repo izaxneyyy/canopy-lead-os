@@ -1,0 +1,76 @@
+{
+ "release": "2026-12-16.0",
+ "generated_at": "2026-12-25T00:00:00Z",
+ "source": "Overture Maps Places",
+ "preview": "Atlanta metro extract \u2014 nationwide shards build on deploy",
+ "niches": {
+  "tree_service": {
+   "label": "Tree Services",
+   "states": {
+    "AL": {
+     "count": 33,
+     "phones": 33,
+     "websites": 27
+    },
+    "GA": {
+     "count": 598,
+     "phones": 594,
+     "websites": 453
+    },
+    "MA": {
+     "count": 1,
+     "phones": 1,
+     "websites": 1
+    },
+    "SC": {
+     "count": 14,
+     "phones": 14,
+     "websites": 9
+    }
+   },
+   "total": 646
+  },
+  "landscaping": {
+   "label": "Landscaping",
+   "states": {
+    "AL": {
+     "count": 51,
+     "phones": 51,
+     "websites": 25
+    },
+    "GA": {
+     "count": 1079,
+     "phones": 1072,
+     "websites": 844
+    },
+    "SC": {
+     "count": 21,
+     "phones": 21,
+     "websites": 14
+    }
+   },
+   "total": 1151
+  },
+  "lawn_service": {
+   "label": "Lawn Care",
+   "states": {
+    "AL": {
+     "count": 9,
+     "phones": 9,
+     "websites": 8
+    },
+    "GA": {
+     "count": 273,
+     "phones": 269,
+     "websites": 241
+    },
+    "SC": {
+     "count": 4,
+     "phones": 4,
+     "websites": 4
+    }
+   },
+   "total": 286
+  }
+ }
+}
