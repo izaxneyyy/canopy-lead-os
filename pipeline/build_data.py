@@ -7,11 +7,35 @@ import duckdb, json, os, sys, time, urllib.request
 from collections import defaultdict
 from urllib.parse import urlparse
 
+# Niches match by category keyword patterns so taxonomy naming variants are covered.
 NICHES = {
-    "tree_service":  {"label": "Tree Services",  "primary": ["tree_service"], "alternates": ["tree_service"]},
-    "landscaping":   {"label": "Landscaping",    "primary": ["landscaping"],  "alternates": []},
-    "lawn_service":  {"label": "Lawn Care",      "primary": ["lawn_service"], "alternates": []},
+    "tree_service":  {"label": "Tree Services",  "patterns": ["tree_service", "arborist"]},
+    "landscaping":   {"label": "Landscaping",    "patterns": ["landscap"]},
+    "lawn_service":  {"label": "Lawn Care",      "patterns": ["lawn"]},
+    "plumbing":      {"label": "Plumbing",       "patterns": ["plumb"]},
+    "electrical":    {"label": "Electrical",     "patterns": ["electric"]},
+    "roofing":       {"label": "Roofing",        "patterns": ["roof"]},
+    "hvac":          {"label": "HVAC",           "patterns": ["hvac", "heating", "air_conditioning"]},
+    "cleaning":      {"label": "Cleaning",       "patterns": ["cleaning", "maid"]},
+    "pest_control":  {"label": "Pest Control",   "patterns": ["pest"]},
+    "pool_service":  {"label": "Pool Service",   "patterns": ["pool"]},
+    "concrete":      {"label": "Concrete",       "patterns": ["concrete"]},
+    "fencing":       {"label": "Fencing",        "patterns": ["fence", "fencing"]},
+    "painting":      {"label": "Painting",       "patterns": ["paint"]},
+    "moving":        {"label": "Moving",         "patterns": ["moving", "mover"]},
+    "locksmith":     {"label": "Locksmith",      "patterns": ["locksmith"]},
+    "auto_repair":   {"label": "Auto Repair",    "patterns": ["auto_repair", "car_repair", "automotive_repair"]},
+    "dentist":       {"label": "Dentists",       "patterns": ["dentist", "dental"]},
+    "real_estate":   {"label": "Real Estate",    "patterns": ["real_estate"]},
 }
+def niche_for(cat, alt):
+    c = (cat or "").lower()
+    for key, spec in NICHES.items():
+        if any(p in c for p in spec["patterns"]):
+            return key
+    if alt and "tree_service" in alt:
+        return "tree_service"
+    return None
 OUT = os.path.join(os.path.dirname(__file__), "..", "data")
 
 def fetch_json(url):
@@ -74,7 +98,7 @@ STATE_BBOX = {
 CACHE = os.path.join(os.path.dirname(__file__), "cache")
 
 def fetch_tile(args):
-    state, (x0, y0, x1, y1), src, primaries, alts = args
+    state, (x0, y0, x1, y1), src, pattern_re = args
     os.makedirs(CACHE, exist_ok=True)
     cache_path = os.path.join(CACHE, state + ".json")
     if os.path.exists(cache_path):
@@ -95,8 +119,8 @@ def fetch_tile(args):
                    list_max(list_transform(sources, lambda s: s.update_time))
             FROM read_parquet({src})
             WHERE bbox.xmin BETWEEN {x0} AND {x1} AND bbox.ymin BETWEEN {y0} AND {y1}
-              AND (taxonomy.primary IN ({','.join(repr(p) for p in primaries)})
-                   OR list_has_any(coalesce(taxonomy.alternates, []), [{','.join(repr(a) for a in alts)}]))
+              AND (lower(taxonomy.primary) SIMILAR TO '.*({pattern_re}).*'
+                   OR list_has_any(coalesce(taxonomy.alternates, []), ['tree_service']))
               AND names.primary IS NOT NULL AND length(trim(names.primary)) > 1
               AND coalesce(operating_status,'') NOT IN ('permanently_closed','closed')
               AND coalesce(confidence,0) >= 0.30
@@ -123,9 +147,8 @@ def main():
     assert keys, "no parquet files in Overture listing"
     src = "[" + ",".join(
         "'https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/" + k + "'" for k in keys) + "]"
-    primaries = sorted({p for n in NICHES.values() for p in n["primary"]})
-    alts = sorted({a for n in NICHES.values() for a in n["alternates"]})
-    print(f"release={rel} primaries={primaries} alternates={alts}", flush=True)
+    pattern_re = "|".join(sorted({p for n in NICHES.values() for p in n["patterns"]}))
+    print(f"release={rel} niches={list(NICHES)}", flush=True)
     # State-tile extraction: bbox predicate pushdown prunes parquet row groups,
     # tiles run in parallel, overlapping tiles dedupe by record id below.
     from concurrent.futures import ThreadPoolExecutor
@@ -150,11 +173,17 @@ def main():
             cells.append((lon, lat, lon + 2, lat + 2)); lat += 2
         lon += 2
     cells += [(-170, 51, -130, 72), (-161, 18, -154, 23)]  # AK, HI
+    # Global metro cells (London, Toronto, Dubai, Sydney, Melbourne, Vancouver,
+    # Montreal, Dublin, Auckland) — shards keyed by country code below.
+    cells += [(-2, 50, 2, 53), (-81, 42, -77, 45), (53, 23, 57, 27),
+              (150, -35, 153, -32), (144, -39, 147, -36), (-125, 48, -121, 51),
+              (-75, 44, -71, 47), (-8, 52, -5, 55), (173, -38, 177, -35),
+              (-6, 53, -2, 56), (54, 24, 56, 26)]
     def metro_dist(cell):
         cx, cy = (cell[0] + cell[2]) / 2, (cell[1] + cell[3]) / 2
         return min((cy - m[0]) ** 2 + (cx - m[1]) ** 2 for m in metros)
     cells.sort(key=metro_dist)
-    tiles = [(f"cell_{c[0]}_{c[1]}", c, src, primaries, alts) for c in cells
+    tiles = [(f"cell_{c[0]}_{c[1]}", c, src, pattern_re) for c in cells
              if not only or f"cell_{c[0]}_{c[1]}" in only.split(",")]
     t = time.time(); rows = []
     failed = []
@@ -176,13 +205,16 @@ def main():
          conf, status, lon, lat, datasets, updated) in rows:
         addr = (addresses or [{}])[0] if addresses else {}
         region = (addr.get("region") or "")
-        state = region[3:] if region.startswith("US-") else None
-        if not state or len(state) != 2:
+        country = (addr.get("country") or "").upper()
+        if region.startswith("US-"):
+            state = region[3:]
+        elif country and country != "US":
+            state = country  # global shard keyed by country code
+        else:
             continue
-        niche = None
-        for key, spec in NICHES.items():
-            if cat in spec["primary"] or (alt and set(alt) & set(spec["alternates"])):
-                niche = key; break
+        if len(state) != 2:
+            continue
+        niche = niche_for(cat, alt)
         if not niche or rid in seen:
             continue
         seen.add(rid)
