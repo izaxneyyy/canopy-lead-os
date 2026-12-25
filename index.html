@@ -181,7 +181,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
   <div class="card find-card">
     <div class="find-grid">
       <label class="f"><span>Location</span>
-        <input class="field" id="in-location" placeholder="Atlanta, Georgia" value="Atlanta, Georgia" autocomplete="off">
+        <input class="field" id="in-location" placeholder="Manhattan · Miami, Florida · London · United States" value="Atlanta, Georgia" autocomplete="off">
       </label>
       <label class="f"><span>Niche</span>
         <select class="field" id="in-niche"></select>
@@ -189,10 +189,15 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
       <label class="f"><span>Leads</span>
         <input class="field" id="in-qty" type="number" value="100" min="1" max="2000">
       </label>
-      <label class="f"><span>Radius</span>
-        <select class="field" id="in-radius">
+      <label class="f"><span>Area</span>
+        <select class="field" id="in-radius" title="How wide to search around the location. Smart area adapts: neighborhood, city, state or whole country.">
+          <option value="smart" selected>Smart area</option>
+          <option value="exact">Exact location</option>
+          <option value="wider">Wider area</option>
+          <option value="state">Whole state</option>
+          <option value="country">Whole country</option>
           <option value="15">15 mi</option><option value="25">25 mi</option>
-          <option value="40" selected>40 mi</option><option value="60">60 mi</option>
+          <option value="40">40 mi</option><option value="60">60 mi</option>
           <option value="100">100 mi</option>
         </select>
       </label>
@@ -597,18 +602,40 @@ async function loadShard(niche,state){
   const data=await r.json(); shardCache.set(key,data); return data;
 }
 async function geocode(query){
-  const url="https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&countrycodes=us&q="+encodeURIComponent(query);
+  const url="https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&q="+encodeURIComponent(query);
   const r=await fetch(url,{headers:{"Accept":"application/json"}});
   if(!r.ok)throw new Error("Geocoding failed ("+r.status+")");
   const hits=await r.json();
-  if(!hits.length)throw new Error(`Could not locate “${query}”. Try “City, State”.`);
+  if(!hits.length)throw new Error(`Could not locate “${query}”. Try “City, State” or “City, Country”.`);
   const h=hits[0], addr=h.address||{};
   let state=null;
   const iso=addr["ISO3166-2-lvl4"]||"";
   if(iso.startsWith("US-"))state=iso.slice(3);
   if(!state&&addr.state)state=Object.keys(STATE_NAMES).find(k=>STATE_NAMES[k]===addr.state)||null;
+  const country=(addr.country_code||"").toUpperCase();
+  // scope: country / state / city / neighborhood from place type + bbox size
+  let scope="city";
+  if(h.class==="boundary"&&h.type==="administrative"){
+    const rank=h.place_rank||0;
+    scope=rank<=4?"country":rank<=10?"state":"city";
+  }
+  if(["neighbourhood","suburb","quarter","city_district"].includes(h.type))scope="neighborhood";
+  if(addr.country&&query.toLowerCase().includes(addr.country.toLowerCase())&&!addr.city&&!addr.state)scope="country";
+  const bb=(h.boundingbox||[]).map(Number);
+  const diagMi=bb.length===4?haversineMi(bb[0],bb[2],bb[1],bb[3]):null;
   return {lat:+h.lat,lon:+h.lon,label:h.display_name.split(",").slice(0,3).join(","),
-          city:addr.city||addr.town||addr.village||addr.county||"",state};
+          city:addr.city||addr.town||addr.village||addr.county||"",state,country,scope,diagMi};
+}
+function smartRadius(center,area){
+  if(area==="exact")return center.scope==="neighborhood"?8:15;
+  if(area==="wider")return center.scope==="neighborhood"?25:60;
+  if(!isNaN(+area))return +area;
+  // smart: adapt to what the location actually is
+  if(center.scope==="neighborhood")return 15;
+  if(center.scope==="state")return 9999; // whole state shard
+  if(center.scope==="country")return 99999; // distributed country search
+  const d=center.diagMi?Math.round(center.diagMi*1.4):35;
+  return Math.min(60,Math.max(20,d));
 }
 function statesInRadius(lat,lon,radiusMi){
   const dLat=radiusMi/69, dLon=radiusMi/(69*Math.max(.2,Math.cos(lat*Math.PI/180)));
@@ -824,25 +851,64 @@ async function runCampaign(cfg){
   STAGES.forEach(([id])=>stageState[id]={}); renderStages(stageState); prog(2);
   const t0=Date.now();
   try{
-    log(`Planning research operation: <b>${esc(cfg.nicheLabel)}</b> near <b>${esc(cfg.location)}</b>, ${cfg.qty} leads, ${cfg.radiusMi} mi radius.`);
-    const center=await geocode(cfg.location);
-    log(`Located <b>${esc(center.label)}</b> (${center.lat.toFixed(3)}, ${center.lon.toFixed(3)}).`);
-    $("#run-title").textContent=`${cfg.nicheLabel} — ${center.city||cfg.location}${center.state?", "+center.state:""}`;
-    $("#run-sub").textContent=`${cfg.qty} leads · ${cfg.radiusMi} mi · started ${new Date().toLocaleTimeString()}`;
-
-    /* --- discovery: geographic division across state shards --- */
-    setStage("discover","…","Loading regional shards","running"); prog(8);
-    const states=statesInRadius(center.lat,center.lon,cfg.radiusMi);
-    log(`Geographic plan: ${states.length} state shard(s) — ${states.join(", ")}.`);
-    let records=[];
-    for(const st of states){
-      const shard=await loadShard(cfg.niche,st);
-      const inRadius=shard.filter(r=>haversineMi(center.lat,center.lon,r.lat,r.lon)<=cfg.radiusMi);
-      records.push(...inRadius);
-      log(`&nbsp;&nbsp;${st}: ${fmt(shard.length)} in shard → <b>${fmt(inRadius.length)}</b> inside radius.`);
+    const locations=cfg.location.split(/[;+]/).map(x=>x.trim()).filter(Boolean);
+    log(`Planning research: <b>${esc(cfg.nicheLabel)}</b> in <b>${esc(locations.join(" + "))}</b>, ${cfg.qty} leads, area: ${esc(String(cfg.area||"smart"))}. Sources: Facebook-first (Meta), official websites, directories, OpenStreetMap.`);
+    setStage("discover","…","Resolving locations","running"); prog(8);
+    let records=[]; let center=null; const centers=[];
+    for(const loc of locations){
+      const c=await geocode(loc); centers.push(c); if(!center)center=c;
+      let area=cfg.area||"smart";
+      if(area==="state")c.scope="state";
+      if(area==="country")c.scope="country";
+      let radiusMi=smartRadius(c,area);
+      log(`Located <b>${esc(c.label)}</b> — scope: ${c.scope}${c.state?", "+c.state:""}${c.country?", "+c.country:""}${radiusMi<9000?`, searching ${radiusMi} mi market area`:""}.`);
+      const spec=MANIFEST.niches[cfg.niche];
+      const covered=spec?Object.keys(spec.states):[];
+      let shardKeys=[];
+      if(c.scope==="country"){
+        shardKeys=c.country==="US"?covered.filter(k=>STATE_BBOX[k]):covered.filter(k=>k===c.country);
+        log(`Country search: distributing discovery across ${shardKeys.length} region(s).`);
+      }else if(c.scope==="state"&&c.state){
+        shardKeys=[c.state];
+      }else if(c.country&&c.country!=="US"){
+        shardKeys=covered.includes(c.country)?[c.country]:[];
+      }else{
+        shardKeys=statesInRadius(c.lat,c.lon,Math.min(radiusMi,300));
+      }
+      const missing=shardKeys.filter(k=>!covered.includes(k));
+      if(missing.length)log(`Coverage note: data shard(s) ${missing.join(", ")} not built yet — nationwide/global build refreshes monthly. Searching covered regions only, nothing invented.`);
+      shardKeys=shardKeys.filter(k=>covered.includes(k));
+      let found=[];
+      const collect=async(rad)=>{
+        const out=[];
+        for(const st of shardKeys){
+          const shard=await loadShard(cfg.niche,st);
+          out.push(...(rad>=9000?shard:shard.filter(r=>haversineMi(c.lat,c.lon,r.lat,r.lon)<=rad)));
+        }
+        return out;
+      };
+      found=await collect(radiusMi);
+      // auto-widen until target plausible or limit reached
+      while(found.length<cfg.qty&&radiusMi<200&&c.scope!=="country"&&c.scope!=="state"){
+        radiusMi=Math.round(radiusMi*1.6);
+        log(`Only ${fmt(found.length)} in area — widening market area to ${radiusMi} mi.`);
+        found=await collect(radiusMi);
+      }
+      c.radiusMi=radiusMi;
+      log(`&nbsp;&nbsp;${esc(c.label)}: <b>${fmt(found.length)}</b> businesses discovered.`);
+      records.push(...found);
     }
-    setStage("discover",fmt(records.length),`businesses inside ${cfg.radiusMi} mi`,"done"); prog(22);
-    if(!records.length)throw new Error("No businesses found in that radius. Widen the radius or check the location.");
+    cfg.radiusMi=center.radiusMi||40;
+    $("#run-title").textContent=`${cfg.nicheLabel} — ${locations.join(" + ")}`;
+    $("#run-sub").textContent=`${cfg.qty} leads · started ${new Date().toLocaleTimeString()}`;
+    // source contribution registry for this campaign
+    const srcCount={};
+    for(const r of records)for(const s2 of r.src||[])srcCount[s2]=(srcCount[s2]||0)+1;
+    const srcLine=Object.entries(srcCount).sort((a,b)=>b[1]-a[1])
+      .map(([k,v])=>`${k==="meta"?"Facebook (Meta)":k}: ${fmt(v)}`).join(" · ");
+    if(srcLine)log(`Source contributions: ${esc(srcLine)}.`);
+    setStage("discover",fmt(records.length),"businesses discovered","done"); prog(22);
+    if(!records.length)throw new Error("No covered data for that location yet. The database builds nationwide/global monthly — try a nearby covered city, a whole state, or check Sources for coverage.");
 
     /* --- identity resolution --- */
     setStage("resolve","…","Merging duplicates","running");
@@ -1338,7 +1404,7 @@ function readConfig(){
   const niche=$("#in-niche").value;
   return {id:"camp-"+Date.now(),location:$("#in-location").value.trim(),niche,
     nicheLabel:MANIFEST.niches[niche].label,
-    qty:clamp(+$("#in-qty").value||100,1,2000),radiusMi:+$("#in-radius").value,
+    qty:clamp(+$("#in-qty").value||100,1,2000),area:$("#in-radius").value,radiusMi:40,
     phoneRequired:$("#opt-phone").checked,enrich:$("#opt-enrich").checked,
     osm:$("#opt-osm").checked,qualityOnly:$("#opt-quality").checked,freshOnly:$("#opt-fresh").checked,
     minScore:+$("#opt-minscore").value};
